@@ -9,7 +9,10 @@ export type CompareItem = { slug: string; href: string; model: string; brand: st
 export function CompareTable({ items, lang, t }: { items: CompareItem[]; lang: 'th' | 'en'; t: { onlyDiff: string; viewProduct: string } }) {
   const [onlyDiff, setOnlyDiff] = useState(false)
   const specs = items.map((i) => i.spec)
-  const differs = (value: (s: PublicSpec) => string | number | null) => new Set(specs.map((s) => String(value(s) ?? ''))).size > 1
+  // A row "differs" only when at least two models have a value and those values
+  // disagree — a blank on one side (another brand's catalog doesn't list it) isn't a difference.
+  const differs = (value: (s: PublicSpec) => string | number | null) =>
+    new Set(specs.map((s) => value(s)).filter((v) => v != null && v !== '' && v !== '//').map(String)).size > 1
   const sections = specSections(lang === 'en')
     .map((sec) => ({ ...sec, rows: sec.rows.filter((r) => specs.some(r.has) && (!onlyDiff || differs(r.value))) }))
     .filter((sec) => sec.rows.length)

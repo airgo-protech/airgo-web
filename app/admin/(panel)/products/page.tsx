@@ -15,8 +15,13 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
   })
   return (
     <div className="max-w-6xl">
-      <h1 className="text-2xl font-bold text-heading">สินค้า & ราคา</h1>
-      <p className="text-sm text-muted">{products.length} รุ่น · ราคาพร้อมติดตั้งที่กรอกจะแสดงบนหน้าเว็บ ราคาส่งเห็นเฉพาะในระบบหลังบ้าน</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-heading">สินค้า & ราคา</h1>
+          <p className="text-sm text-muted">{products.length} รุ่น · ราคาพร้อมติดตั้งที่กรอกจะแสดงบนหน้าเว็บ ราคาส่งเห็นเฉพาะในระบบหลังบ้าน</p>
+        </div>
+        <Link href="/admin/products/new" className="btn btn-primary !py-2 text-sm">+ เพิ่มสินค้า (ทุกแบรนด์)</Link>
+      </div>
       {sp.saved && <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-2 text-sm text-emerald-700">บันทึกแล้ว หน้าเว็บอัปเดตเรียบร้อย</p>}
       <div className="mt-6 overflow-x-auto rounded-2xl border border-rule bg-white">
         <table className="w-full min-w-[720px] text-sm">
