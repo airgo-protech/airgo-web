@@ -2,9 +2,9 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/db'
-import { formatBtu } from '@/lib/catalog'
+import { btuRange, formatBtu } from '@/lib/catalog'
 import { MAX_COMPARE, parseKey } from '@/lib/compare'
-import { alternates, getDict, hasLocale, href, pick } from '@/lib/i18n'
+import { alternates, getDict, hasLocale, href, pick, shortType } from '@/lib/i18n'
 import { PageHeader } from '@/components/PageHeader'
 import { ComparePicker, type CatalogEntry } from '@/components/ComparePicker'
 import { CompareTable, type CompareItem } from '@/components/CompareTable'
@@ -37,7 +37,8 @@ export default async function ComparePage({ params, searchParams }: PageProps<'/
     const seen = new Map<number, number>()
     const multi = new Set(p.specs.map((s) => s.btu).filter((b, i, a) => a.indexOf(b) !== i))
     return {
-      slug: p.slug, model: p.model, brand: p.brand.name, type: pick(lang, p.type.nameTh, p.type.nameEn),
+      slug: p.slug, model: p.model, brand: p.brand.name, type: shortType(lang, p.type.nameTh, p.type.nameEn),
+      name: pick(lang, p.nameTh, p.nameEn), image: p.images[0] ?? '', range: btuRange(p.btu), inverter: p.inverter,
       sizes: p.specs.map((s) => {
         const variant = seen.get(s.btu) ?? 0
         seen.set(s.btu, variant + 1)
@@ -47,8 +48,8 @@ export default async function ComparePage({ params, searchParams }: PageProps<'/
     }
   })
 
-  const allBrands = await prisma.brand.findMany({ orderBy: { sortOrder: 'asc' }, select: { name: true } })
-  const brands = allBrands.map((b) => ({ name: b.name, count: catalog.filter((c) => c.brand === b.name).length }))
+  const allBrands = await prisma.brand.findMany({ orderBy: { sortOrder: 'asc' }, select: { name: true, logo: true } })
+  const brands = allBrands.map((b) => ({ name: b.name, logo: b.logo, count: catalog.filter((c) => c.brand === b.name).length }))
 
   const items: CompareItem[] = keys.flatMap((k) => {
     const p = products.find((x) => x.slug === k.slug)
@@ -68,7 +69,7 @@ export default async function ComparePage({ params, searchParams }: PageProps<'/
     <>
       <PageHeader lang={lang} crumbs={[{ href: href(lang, '/compare'), label: d.nav.compare }]} eyebrow={d.nav.compare} title={t.title} intro={t.intro} />
       <div className="container-x py-10">
-        <ComparePicker catalog={catalog} brands={brands} selected={keys} t={{ slots: Array.from({ length: MAX_COMPARE }, (_, i) => t.slot(i + 1)), pickBrand: t.pickBrand, noModels: t.noModels, pickModel: t.pickModel, pickSize: t.pickSize, remove: t.remove, add: t.add, share: t.share, copied: t.copied }} />
+        <ComparePicker catalog={catalog} brands={brands} selected={keys} t={{ slots: Array.from({ length: MAX_COMPARE }, (_, i) => t.slot(i + 1)), pickBrand: t.pickBrand, noModels: t.noModels, choose: t.choose, change: t.change, allTypes: t.allTypes, close: t.close, pickModel: t.pickModel, pickSize: t.pickSize, remove: t.remove, add: t.add, share: t.share, copied: t.copied }} />
         <div className="mt-8">
           {items.length >= 2 ? (
             <>
