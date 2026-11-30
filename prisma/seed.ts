@@ -13,16 +13,16 @@ const brands: { slug: string; name: string; featured?: boolean; sortOrder: numbe
     taglineEn: 'Thai-made, TIS-certified, parts always in stock',
     descriptionEn: 'Tasaki is a Thai air-conditioning brand manufactured in Thailand, covering residential, commercial and project systems: wall mounted, ceiling/floor, cassette, ceiling concealed, floor standing and Solar Hybrid.',
     description: 'Tasaki แอร์แบรนด์ไทยที่ผลิตในประเทศไทย ครบทั้งแอร์บ้าน แอร์พาณิชย์ และระบบสำหรับงานโครงการ ตั้งแต่ติดผนัง ตั้ง/แขวน ฝังฝ้า ซ่อนในฝ้า ตู้ตั้งพื้น ไปจนถึง Solar Hybrid' },
-  { slug: 'daikin', name: 'Daikin', sortOrder: 1, tagline: '', description: '' },
-  { slug: 'samsung', name: 'Samsung', sortOrder: 2, tagline: '', description: '' },
-  { slug: 'lg', name: 'LG', sortOrder: 3, tagline: '', description: '' },
-  { slug: 'midea', name: 'Midea', sortOrder: 4, tagline: '', description: '' },
-  { slug: 'trane', name: 'Trane', sortOrder: 5, tagline: '', description: '' },
+  { slug: 'daikin', logo: '/brands/logos/daikin.svg', name: 'Daikin', sortOrder: 1, tagline: '', description: '' },
+  { slug: 'samsung', logo: '/brands/logos/samsung.svg', name: 'Samsung', sortOrder: 2, tagline: '', description: '' },
+  { slug: 'lg', logo: '/brands/logos/lg.svg', name: 'LG', sortOrder: 3, tagline: '', description: '' },
+  { slug: 'midea', logo: '/brands/logos/midea.svg', name: 'Midea', sortOrder: 4, tagline: '', description: '' },
+  { slug: 'trane', logo: '/brands/logos/trane.svg', name: 'Trane', sortOrder: 5, tagline: '', description: '' },
 ]
 
 async function main() {
   for (const b of brands) {
-    await prisma.brand.upsert({ where: { slug: b.slug }, update: { taglineEn: b.taglineEn ?? '', descriptionEn: b.descriptionEn ?? '' }, create: b })
+    await prisma.brand.upsert({ where: { slug: b.slug }, update: { logo: b.logo ?? '', taglineEn: b.taglineEn ?? '', descriptionEn: b.descriptionEn ?? '' }, create: b })
   }
   const brand = await prisma.brand.findUniqueOrThrow({ where: { slug: 'tasaki' } })
 

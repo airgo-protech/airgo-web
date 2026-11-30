@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/db'
@@ -6,6 +5,7 @@ import { getBrand, getBrandCatalog } from '@/lib/catalog'
 import { PageHeader } from '@/components/PageHeader'
 import { ProductCard } from '@/components/ProductCard'
 import { QuoteForm } from '@/components/QuoteForm'
+import { BrandLogo } from '@/components/BrandLogo'
 import { alternates, getDict, hasLocale, href, locales, pick, shortType } from '@/lib/i18n'
 
 export const revalidate = 3600
@@ -49,7 +49,7 @@ export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[b
         </nav>
       )}
       <div className="container-x py-10">
-        {brand.logo && <Image src={brand.logo} alt={brand.name} width={160} height={46} className="mb-6 h-10 w-auto rounded bg-white px-2 py-1" />}
+        {brand.logo && <span className="mb-6 inline-flex rounded-xl border border-rule bg-white px-5 py-3"><BrandLogo name={brand.name} logo={brand.logo} className="h-10 w-40" /></span>}
         {types.map((ty) => (
           <section key={ty.slug} id={ty.slug} className="scroll-mt-32 py-6">
             <h2 className="text-2xl font-bold text-heading">{pick(lang, ty.nameTh, ty.nameEn)}</h2>

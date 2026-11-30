@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getBrands } from '@/lib/catalog'
 import { PageHeader } from '@/components/PageHeader'
+import { BrandLogo } from '@/components/BrandLogo'
 import { alternates, getDict, hasLocale, href } from '@/lib/i18n'
 
 export const revalidate = 3600
@@ -24,9 +25,17 @@ export default async function BrandsPage({ params }: PageProps<'/[lang]/brands'>
       <PageHeader lang={lang} crumbs={[{ href: href(lang, '/brands'), label: d.nav.brands }]} eyebrow={d.nav.brands} title={d.brands.title} intro={d.brands.intro} />
       <div className="container-x grid gap-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
         {brands.map((b) => (
-          <Link key={b.slug} href={href(lang, `/brands/${b.slug}`)} className={`rounded-2xl border p-6 transition hover:border-brand hover:shadow-lg ${b.featured ? 'border-tasaki bg-tasaki/10' : 'border-rule bg-card'}`}>
-            <p className="text-2xl font-bold text-heading">{b.name}</p>
-            <p className="mt-2 text-sm text-muted">{b._count.products ? d.brands.count(b._count.products) : d.brands.ask}</p>
+          <Link key={b.slug} href={href(lang, `/brands/${b.slug}`)} className={`group overflow-hidden rounded-2xl border bg-card transition hover:-translate-y-0.5 hover:shadow-lg ${b.featured ? 'border-tasaki ring-2 ring-tasaki/30' : 'border-rule hover:border-brand'}`}>
+            <div className="grid h-36 place-items-center bg-white px-10">
+              <BrandLogo name={b.name} logo={b.logo} className="h-14 w-full max-w-[200px] transition group-hover:scale-105" />
+            </div>
+            <div className="flex items-center justify-between gap-3 border-t border-rule p-5">
+              <div>
+                <p className="text-lg font-bold text-heading">{b.name}</p>
+                <p className="text-sm text-muted">{b._count.products ? d.brands.count(b._count.products) : d.brands.ask}</p>
+              </div>
+              <span className="text-brand transition group-hover:translate-x-1" aria-hidden>→</span>
+            </div>
           </Link>
         ))}
       </div>
