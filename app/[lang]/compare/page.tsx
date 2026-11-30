@@ -47,6 +47,9 @@ export default async function ComparePage({ params, searchParams }: PageProps<'/
     }
   })
 
+  const allBrands = await prisma.brand.findMany({ orderBy: { sortOrder: 'asc' }, select: { name: true } })
+  const brands = allBrands.map((b) => ({ name: b.name, count: catalog.filter((c) => c.brand === b.name).length }))
+
   const items: CompareItem[] = keys.flatMap((k) => {
     const p = products.find((x) => x.slug === k.slug)
     const spec = p?.specs.filter((s) => s.btu === k.btu)[k.variant]
@@ -65,7 +68,7 @@ export default async function ComparePage({ params, searchParams }: PageProps<'/
     <>
       <PageHeader lang={lang} crumbs={[{ href: href(lang, '/compare'), label: d.nav.compare }]} eyebrow={d.nav.compare} title={t.title} intro={t.intro} />
       <div className="container-x py-10">
-        <ComparePicker catalog={catalog} selected={keys} t={{ slots: Array.from({ length: MAX_COMPARE }, (_, i) => t.slot(i + 1)), pickModel: t.pickModel, pickSize: t.pickSize, remove: t.remove, add: t.add, share: t.share, copied: t.copied }} />
+        <ComparePicker catalog={catalog} brands={brands} selected={keys} t={{ slots: Array.from({ length: MAX_COMPARE }, (_, i) => t.slot(i + 1)), pickBrand: t.pickBrand, noModels: t.noModels, pickModel: t.pickModel, pickSize: t.pickSize, remove: t.remove, add: t.add, share: t.share, copied: t.copied }} />
         <div className="mt-8">
           {items.length >= 2 ? (
             <>
