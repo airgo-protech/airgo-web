@@ -38,7 +38,6 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
     description: t.site.description,
     openGraph: { type: 'website', locale: t.ogLocale, siteName: company.short },
     alternates: alternates(lang, '/'),
-    icons: { icon: '/brand/airgo-protech-logo.png' },
   }
 }
 
