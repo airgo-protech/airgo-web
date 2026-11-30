@@ -2,7 +2,13 @@ import type { NextConfig } from 'next'
 import { wixRedirects } from './lib/wixRedirects'
 
 const nextConfig: NextConfig = {
-  images: { qualities: [75, 90] },
+  images: {
+    qualities: [75, 90],
+    // admin-uploaded photos live on Vercel Blob
+    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
+  },
+  // photos are resized in the browser first; stay under Vercel's 4.5 MB request cap
+  experimental: { serverActions: { bodySizeLimit: '4mb' } },
   async redirects() {
     return [
       { source: '/:path*', has: [{ type: 'host', value: 'airgoprotech.com' }], destination: 'https://www.airgoprotech.com/:path*', permanent: true },

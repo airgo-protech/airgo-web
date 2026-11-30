@@ -1,9 +1,14 @@
-// Idempotent seed: upserts brands, Tasaki product types/products (from
-// data/tasaki.json, exported from the tasaki.co.th catalog) and the project
-// portfolio migrated from the old Wix site. Safe to re-run; it never deletes
-// and never touches prices or leads.
+// Runs on every deploy (see package.json "build"). INSERT-ONLY: it adds brands,
+// product types, Tasaki products (data/tasaki.json) and the Wix portfolio when
+// they're missing, and never overwrites existing rows — once the site is live,
+// the admin (/admin) is the source of truth. It also fills two kinds of gaps:
+//   • a brand with no logo, or a project with no photos (public/projects/<slug>-N.jpg)
+//   • the first ADMIN account, from ADMIN_EMAIL / ADMIN_PASSWORD, when there are no users
 import 'dotenv/config'
+import { readdirSync } from 'node:fs'
+import path from 'node:path'
 import { prisma } from '../lib/db'
+import { hashPassword } from '../lib/password'
 import tasaki from '../data/tasaki.json'
 import { projects } from '../data/projects'
 
@@ -20,9 +25,19 @@ const brands: { slug: string; name: string; featured?: boolean; sortOrder: numbe
   { slug: 'trane', logo: '/brands/logos/trane.svg', name: 'Trane', sortOrder: 5, tagline: '', description: '' },
 ]
 
+// Portfolio photos saved from the Wix site: public/projects/<slug>-<n>.jpg, in numeric order.
+function photosFor(slug: string, files: string[]) {
+  const prefix = `${slug}-`
+  return files
+    .filter((f) => f.startsWith(prefix) && /^\d+\.(jpe?g|png|webp)$/i.test(f.slice(prefix.length)))
+    .sort((a, b) => parseInt(a.slice(prefix.length), 10) - parseInt(b.slice(prefix.length), 10))
+    .map((f) => `/projects/${f}`)
+}
+
 async function main() {
   for (const b of brands) {
-    await prisma.brand.upsert({ where: { slug: b.slug }, update: { logo: b.logo ?? '', taglineEn: b.taglineEn ?? '', descriptionEn: b.descriptionEn ?? '' }, create: b })
+    await prisma.brand.upsert({ where: { slug: b.slug }, update: {}, create: b })
+    if (b.logo) await prisma.brand.updateMany({ where: { slug: b.slug, logo: '' }, data: { logo: b.logo } })
   }
   const brand = await prisma.brand.findUniqueOrThrow({ where: { slug: 'tasaki' } })
 
@@ -36,26 +51,49 @@ async function main() {
     typeIds.set(t.id, row.id)
   }
 
+  let newProducts = 0
   for (const [i, p] of tasaki.products.entries()) {
-    const data = {
-      brandId: brand.id, typeId: typeIds.get(p.type)!, model: p.model, nameTh: p.nameTh, nameEn: p.nameEn,
-      description: p.description, inverter: p.inverter, solar: p.solar, btu: p.btu, images: p.images, sortOrder: i,
-    }
-    const product = await prisma.product.upsert({ where: { slug: p.slug }, update: data, create: { slug: p.slug, ...data } })
-    for (const s of p.specs) {
-      const spec = { btu: s.btu, unitModel: s.unitModel, nominalCoolingBtu: s.nominalCoolingBtu, powerInputW: s.powerInputW,
-        seer: s.seer, energyLabelStars: s.energyLabelStars }
-      await prisma.productSpec.upsert({
-        where: { productId_btu_unitModel: { productId: product.id, btu: s.btu, unitModel: s.unitModel } },
-        update: spec, create: { productId: product.id, ...spec },
-      })
+    if (await prisma.product.findUnique({ where: { slug: p.slug }, select: { id: true } })) continue
+    await prisma.product.create({
+      data: {
+        slug: p.slug, brandId: brand.id, typeId: typeIds.get(p.type)!, model: p.model, nameTh: p.nameTh, nameEn: p.nameEn,
+        description: p.description, inverter: p.inverter, solar: p.solar, btu: p.btu, images: p.images, sortOrder: i,
+        specs: {
+          create: p.specs.map((s) => ({
+            btu: s.btu, unitModel: s.unitModel, nominalCoolingBtu: s.nominalCoolingBtu, powerInputW: s.powerInputW,
+            seer: s.seer, energyLabelStars: s.energyLabelStars,
+          })),
+        },
+      },
+    })
+    newProducts++
+  }
+
+  let files: string[] = []
+  try { files = readdirSync(path.join(process.cwd(), 'public', 'projects')) } catch {}
+  let newProjects = 0
+  for (const [i, p] of projects.entries()) {
+    const images = p.images.length ? p.images : photosFor(p.slug, files)
+    const existing = await prisma.project.findUnique({ where: { slug: p.slug }, select: { images: true } })
+    if (!existing) {
+      await prisma.project.create({ data: { ...p, images, sortOrder: i } })
+      newProjects++
+    } else if (!existing.images.length && images.length) {
+      await prisma.project.update({ where: { slug: p.slug }, data: { images } })
     }
   }
 
-  for (const [i, p] of projects.entries()) {
-    await prisma.project.upsert({ where: { slug: p.slug }, update: { ...p, sortOrder: i }, create: { ...p, sortOrder: i } })
+  // First admin account: set ADMIN_EMAIL / ADMIN_PASSWORD (and optionally ADMIN_NAME) in Vercel and deploy once.
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase()
+  const password = process.env.ADMIN_PASSWORD
+  if (email && password && (await prisma.adminUser.count()) === 0) {
+    if (password.length < 10) throw new Error('ADMIN_PASSWORD must be at least 10 characters')
+    await prisma.adminUser.create({
+      data: { email, name: process.env.ADMIN_NAME?.trim() || 'Admin', role: 'ADMIN', passwordHash: await hashPassword(password) },
+    })
+    console.log(`seed: created first admin ${email}`)
   }
-  console.log(`seeded ${brands.length} brands, ${tasaki.products.length} products, ${projects.length} projects`)
+  console.log(`seed: +${newProducts} products, +${newProjects} projects (existing rows left untouched)`)
 }
 
 main().catch((e) => { console.error(e); process.exit(1) }).finally(() => prisma.$disconnect())

@@ -132,8 +132,52 @@ model Lead {
   gclid       String   @default("")
   fbclid      String   @default("")
   landingPage String   @default("")
-  status      String   @default("new")
+  status      String   @default("new") // new | contacted | quoted | won | lost
+  note        String   @default("")   // internal follow-up note (admin)
+  updatedAt   DateTime @default(now()) @updatedAt
 
   @@index([createdAt])
   @@index([kind])
+}
+
+// ─── Admin ──────────────────────────────────────────────────────────────────
+
+enum AdminRole {
+  ADMIN     // everything: leads, products & prices, brands, projects, users
+  ASSISTANT // portfolio (projects) only
+}
+
+model AdminUser {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  passwordHash String         // scrypt, see lib/auth.ts
+  role         AdminRole      @default(ASSISTANT)
+  active       Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  lastLoginAt  DateTime?
+  sessions     AdminSession[]
+}
+
+// Server-side sessions: the cookie holds a random token, the DB stores only its
+// SHA-256 so a leaked DB can't be replayed as cookies. Deleting a row logs out.
+model AdminSession {
+  id        String    @id // sha256(token)
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+// Failed sign-ins, for a simple per-email / per-IP lockout.
+model AdminLoginAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  ip        String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ip, createdAt])
 }
