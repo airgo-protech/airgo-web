@@ -103,3 +103,12 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
   :root:not([data-theme="light"]) .stage { background: radial-gradient(90% 75% at 50% 58%, #3a404b 0%, #252a32 45%, #1b1f26 100%); }
 }
 :root[data-theme="dark"] .stage { background: radial-gradient(90% 75% at 50% 58%, #3a404b 0%, #252a32 45%, #1b1f26 100%); }
+
+/* Show one of two variants by theme (e.g. a white logo on dark backgrounds). */
+.theme-dark-only { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-dark-only { display: revert; }
+  :root:not([data-theme="light"]) .theme-light-only { display: none; }
+}
+:root[data-theme="dark"] .theme-dark-only { display: revert; }
+:root[data-theme="dark"] .theme-light-only { display: none; }

@@ -59,7 +59,8 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Image src="/brands/logos/tasaki.png" alt="Tasaki" width={140} height={40} className="h-9 w-auto rounded bg-white px-2 py-1" />
+              <Image src="/brands/logos/tasaki.png" alt="Tasaki" width={152} height={40} className="theme-light-only h-9 w-auto" />
+              <Image src="/brands/logos/tasaki-white.png" alt="Tasaki" width={152} height={40} className="theme-dark-only h-9 w-auto" />
               <h2 className="mt-3 text-3xl font-bold text-heading">{h.tasakiTitle}</h2>
               <p className="mt-1 text-muted">{h.tasakiBody}</p>
             </div>
