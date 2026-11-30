@@ -33,12 +33,12 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projec
             <h2 className="text-2xl font-bold text-heading">{t.sectors[g.s]}</h2>
             <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((p) => (
-                <li key={p.id} id={p.slug} className="scroll-mt-24 overflow-hidden rounded-2xl border border-rule bg-card">
+                <li key={p.id} id={p.slug} className="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-rule bg-card transition hover:shadow-lg">
                   <ProjectGallery images={p.images} title={pick(lang, p.title, p.titleEn)} labels={galleryLabels} />
-                  <div className="p-5">
+                  <div className="flex flex-1 flex-col p-5">
                   <p className="text-lg font-semibold text-heading">{pick(lang, p.title, p.titleEn)}</p>
-                  <p className="mt-1 text-sm text-muted">{pick(lang, p.summary, p.summaryEn)}</p>
-                  <dl className="mt-4 flex flex-wrap gap-2 text-xs text-ink">
+                  <p className="mt-1 line-clamp-2 text-sm text-muted">{pick(lang, p.summary, p.summaryEn)}</p>
+                  <dl className="mt-auto flex flex-wrap gap-2 pt-4 text-xs text-ink">
                     {p.brandName && <div className="rounded-full bg-surface px-2.5 py-1"><dt className="sr-only">{t.brand}</dt><dd>{p.brandName}</dd></div>}
                     {p.unitType && <div className="rounded-full bg-surface px-2.5 py-1"><dt className="sr-only">{t.type}</dt><dd>{p.unitType}</dd></div>}
                     {p.units && <div className="rounded-full bg-brand-soft px-2.5 py-1 font-semibold text-heading"><dt className="sr-only">{t.qty}</dt><dd>{d.units(p.units)}</dd></div>}

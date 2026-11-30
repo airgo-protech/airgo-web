@@ -27,8 +27,10 @@ export function ProjectGallery({ images, title, labels }: { images: string[]; ti
   if (!images.length) return null
   return (
     <>
-      <button type="button" onClick={() => setOpen(0)} className="group relative block aspect-square w-full overflow-hidden bg-surface" aria-label={`${labels.viewAll}: ${title}`}>
-        <Image src={images[0]} alt={title} fill sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" className="object-contain transition duration-300 group-hover:scale-[1.02]" />
+      {/* 4:3 cover, cropped from the top-right corner: square photos lose only the
+          bottom, landscape ones only the left — the AIRGO band (top-right) always stays */}
+      <button type="button" onClick={() => setOpen(0)} className="group relative block aspect-[4/3] w-full overflow-hidden bg-surface" aria-label={`${labels.viewAll}: ${title}`}>
+        <Image src={images[0]} alt={title} fill sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" className="object-cover object-right-top transition duration-500 group-hover:scale-[1.03]" />
         {images.length > 1 && (
           <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-5-5L5 21" /></svg>
@@ -39,14 +41,15 @@ export function ProjectGallery({ images, title, labels }: { images: string[]; ti
 
       {/* album strip: small, lazy-loaded thumbnails (only fetched when the card scrolls into view) */}
       {images.length > 1 && (
-        <div className="grid grid-cols-4 gap-1 border-t border-rule bg-card p-1">
+        /* thumbnails share the full width whatever their count (2, 3 or 4) */
+        <div className="flex h-20 gap-1 bg-card p-1 sm:h-[4.5rem]">
           {images.slice(1, 5).map((src, n) => {
             const i = n + 1
             const more = i === 4 && images.length > 5 ? images.length - 5 : 0
             return (
               <button key={src} type="button" onClick={() => setOpen(i)} aria-label={`${labels.viewAll} ${i + 1}/${images.length}`}
-                className="group relative aspect-square overflow-hidden rounded-md bg-surface">
-                <Image src={src} alt="" fill sizes="96px" loading="lazy" className="object-cover transition duration-300 group-hover:scale-105" />
+                className="group relative min-w-0 flex-1 overflow-hidden rounded-md bg-surface">
+                <Image src={src} alt="" fill sizes="120px" loading="lazy" className="object-cover object-right-top transition duration-300 group-hover:scale-105" />
                 {more > 0 && <span className="absolute inset-0 grid place-items-center bg-black/55 text-sm font-semibold text-white">+{more}</span>}
               </button>
             )
