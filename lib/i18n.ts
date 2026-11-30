@@ -1,0 +1,287 @@
+// Thai is the default language and lives at the root URLs (/products);
+// English lives under /en (/en/products). proxy.ts rewrites root URLs to the
+// internal /th segment, so every page sits under app/[lang]/.
+export const locales = ['th', 'en'] as const
+export type Locale = (typeof locales)[number]
+export const hasLocale = (l: string): l is Locale => (locales as readonly string[]).includes(l)
+
+/** Public URL for a path in a language: href('en', '/products') → '/en/products'. */
+export function href(lang: Locale, path: string) {
+  if (lang === 'th') return path
+  return path === '/' ? '/en' : `/en${path}`
+}
+
+/** Strip the /en prefix from a browser pathname → the language-neutral path. */
+export function neutralPath(pathname: string) {
+  if (pathname === '/en') return '/'
+  return pathname.startsWith('/en/') ? pathname.slice(3) : pathname
+}
+
+/** hreflang alternates for a language-neutral path (used in generateMetadata). */
+export function alternates(lang: Locale, path: string) {
+  return { canonical: href(lang, path), languages: { th: href('th', path), en: href('en', path), 'x-default': href('th', path) } }
+}
+
+/** Pick the localized DB field, falling back to Thai when the English one is empty. */
+export const pick = (lang: Locale, th: string, en?: string | null) => (lang === 'en' && en ? en : th)
+
+const th = {
+  htmlLang: 'th',
+  ogLocale: 'th_TH',
+  langName: 'ไทย',
+  switchTo: 'EN',
+  switchLabel: 'Switch to English',
+  nav: { products: 'สินค้า', tasaki: 'แอร์ Tasaki', brands: 'แบรนด์', projectWork: 'งานโครงการ', projects: 'ผลงาน', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา' },
+  menu: 'เมนู',
+  quoteCta: 'ขอใบเสนอราคา',
+  call: 'โทร',
+  chatLine: 'แชท LINE',
+  theme: { light: 'ธีมสว่าง', dark: 'ธีมมืด', toggle: 'สลับธีม' },
+  site: {
+    title: 'แอร์โก้ โปร-เทค | ขายแอร์ ติดตั้งแอร์ งานโครงการ ราคาส่ง',
+    description: 'บริษัท แอร์โก้ โปร-เทค จำกัด ตัวแทนจำหน่ายและติดตั้งแอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane รับงานโครงการภาครัฐและเอกชน จำหน่ายแอร์ไม่รวมติดตั้งราคาส่ง ประสบการณ์กว่า 15 ปี',
+    orgDescription: 'ตัวแทนจำหน่ายและติดตั้งเครื่องปรับอากาศ งานโครงการภาครัฐและเอกชน และแอร์ไม่รวมติดตั้ง',
+  },
+  footer: { about: (y: number) => `จำหน่าย ติดตั้ง และดูแลระบบปรับอากาศ งานโครงการภาครัฐและเอกชน ตั้งแต่ปี ${y + 543}`, contact: 'ติดต่อ', menu: 'เมนู', tel: 'โทร', fax: 'แฟกซ์', mobile: 'มือถือ', email: 'อีเมล', hours: 'เวลาทำการ' },
+  home: {
+    eyebrow: (y: number) => `ตัวแทนจำหน่ายและติดตั้งแอร์ ตั้งแต่ปี ${y + 543}`,
+    h1a: 'ติดตั้งแอร์โครงการ', h1b: 'ครบ จบ ที่เดียว',
+    intro: 'ให้คำปรึกษา ออกแบบ จำหน่าย และติดตั้งระบบปรับอากาศ สำหรับหน่วยงานรัฐ อาคารสำนักงาน โรงงาน และบ้านพักอาศัย พร้อมแอร์ไม่รวมติดตั้งราคาส่ง',
+    ctaQuote: 'ขอใบเสนอราคาฟรี', ctaTasaki: 'ดูแอร์ Tasaki',
+    stats: [['15+', 'ปีประสบการณ์'], ['50+', 'พันธมิตรธุรกิจ'], ['5,000+', 'เครื่องที่ติดตั้ง'], ['ISO 9001', ':2015']],
+    servicesEyebrow: 'บริการของเรา', servicesTitle: 'เลือกบริการที่ตรงกับงานของคุณ',
+    paths: [
+      { path: '/project-work', title: 'งานโครงการ ภาครัฐ & เอกชน', body: 'สำรวจหน้างาน คำนวณโหลด ออกแบบระบบ ติดตั้ง และส่งมอบตามสัญญา รองรับงานจัดซื้อจัดจ้างภาครัฐ', cta: 'ดูงานโครงการ' },
+      { path: '/brands/tasaki', title: 'ซื้อแอร์พร้อมติดตั้ง', body: 'บ้าน ร้านค้า สำนักงาน เลือกรุ่นและขนาด BTU ที่เหมาะ ติดตั้งโดยทีมช่างของบริษัท', cta: 'เลือกรุ่นแอร์' },
+      { path: '/products', title: 'สินค้า ไม่รวมติดตั้ง', body: 'ราคาส่งสำหรับผู้รับเหมา ร้านแอร์ และช่างติดตั้ง สั่งเป็นล็อต ส่งทั่วประเทศ', cta: 'ดูสินค้า' },
+    ],
+    tasakiTitle: 'แอร์ Tasaki รุ่นปัจจุบัน', tasakiBody: 'แอร์แบรนด์ไทย ผลิตในประเทศไทย ครบทุกประเภทสำหรับบ้านและงานโครงการ', allModels: 'ดูทุกรุ่น',
+    brandsEyebrow: 'แบรนด์ที่จำหน่าย', brandsTitle: 'ตัวแทนจำหน่ายแอร์ชั้นนำ',
+    projectsEyebrow: 'ผลงานที่ผ่านมา', projectsTitle: 'ได้รับความไว้วางใจจากองค์กรภาครัฐและเอกชน', allProjects: 'ดูผลงานทั้งหมด',
+    finalTitle: 'มีโครงการหรือต้องการราคาส่ง?', finalBody: 'ส่งรายละเอียดงาน ทีมขายจะติดต่อกลับพร้อมใบเสนอราคาภายในวันทำการ',
+  },
+  units: (n: number) => `${n.toLocaleString('en-US')} เครื่อง`,
+  crumbsHome: 'หน้าแรก',
+  products: {
+    title: 'แอร์ทุกรุ่น พร้อมติดตั้ง หรือไม่รวมติดตั้ง', metaTitle: 'สินค้า แอร์ทุกรุ่น พร้อมติดตั้ง หรือไม่รวมติดตั้ง',
+    metaDescription: 'แอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane ทุกประเภท ติดผนัง ตั้ง/แขวน ฝังฝ้า ซ่อนในฝ้า ตู้ตั้งพื้น Solar Hybrid ซื้อพร้อมติดตั้ง หรือไม่รวมติดตั้งราคาส่งสำหรับผู้รับเหมา',
+    intro: 'สำหรับบ้าน ร้านค้า สำนักงาน รวมถึงผู้รับเหมาและช่างที่มีทีมติดตั้งเอง',
+    points: [
+      ['พร้อมติดตั้ง หรือไม่รวมติดตั้ง', 'เลือกได้ทั้งแบบติดตั้งโดยทีมช่างของเรา หรือรับเฉพาะเครื่องไปติดตั้งเอง'],
+      ['ราคาตามจำนวน', 'ผู้รับเหมา ร้านแอร์ และช่างติดตั้ง ขอราคาเป็นรายรุ่นหรือเป็นล็อตโครงการ'],
+      ['หลายแบรนด์ในที่เดียว', 'เทียบราคาและสเปกหลายแบรนด์ในใบเสนอราคาเดียว'],
+      ['เอกสารครบ จัดส่งทั่วประเทศ', 'ออกใบกำกับภาษีเต็มรูป รับประกันจากผู้ผลิต รับเองหรือส่งถึงหน้างาน'],
+    ],
+    categoriesLabel: 'หมวดสินค้า',
+    quoteTitle: 'ขอราคาแอร์ไม่รวมติดตั้ง', quoteBody: 'แจ้งแบรนด์ รุ่น ขนาด BTU และจำนวนเครื่อง เราจะส่งราคากลับภายในวันทำการ',
+  },
+  brands: {
+    metaTitle: 'แบรนด์แอร์ที่จำหน่าย Tasaki Daikin Samsung LG Midea Trane',
+    metaDescription: 'แอร์โก้ โปร-เทค จำหน่ายและติดตั้งแอร์ Tasaki, Daikin, Samsung, LG, Midea และ Trane ทั้งปลีก ส่ง และงานโครงการ',
+    title: 'แบรนด์แอร์ที่เราจำหน่ายและติดตั้ง', intro: 'เลือกแบรนด์ที่ต้องการ หรือส่งสเปกงานให้ทีมขายช่วยเปรียบเทียบราคาให้',
+    count: (n: number) => `${n} รุ่นในแคตตาล็อก`, ask: 'สอบถามรุ่นและราคา',
+    brandMetaTitle: (b: string) => `แอร์ ${b} ราคา พร้อมติดตั้ง และราคาส่ง`,
+    brandMetaDescription: (b: string) => `จำหน่ายและติดตั้งแอร์ ${b} ทุกรุ่น ราคาส่งสำหรับผู้รับเหมา และงานโครงการภาครัฐ/เอกชน โดย แอร์โก้ โปร-เทค`,
+    brandTitle: (b: string) => `แอร์ ${b}`, dealer: 'ตัวแทนจำหน่าย',
+    quoteTitle: (b: string) => `ขอราคาแอร์ ${b}`, quoteTitleEmpty: (b: string) => `แอร์ ${b} สอบถามรุ่นและราคา`,
+    quoteBody: 'แจ้งรุ่น ขนาด BTU และจำนวน เราส่งใบเสนอราคาทั้งแบบพร้อมติดตั้งและแบบไม่รวมติดตั้ง',
+  },
+  product: {
+    metaTitle: (b: string, m: string, n: string, btu: string) => `แอร์ ${b} ${m} ${n} ${btu}`,
+    metaDescription: (n: string, b: string, m: string, btu: string) => `${n} ${b} ${m} ขนาด ${btu} ราคาพร้อมติดตั้ง ราคาส่ง และงานโครงการ`,
+    askPrice: 'ขอราคารุ่นนี้', allProducts: 'สินค้าทั้งหมด',
+    trust: (c: string) => `ติดตั้งโดยทีมช่าง ${c} · ออกใบกำกับภาษีได้ · รองรับงานจัดซื้อจัดจ้างภาครัฐ`,
+    specsTitle: (m: string) => `ขนาดและสเปก ${m}`,
+    cols: { size: 'ขนาด', model: 'รุ่น (FCU / CDU)', capacity: 'ความเย็นจริง (BTU/h)', power: 'กำลังไฟ (W)', seer: 'SEER', label: 'ฉลากเบอร์ 5', price: 'ราคาพร้อมติดตั้ง' },
+    ask: 'สอบถาม', specNote: 'ข้อมูลสเปกจากแคตตาล็อกผู้ผลิต อาจเปลี่ยนแปลงได้ตามล็อตการผลิต',
+    quoteTitle: (m: string) => `ขอใบเสนอราคา ${m}`, quoteBody: 'พร้อมติดตั้ง ไม่รวมติดตั้ง หรืองานโครงการ แจ้งขนาดและจำนวนเครื่อง ทีมขายติดต่อกลับภายในวันทำการ',
+    related: 'รุ่นอื่นในหมวดเดียวกัน', photo: (n: number) => `รูปที่ ${n}`,
+    summary: (b: string, m: string, type: string, btu: string) => `${type} ${b} ${m} ขนาด ${btu}`,
+  },
+  projects: {
+    metaTitle: 'ผลงานติดตั้งแอร์ งานโครงการภาครัฐและเอกชน',
+    metaDescription: 'ผลงานติดตั้งเครื่องปรับอากาศของแอร์โก้ โปร-เทค เช่น โรงพยาบาลศิริราช การรถไฟแห่งประเทศไทย มศว สำนักงานตำรวจแห่งชาติ และบ้านพักอาศัย',
+    title: 'ผลงานการติดตั้ง', intro: 'ประสบการณ์กว่า 15 ปี กับงานติดตั้งระบบปรับอากาศให้หน่วยงานภาครัฐ รัฐวิสาหกิจ องค์กรเอกชน และบ้านพักอาศัย',
+    sectors: { GOVERNMENT: 'ภาครัฐ / รัฐวิสาหกิจ', PRIVATE: 'เอกชน', RESIDENTIAL: 'บ้านพักอาศัย' },
+    brand: 'แบรนด์', type: 'ประเภท', qty: 'จำนวน',
+  },
+  projectWork: {
+    metaTitle: 'รับเหมาติดตั้งแอร์งานโครงการ ภาครัฐและเอกชน',
+    metaDescription: 'รับงานติดตั้งระบบปรับอากาศโครงการ หน่วยงานราชการ รัฐวิสาหกิจ อาคารสำนักงาน โรงงาน โรงพยาบาล มหาวิทยาลัย ตั้งแต่สำรวจ คำนวณโหลด ออกแบบ จนส่งมอบ',
+    title: 'ติดตั้งแอร์งานโครงการ ภาครัฐ & เอกชน',
+    intro: 'ตั้งแต่ให้คำปรึกษา ออกแบบ ไปจนถึงติดตั้งและดูแลหลังการขาย สำหรับหน่วยงานราชการ รัฐวิสาหกิจ อาคารสำนักงาน โรงงาน และโครงการขนาดใหญ่',
+    stepsTitle: 'ขั้นตอนการทำงาน',
+    steps: [
+      ['สำรวจหน้างาน', 'ทีมวิศวกรสำรวจพื้นที่จริง วัดขนาดห้อง ตรวจโครงสร้าง ไฟฟ้า และแนวท่อ'],
+      ['คำนวณโหลดและออกแบบ', 'คำนวณภาระความเย็น เลือกระบบที่เหมาะ (Split, Cassette, Duct, VRF, Chiller) พร้อมแบบติดตั้ง'],
+      ['เสนอราคา / TOR', 'จัดทำใบเสนอราคา BOQ และเอกสารประกอบสำหรับงานจัดซื้อจัดจ้างภาครัฐ'],
+      ['ติดตั้งและทดสอบระบบ', 'ติดตั้งโดยทีมช่างของบริษัท ทดสอบแรงดัน สุญญากาศ และค่าการทำงานก่อนส่งมอบ'],
+      ['ส่งมอบและบริการหลังการขาย', 'ส่งมอบพร้อมเอกสาร รับประกันงานติดตั้ง และสัญญาบำรุงรักษา (MA) รายปี'],
+    ],
+    systemsTitle: 'ระบบที่รับติดตั้ง',
+    systems: ['แอร์ติดผนัง / Split Type', 'ตั้ง/แขวน', 'ฝังฝ้า Cassette', 'ซ่อนในฝ้า / Duct', 'ตู้ตั้งพื้น', 'VRF / VRV', 'AHU / Chiller', 'ระบบท่อลมและระบายอากาศ'],
+    quoteTitle: 'ส่งรายละเอียดโครงการ', quoteBody: 'แนบข้อมูลเบื้องต้น เช่น ชื่อหน่วยงาน พื้นที่ จำนวนห้อง หรือเลข TOR ทีมโครงการจะติดต่อกลับเพื่อนัดสำรวจหน้างาน',
+  },
+  about: {
+    metaDescription: (y: number) => `บริษัท แอร์โก้ โปร-เทค จำกัด ก่อตั้งปี พ.ศ. ${y + 543} ผู้เชี่ยวชาญระบบปรับอากาศครบวงจร มาตรฐาน ISO 9001:2015`,
+    intro: (y: number) => `ก่อตั้งเมื่อปี พ.ศ. ${y + 543} ผู้ให้บริการโซลูชันระบบปรับอากาศครบวงจร สำหรับภาครัฐ เอกชน และที่พักอาศัย`,
+    values: [
+      ['ประสบการณ์และความเชี่ยวชาญ', 'ทีมวิศวกรและช่างที่ผ่านงานติดตั้งระบบปรับอากาศหลากหลายขนาด ตั้งแต่บ้านพักอาศัยจนถึงโครงการภาครัฐ'],
+      ['มุ่งเน้นความต้องการของลูกค้า', 'ออกแบบระบบให้เหมาะกับการใช้งานจริงและงบประมาณ'],
+      ['บริการครบวงจร', 'ให้คำปรึกษา ออกแบบ จำหน่าย ติดตั้ง และบำรุงรักษา'],
+      ['คุณภาพที่เชื่อถือได้', 'ทำงานตามระบบบริหารงานคุณภาพ ISO 9001:2015'],
+    ],
+    visionTitle: 'วิสัยทัศน์',
+    vision: 'มุ่งสู่การเป็นผู้นำด้านโซลูชันระบบปรับอากาศครบวงจร ด้วยการบริการที่ได้มาตรฐานและผลิตภัณฑ์ที่มีคุณภาพ เพื่อสร้างความพึงพอใจสูงสุดให้กับลูกค้า',
+  },
+  contact: {
+    metaTitle: 'ติดต่อเรา / ขอใบเสนอราคา', title: 'ขอใบเสนอราคา / ติดต่อทีมขาย', intro: 'กรอกแบบฟอร์ม หรือโทรหาเราได้ในเวลาทำการ',
+    phone: 'โทรศัพท์', email: 'อีเมล', address: 'ที่อยู่', openMap: 'เปิดใน Google Maps →', hours: 'เวลาทำการ',
+  },
+  form: {
+    interested: 'สนใจรุ่น', kind: 'ประเภทงาน',
+    kinds: { INSTALL: 'ซื้อพร้อมติดตั้ง', PROJECT: 'งานโครงการ (รัฐ/เอกชน)', WHOLESALE: 'แอร์ไม่รวมติดตั้ง', SERVICE: 'ล้าง / ซ่อม / MA' },
+    name: 'ชื่อ-นามสกุล *', phone: 'เบอร์โทร *', lineId: 'LINE ID', company: 'บริษัท / หน่วยงาน', btu: 'ขนาด BTU', notSure: 'ยังไม่แน่ใจ',
+    qty: 'จำนวน (เครื่อง)', province: 'จังหวัด', email: 'อีเมล', message: 'รายละเอียดเพิ่มเติม',
+    messagePh: 'เช่น ขนาดห้อง จำนวนห้อง วันที่ต้องการติดตั้ง เลข TOR/โครงการ',
+    submit: 'ส่งขอใบเสนอราคา', sending: 'กำลังส่ง…', privacy: 'ข้อมูลของคุณใช้เพื่อติดต่อกลับเรื่องใบเสนอราคาเท่านั้น',
+    doneTitle: 'ได้รับข้อมูลแล้ว ขอบคุณครับ', doneBody: 'ทีมขายจะติดต่อกลับภายในวันทำการ',
+    errors: { kind: 'กรุณาเลือกประเภทงาน', name: 'กรุณากรอกชื่อ', phone: 'กรุณากรอกเบอร์โทรให้ถูกต้อง' },
+  },
+  notFound: { title: 'ไม่พบหน้าที่ต้องการ', body: 'หน้านี้อาจถูกย้ายแล้ว ลองดูสินค้าหรือติดต่อทีมขาย', products: 'ดูสินค้า', contact: 'ติดต่อเรา' },
+}
+
+export type Dict = typeof th
+
+const en: Dict = {
+  htmlLang: 'en',
+  ogLocale: 'en_US',
+  langName: 'English',
+  switchTo: 'TH',
+  switchLabel: 'เปลี่ยนเป็นภาษาไทย',
+  nav: { products: 'Products', tasaki: 'Tasaki AC', brands: 'Brands', projectWork: 'Project Work', projects: 'Portfolio', about: 'About', contact: 'Contact' },
+  menu: 'Menu',
+  quoteCta: 'Get a Quote',
+  call: 'Call',
+  chatLine: 'Chat on LINE',
+  theme: { light: 'Light theme', dark: 'Dark theme', toggle: 'Toggle theme' },
+  site: {
+    title: 'Airgo Pro-Tech | Air Conditioner Sales, Installation & Projects in Thailand',
+    description: 'Airgo Pro-Tech Co., Ltd. sells and installs Tasaki, Daikin, Samsung, LG, Midea and Trane air conditioners for government and private projects, plus unit-only trade pricing. Over 15 years of experience in Bangkok, Thailand.',
+    orgDescription: 'Air-conditioning dealer and installer for government and private projects, with unit-only trade sales.',
+  },
+  footer: { about: (y: number) => `Air-conditioning sales, installation and maintenance for government and private projects since ${y}.`, contact: 'Contact', menu: 'Menu', tel: 'Tel', fax: 'Fax', mobile: 'Mobile', email: 'Email', hours: 'Hours' },
+  home: {
+    eyebrow: (y: number) => `Air-conditioning dealer & installer since ${y}`,
+    h1a: 'Project air conditioning,', h1b: 'done end to end',
+    intro: 'Consulting, design, supply and installation of air-conditioning systems for government agencies, offices, factories and homes, plus unit-only trade pricing.',
+    ctaQuote: 'Get a free quote', ctaTasaki: 'Browse Tasaki',
+    stats: [['15+', 'Years of experience'], ['50+', 'Business partners'], ['5,000+', 'Units installed'], ['ISO 9001', ':2015']],
+    servicesEyebrow: 'Our services', servicesTitle: 'Choose the service that fits your job',
+    paths: [
+      { path: '/project-work', title: 'Government & private projects', body: 'Site survey, load calculation, system design, installation and handover to contract, including public procurement.', cta: 'Project work' },
+      { path: '/brands/tasaki', title: 'Buy with installation', body: 'For homes, shops and offices: pick the right model and BTU size, installed by our own technicians.', cta: 'Choose a model' },
+      { path: '/products', title: 'Products, unit only', body: 'Trade pricing for contractors, AC shops and installers. Order by the lot, delivered nationwide.', cta: 'View products' },
+    ],
+    tasakiTitle: 'Current Tasaki line-up', tasakiBody: 'A Thai brand made in Thailand, covering every type for homes and projects.', allModels: 'All models',
+    brandsEyebrow: 'Brands we sell', brandsTitle: 'Authorised air-conditioning dealer',
+    projectsEyebrow: 'Selected work', projectsTitle: 'Trusted by government and private organisations', allProjects: 'View portfolio',
+    finalTitle: 'Have a project or need trade pricing?', finalBody: 'Send us the details and our sales team will reply with a quotation within one business day.',
+  },
+  units: (n: number) => `${n.toLocaleString('en-US')} units`,
+  crumbsHome: 'Home',
+  products: {
+    title: 'All models, installed or unit only', metaTitle: 'Products: Air Conditioners Installed or Unit Only',
+    metaDescription: 'Tasaki, Daikin, Samsung, LG, Midea and Trane air conditioners: wall mounted, ceiling/floor, cassette, ceiling concealed, floor standing and Solar Hybrid. Buy installed, or unit only at trade prices.',
+    intro: 'For homes, shops and offices, and for contractors and installers with their own crews.',
+    points: [
+      ['Installed or unit only', 'Have our technicians install it, or take the units and install them yourself.'],
+      ['Volume pricing', 'Contractors, AC shops and installers can request pricing per model or per project lot.'],
+      ['Many brands, one quote', 'Compare prices and specs across brands in a single quotation.'],
+      ['Full paperwork, nationwide delivery', 'Full tax invoice and manufacturer warranty; pick up or delivered to site.'],
+    ],
+    categoriesLabel: 'Categories',
+    quoteTitle: 'Request unit-only pricing', quoteBody: 'Tell us the brand, model, BTU size and quantity and we will send pricing within one business day.',
+  },
+  brands: {
+    metaTitle: 'Air Conditioner Brands: Tasaki, Daikin, Samsung, LG, Midea, Trane',
+    metaDescription: 'Airgo Pro-Tech sells and installs Tasaki, Daikin, Samsung, LG, Midea and Trane air conditioners: retail, trade and project supply.',
+    title: 'Brands we sell and install', intro: 'Pick a brand, or send us your spec and our sales team will compare prices for you.',
+    count: (n: number) => `${n} models in catalogue`, ask: 'Ask for models & prices',
+    brandMetaTitle: (b: string) => `${b} Air Conditioners: Prices, Installation & Trade`,
+    brandMetaDescription: (b: string) => `${b} air conditioners supplied and installed by Airgo Pro-Tech, with trade pricing for contractors and government/private project supply.`,
+    brandTitle: (b: string) => `${b} Air Conditioners`, dealer: 'Authorised dealer',
+    quoteTitle: (b: string) => `Get a ${b} quote`, quoteTitleEmpty: (b: string) => `${b}: ask for models & prices`,
+    quoteBody: 'Tell us the model, BTU size and quantity. We quote both installed and unit-only prices.',
+  },
+  product: {
+    metaTitle: (b: string, m: string, n: string, btu: string) => `${b} ${m} ${n} ${btu}`,
+    metaDescription: (n: string, b: string, m: string, btu: string) => `${b} ${m} ${n}, ${btu}. Installed, unit-only or project pricing from Airgo Pro-Tech.`,
+    askPrice: 'Get a price', allProducts: 'All products',
+    trust: (c: string) => `Installed by ${c} technicians · Full tax invoice · Public procurement supported`,
+    specsTitle: (m: string) => `${m} sizes & specifications`,
+    cols: { size: 'Size', model: 'Model (FCU / CDU)', capacity: 'Rated cooling (BTU/h)', power: 'Power input (W)', seer: 'SEER', label: 'Energy label No.5', price: 'Installed price' },
+    ask: 'Ask', specNote: 'Specifications from the manufacturer catalogue; may change between production lots.',
+    quoteTitle: (m: string) => `Request a ${m} quote`, quoteBody: 'Installed, unit only or project supply: tell us the size and quantity and we will reply within one business day.',
+    related: 'More in this category', photo: (n: number) => `Photo ${n}`,
+    summary: (b: string, m: string, type: string, btu: string) => `${b} ${m} ${type} air conditioner, available in ${btu}. Supplied and installed by Airgo Pro-Tech for homes, offices and government or private projects, or sold unit only at trade prices.`,
+  },
+  projects: {
+    metaTitle: 'Portfolio: Government & Private Air-Conditioning Projects',
+    metaDescription: 'Air-conditioning projects by Airgo Pro-Tech, including Siriraj Hospital, the State Railway of Thailand, Srinakharinwirot University, the Royal Thai Police and private residences.',
+    title: 'Installation portfolio', intro: 'Over 15 years installing air-conditioning for government agencies, state enterprises, private companies and homes.',
+    sectors: { GOVERNMENT: 'Government / State enterprise', PRIVATE: 'Private sector', RESIDENTIAL: 'Residential' },
+    brand: 'Brand', type: 'Type', qty: 'Quantity',
+  },
+  projectWork: {
+    metaTitle: 'Air-Conditioning Contractor for Government & Private Projects',
+    metaDescription: 'Air-conditioning installation for government agencies, state enterprises, offices, factories, hospitals and universities: survey, load calculation, design and handover.',
+    title: 'Air-conditioning for government & private projects',
+    intro: 'From consulting and design to installation and after-sales care, for government agencies, state enterprises, offices, factories and large developments.',
+    stepsTitle: 'How we work',
+    steps: [
+      ['Site survey', 'Our engineers survey the site: room sizes, structure, electrical supply and pipe routes.'],
+      ['Load calculation & design', 'Cooling-load calculation and the right system (Split, Cassette, Duct, VRF, Chiller) with installation drawings.'],
+      ['Quotation / TOR', 'Quotation, BOQ and supporting documents for public procurement.'],
+      ['Installation & commissioning', 'Installed by our own crews; pressure, vacuum and performance tested before handover.'],
+      ['Handover & after-sales', 'Handover with documentation, installation warranty and annual maintenance (MA) contracts.'],
+    ],
+    systemsTitle: 'Systems we install',
+    systems: ['Wall mounted / Split type', 'Ceiling / Floor', 'Cassette', 'Ceiling concealed / Duct', 'Floor standing', 'VRF / VRV', 'AHU / Chiller', 'Ductwork & ventilation'],
+    quoteTitle: 'Send us your project', quoteBody: 'Share the basics (organisation, area, number of rooms or TOR number) and our project team will arrange a site survey.',
+  },
+  about: {
+    metaDescription: (y: number) => `Airgo Pro-Tech Co., Ltd., founded in ${y}: complete air-conditioning solutions to ISO 9001:2015.`,
+    intro: (y: number) => `Founded in ${y}, providing complete air-conditioning solutions for government, business and homes.`,
+    values: [
+      ['Experience & expertise', 'Engineers and technicians experienced in systems of every size, from homes to government projects.'],
+      ['Customer focus', 'Systems designed around real use and budget.'],
+      ['End-to-end service', 'Consulting, design, supply, installation and maintenance.'],
+      ['Reliable quality', 'Work carried out under an ISO 9001:2015 quality management system.'],
+    ],
+    visionTitle: 'Vision',
+    vision: 'To lead in complete air-conditioning solutions through standardised service and quality products, for the highest customer satisfaction.',
+  },
+  contact: {
+    metaTitle: 'Contact / Get a Quote', title: 'Get a quote / Contact sales', intro: 'Fill in the form, or call us during business hours.',
+    phone: 'Phone', email: 'Email', address: 'Address', openMap: 'Open in Google Maps →', hours: 'Business hours',
+  },
+  form: {
+    interested: 'Model', kind: 'Type of request',
+    kinds: { INSTALL: 'Buy with installation', PROJECT: 'Project (gov./private)', WHOLESALE: 'Unit only', SERVICE: 'Cleaning / Repair / MA' },
+    name: 'Full name *', phone: 'Phone *', lineId: 'LINE ID', company: 'Company / Organisation', btu: 'BTU size', notSure: 'Not sure yet',
+    qty: 'Quantity (units)', province: 'Province', email: 'Email', message: 'Details',
+    messagePh: 'e.g. room size, number of rooms, preferred installation date, TOR/project number',
+    submit: 'Request a quote', sending: 'Sending…', privacy: 'Your details are only used to reply to your quotation request.',
+    doneTitle: 'Thank you, we have your request', doneBody: 'Our sales team will contact you within one business day.',
+    errors: { kind: 'Please choose a request type', name: 'Please enter your name', phone: 'Please enter a valid phone number' },
+  },
+  notFound: { title: 'Page not found', body: 'This page may have moved. Try our products or contact sales.', products: 'View products', contact: 'Contact us' },
+}
+
+export const dictionaries: Record<Locale, Dict> = { th, en }
+export const getDict = (lang: Locale) => dictionaries[lang]
+
+/** Thai product-type names sometimes start with "เครื่องปรับอากาศชนิด…"; shorten for chips. */
+export const shortType = (lang: Locale, nameTh: string, nameEn: string) =>
+  lang === 'en' ? nameEn : nameTh.replace('เครื่องปรับอากาศ', '').replace('ชนิด', '').trim()

@@ -1,0 +1,139 @@
+generator client {
+  provider   = "prisma-client"
+  output     = "../generated/prisma"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Brands the dealer sells. `featured` puts a brand first on the home page
+// (Tasaki at launch); brands with no products yet still get a page with a
+// quote form, so ads can link to them before the catalog is filled in.
+model Brand {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique
+  name        String
+  tagline     String    @default("")
+  taglineEn   String    @default("")
+  description String    @default("")
+  descriptionEn String  @default("")
+  logo        String    @default("")
+  featured    Boolean   @default(false)
+  sortOrder   Int       @default(0)
+  products    Product[]
+}
+
+model ProductType {
+  id        Int       @id @default(autoincrement())
+  slug      String    @unique
+  nameTh    String
+  nameEn    String
+  sortOrder Int       @default(0)
+  products  Product[]
+}
+
+model Product {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  brandId     Int
+  brand       Brand         @relation(fields: [brandId], references: [id])
+  typeId      Int
+  type        ProductType   @relation(fields: [typeId], references: [id])
+  model       String
+  nameTh      String
+  nameEn      String        @default("")
+  description String        @default("")
+  descriptionEn String      @default("") // empty → the EN page builds a summary from model/type/BTU
+  inverter    Boolean       @default(false)
+  solar       Boolean       @default(false)
+  btu         Int[]
+  images      String[]
+  featured    Boolean       @default(false)
+  hidden      Boolean       @default(false)
+  sortOrder   Int           @default(0)
+  specs       ProductSpec[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([brandId])
+  @@index([typeId])
+}
+
+// One row per BTU size. Prices are optional: null = "ขอราคา" (ask for a quote).
+// priceWholesale is the unit-only dealer price and is never rendered publicly.
+model ProductSpec {
+  id                String   @id @default(cuid())
+  productId         String
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  btu               Int
+  unitModel         String   @default("")
+  nominalCoolingBtu Int?
+  powerInputW       Int?
+  seer              Float?
+  energyLabelStars  Int?
+  priceInstalled    Int?
+  priceUnitOnly     Int?
+  priceWholesale    Int?
+
+  @@unique([productId, btu, unitModel])
+}
+
+enum Sector {
+  GOVERNMENT
+  PRIVATE
+  RESIDENTIAL
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  titleEn     String   @default("")
+  client      String
+  sector      Sector
+  brandName   String   @default("")
+  unitType    String   @default("")
+  units       Int?
+  summary     String   @default("")
+  summaryEn   String   @default("")
+  images      String[]
+  wixPath     String   @default("") // old airgoprotech.com/post/... path, for 301 redirects
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+enum LeadKind {
+  INSTALL    // ซื้อพร้อมติดตั้ง (บ้าน/ร้าน)
+  PROJECT    // งานโครงการ รัฐ/เอกชน
+  WHOLESALE  // ซื้อราคาส่ง ไม่รวมติดตั้ง
+  SERVICE    // ล้าง/ซ่อม/MA
+}
+
+model Lead {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  kind        LeadKind
+  name        String
+  phone       String
+  lineId      String   @default("")
+  email       String   @default("")
+  company     String   @default("")
+  province    String   @default("")
+  message     String   @default("")
+  productSlug String   @default("")
+  btu         Int?
+  quantity    Int?
+  // ad attribution, captured from the landing URL
+  utmSource   String   @default("")
+  utmMedium   String   @default("")
+  utmCampaign String   @default("")
+  gclid       String   @default("")
+  fbclid      String   @default("")
+  landingPage String   @default("")
+  status      String   @default("new")
+
+  @@index([createdAt])
+  @@index([kind])
+}

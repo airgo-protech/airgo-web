@@ -1,0 +1,2435 @@
+{
+  "types": [
+    {
+      "id": "wall-mounted",
+      "nameEn": "Wall Mounted",
+      "nameTh": "เครื่องปรับอากาศชนิดติดผนัง"
+    },
+    {
+      "id": "ceiling-floor",
+      "nameEn": "Ceiling / Floor",
+      "nameTh": "เครื่องปรับอากาศตั้ง/แขวน"
+    },
+    {
+      "id": "4-way-cassette",
+      "nameEn": "4-Way Cassette",
+      "nameTh": "เครื่องปรับอากาศชนิดฝังฝ้า 4 ทิศทาง"
+    },
+    {
+      "id": "1-way-cassette",
+      "nameEn": "1-Way Cassette",
+      "nameTh": "เครื่องปรับอากาศชนิดฝังฝ้า 1 ทิศทาง"
+    },
+    {
+      "id": "ceiling-concealed",
+      "nameEn": "Ceiling Concealed",
+      "nameTh": "เครื่องปรับอากาศชนิดซ่อนใต้ฝ้า"
+    },
+    {
+      "id": "floor-standing",
+      "nameEn": "Floor Standing",
+      "nameTh": "เครื่องปรับอากาศชนิดตู้ตั้งพื้น"
+    },
+    {
+      "id": "solar-hybrid",
+      "nameEn": "Solar Hybrid",
+      "nameTh": "เครื่องปรับอากาศชนิดโซล่าร์ไฮบริด"
+    }
+  ],
+  "products": [
+    {
+      "slug": "fwce-af2m",
+      "model": "FWCE-AF2M",
+      "type": "wall-mounted",
+      "nameTh": "เครื่องปรับอากาศติดผนัง",
+      "nameEn": "Wall Type Fixed Speed",
+      "inverter": false,
+      "solar": false,
+      "description": "แอร์ติดผนัง Tasaki FWCE-AF2M ระบบ Fixed Speed ฉลากประหยัดไฟเบอร์ 5 ระดับ 1–2 ดาว แรงลมระดับเทอร์โบพร้อม Auto Swing ฟินสีทองป้องกันการกัดกร่อน ระบบทำความสะอาดเครื่อง และแผ่นกรองพร้อมแผ่นฟอกอากาศมาในชุด น้ำยา R-32 ขนาด 9,000, 13,000, 18,000 และ 25,000 BTU/hr ตั้งแต่ห้องนอนถึงห้องรับแขก",
+      "btu": [
+        9000,
+        13000,
+        18000,
+        25000
+      ],
+      "images": [
+        "/brands/tasaki/fwce-af2m-0.webp",
+        "/brands/tasaki/fwce-af2m-1.webp",
+        "/brands/tasaki/fwce-af2m-2.webp",
+        "/brands/tasaki/fwce-af2m-3.webp",
+        "/brands/tasaki/fwce-af2m-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 9000,
+          "unitModel": "FWCE09-AF2M / CWCE09-AF2M",
+          "seer": 14.47,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 9515,
+          "powerInputW": 698
+        },
+        {
+          "btu": 13000,
+          "unitModel": "FWCE13-AF2M / CWCE13-AF2M",
+          "seer": 14.41,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 13306,
+          "powerInputW": 982
+        },
+        {
+          "btu": 18000,
+          "unitModel": "FWCE19-AF2M / CWCE19-AF2M",
+          "seer": 14.21,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 18527,
+          "powerInputW": 1384
+        },
+        {
+          "btu": 25000,
+          "unitModel": "FWCE25-AF2M / CWCE25-AF2M",
+          "seer": 14.43,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 25453,
+          "powerInputW": 1873
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fwce-i-af1m",
+      "model": "FWCE-I-AF1M",
+      "type": "wall-mounted",
+      "nameTh": "เครื่องปรับอากาศติดผนัง อินเวอร์เตอร์",
+      "nameEn": "Wall Type Inverter",
+      "inverter": true,
+      "solar": false,
+      "description": "แอร์ติดผนังระบบอินเวอร์เตอร์ Tasaki FWCE-I-AF1M ปรับการทำงานตามความร้อนในห้อง ฉลากประหยัดไฟเบอร์ 5 ทุกรุ่น SEER สูงสุด 18.49 แรงลมระดับเทอร์โบพร้อม Auto Swing ฟินสีทองป้องกันการกัดกร่อน ระบบทำความสะอาดเครื่อง และแผ่นกรองพร้อมแผ่นฟอกอากาศมาในชุด น้ำยา R-32 ขนาด 9,000, 13,000 และ 18,000 BTU/hr เหมาะกับห้องนอนและห้องทำงาน",
+      "btu": [
+        9000,
+        13000,
+        18000
+      ],
+      "images": [
+        "/brands/tasaki/fwce-i-af1m-0.webp",
+        "/brands/tasaki/fwce-i-af1m-1.webp",
+        "/brands/tasaki/fwce-i-af1m-2.webp",
+        "/brands/tasaki/fwce-i-af1m-3.webp",
+        "/brands/tasaki/fwce-i-af1m-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 9000,
+          "unitModel": "FWCE09I-AF1M / CWCE09I-AF1M",
+          "seer": 18.49,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 9041,
+          "powerInputW": 674
+        },
+        {
+          "btu": 13000,
+          "unitModel": "FWCE13I-AF1M / CWCE13I-AF1M",
+          "seer": 18.28,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 12283,
+          "powerInputW": 1089
+        },
+        {
+          "btu": 18000,
+          "unitModel": "FWCE19I-AF1M / CWCE19I-AF1M",
+          "seer": 17.54,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 18083,
+          "powerInputW": 1646
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fwee-i-af1m",
+      "model": "FWEE-I-AF1M",
+      "type": "wall-mounted",
+      "nameTh": "เครื่องปรับอากาศติดผนัง อินเวอร์เตอร์ 9K-26K",
+      "nameEn": "Wall Type Inverter 9K-26K",
+      "inverter": true,
+      "solar": false,
+      "description": "เครื่องปรับอากาศติดผนังอินเวอร์เตอร์ ทาซากิ รุ่น FWEE-I-AF1M มาพร้อม DC Inverter Motor ที่ปรับความเร็วรอบคอมเพรสเซอร์ได้อัตโนมัติตามภาระความเย็นจริงของห้อง ให้ความเย็นเข้าสู่อุณหภูมิที่ตั้งไว้ได้รวดเร็ว จากนั้นทำงานเบาลงเพื่อรักษาอุณหภูมิให้คงที่ เสียงเงียบและประหยัดไฟ\n\nใช้น้ำยา R-32 ที่เป็นมิตรต่อสิ่งแวดล้อม มีขนาดให้เลือกตั้งแต่ 9,000 ถึง 26,000 BTU/hr เหมาะสำหรับห้องนอน ห้องทำงาน ไปจนถึงห้องขนาดกลางที่ต้องการความเย็นทั่วถึง",
+      "btu": [
+        9000,
+        13000,
+        19000,
+        20000,
+        26000
+      ],
+      "images": [
+        "/brands/tasaki/fwee-i-af1m-0.webp",
+        "/brands/tasaki/fwee-i-af1m-1.webp",
+        "/brands/tasaki/fwee-i-af1m-2.webp",
+        "/brands/tasaki/fwee-i-af1m-3.webp",
+        "/brands/tasaki/fwee-i-af1m-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 9000,
+          "unitModel": "FWEE09I-AF1M / CWEE09I-AF1M",
+          "seer": 18.82,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 9724,
+          "powerInputW": 747
+        },
+        {
+          "btu": 13000,
+          "unitModel": "FWEE13I-AF1M / CWEE13I-AF1M",
+          "seer": 18.69,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 13136,
+          "powerInputW": 1171
+        },
+        {
+          "btu": 19000,
+          "unitModel": "FWEE19I-AF1M / CWEE19I-AF1M",
+          "seer": 18.69,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 19107,
+          "powerInputW": 1747
+        },
+        {
+          "btu": 20000,
+          "unitModel": "FWEE20I-AF1M / CWEE20I-AF1M",
+          "seer": 17.39,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 20130,
+          "powerInputW": 1936
+        },
+        {
+          "btu": 26000,
+          "unitModel": "FWEE26I-AF1M / CWEE26I-AF1M",
+          "seer": 18.82,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 26101,
+          "powerInputW": 2343
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fwee-i-af1m-33k",
+      "model": "FWEE-I-AF1M",
+      "type": "wall-mounted",
+      "nameTh": "เครื่องปรับอากาศติดผนัง อินเวอร์เตอร์ 33K-36K",
+      "nameEn": "Wall Type Inverter 33K-36K",
+      "inverter": true,
+      "solar": false,
+      "description": "เครื่องปรับอากาศติดผนังอินเวอร์เตอร์ ทาซากิ รุ่น FWEE-I-AF1M ออกแบบมาเฉพาะสำหรับห้องขนาดใหญ่ 33-40 ตารางเมตร ด้วย DC Inverter Motor ที่ให้กำลังทำความเย็นสูงและปรับรอบการทำงานได้อย่างแม่นยำ มั่นใจได้ว่าห้องขนาดใหญ่จะเย็นทั่วถึงโดยไม่ต้องติดตั้งเครื่องหลายตัว\n\nใช้น้ำยา R-32 ที่เป็นมิตรต่อสิ่งแวดล้อม มีขนาดให้เลือก 33,000 และ 36,000 BTU/hr เหมาะสำหรับห้องนั่งเล่นรวม ห้องประชุมขนาดใหญ่ หรือพื้นที่เปิดโล่งที่ต้องการความเย็นสม่ำเสมอทั่วทั้งห้อง",
+      "btu": [
+        33000,
+        36000
+      ],
+      "images": [
+        "/brands/tasaki/fwee-i-af1m-33k-0.webp",
+        "/brands/tasaki/fwee-i-af1m-33k-1.webp",
+        "/brands/tasaki/fwee-i-af1m-33k-2.webp",
+        "/brands/tasaki/fwee-i-af1m-33k-3.webp"
+      ],
+      "specs": [
+        {
+          "btu": 33000,
+          "unitModel": "FWEE33I-AF1M / CWEE33I-AF1M",
+          "seer": 18.35,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 33096,
+          "powerInputW": 3022
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FWEE36I-AF1M / CWEE36I-AF1M",
+          "seer": 18.34,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 36167,
+          "powerInputW": 3543
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fune-af2",
+      "model": "FUNE-AF2",
+      "type": "ceiling-floor",
+      "nameTh": "เครื่องปรับอากาศตั้งแขวน",
+      "nameEn": "Floor Ceiling Fixed Speed",
+      "inverter": false,
+      "solar": false,
+      "description": "แอร์ตั้งแขวน Tasaki FUNE-AF2 ติดตั้งได้ทั้งแบบตั้งพื้นและแขวนใต้ฝ้า ส่งลมเย็นด้วยโบลเวอร์ 455–2,047 CFM ครอบคลุมพื้นที่กว้าง มอเตอร์พัดลม DC เสียงเงียบ คอยล์เย็นเคลือบ Blue Fin ป้องกันการกัดกร่อน น้ำยา R-32 ฉลากประหยัดไฟเบอร์ 5 สูงสุด 4 ดาว ขนาด 13,000–60,000 BTU/hr เหมาะกับร้านค้า ร้านอาหาร และสำนักงาน",
+      "btu": [
+        13000,
+        19000,
+        26000,
+        30000,
+        36000,
+        40000,
+        44000,
+        48000,
+        56000,
+        60000
+      ],
+      "images": [
+        "/brands/tasaki/fune-af2-0.webp",
+        "/brands/tasaki/fune-af2-1.webp",
+        "/brands/tasaki/fune-af2-2.webp",
+        "/brands/tasaki/fune-af2-3.webp",
+        "/brands/tasaki/fune-af2-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 13000,
+          "unitModel": "FUNE13-AF2 / CHBE13-AF1M",
+          "seer": 14.02,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 13306,
+          "powerInputW": 1014
+        },
+        {
+          "btu": 19000,
+          "unitModel": "FUNE19-AF2 / CHBE19-AF1M",
+          "seer": 13.7,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 19311,
+          "powerInputW": 1502
+        },
+        {
+          "btu": 26000,
+          "unitModel": "FUNE26-AF2 / CHBE26-AF1R",
+          "seer": 13.26,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 26272,
+          "powerInputW": 2118
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FUNE30-AF2 / CHBE30-AF1R",
+          "seer": 12.81,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30537,
+          "powerInputW": 2532
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FUNE30-AF2 / CHBE30-CF1R",
+          "seer": 12.8,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30537,
+          "powerInputW": 2542
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FUNE36-AF2 / CHBE36-AF1R",
+          "seer": 12.73,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36679,
+          "powerInputW": 3050
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FUNE36-AF2 / CHBE36-CF1R",
+          "seer": 12.62,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36679,
+          "powerInputW": 3083
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FUNE40-AF2 / CHBE40-CF1R",
+          "seer": 12.66,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 41626,
+          "powerInputW": 3492
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FUNE40-AF2 / CHBE40-AF1R",
+          "seer": 12.62,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 41626,
+          "powerInputW": 3504
+        },
+        {
+          "btu": 44000,
+          "unitModel": "FUNE44-AF2 / CHBE44-CF1R",
+          "seer": 12.79,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 44697,
+          "powerInputW": 3726
+        },
+        {
+          "btu": 48000,
+          "unitModel": "FUNE48-AF2 / CHBE48-CF1R",
+          "seer": 11.87,
+          "energyLabelStars": 3,
+          "nominalCoolingBtu": 48450,
+          "powerInputW": 4374
+        },
+        {
+          "btu": 56000,
+          "unitModel": "FUNE56-AF2 / CHBE56-CF1R",
+          "seer": 11.53,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 56639,
+          "powerInputW": 5235
+        },
+        {
+          "btu": 60000,
+          "unitModel": "FUNE60-AF2 / CHBE60-CF1R",
+          "seer": 10.53,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 60392,
+          "powerInputW": 6138
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fune-bi-af2",
+      "model": "FUNE-BI-AF2",
+      "type": "ceiling-floor",
+      "nameTh": "เครื่องปรับอากาศตั้งแขวน Inverter (รุ่นพิเศษ)",
+      "nameEn": "Ceiling/Floor Inverter Special",
+      "inverter": true,
+      "solar": false,
+      "description": "แอร์ตั้งแขวนระบบ DC Inverter รุ่นพิเศษ Tasaki FUNE-BI-AF2 ประสิทธิภาพสูงสุดในกลุ่มแอร์ตั้งแขวนของ Tasaki ด้วยค่า SEER สูงสุด 24.12 และฉลากประหยัดไฟเบอร์ 5 สูงสุด 5 ดาว มอเตอร์ DC เสียงเงียบทั้งชุด พร้อมวาล์ว EEV ติดตั้งได้ทั้งแบบตั้งพื้นและแขวนเพดาน ขนาด 13,000–40,000 BTU/hr คุ้มที่สุดสำหรับร้านค้าและสำนักงานที่เปิดแอร์วันละหลายชั่วโมง",
+      "btu": [
+        13000,
+        19000,
+        25000,
+        30000,
+        36000,
+        38000,
+        40000
+      ],
+      "images": [
+        "/brands/tasaki/fune-bi-af2-0.webp"
+      ],
+      "specs": [
+        {
+          "btu": 13000,
+          "unitModel": "FUNE13BI-AF2 / CHNE13BI-AF2R",
+          "seer": 24.12,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 13307,
+          "powerInputW": 845
+        },
+        {
+          "btu": 19000,
+          "unitModel": "FUNE19BI-AF2 / CHNE19BI-AF2R",
+          "seer": 24.08,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 19107,
+          "powerInputW": 1253
+        },
+        {
+          "btu": 25000,
+          "unitModel": "FUNE25BI-AF2 / CHNE25BI-AF2R",
+          "seer": 23.57,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 25249,
+          "powerInputW": 1657
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FUNE30BI-AF2 / CHNE30BI-AF2R",
+          "seer": 22.12,
+          "energyLabelStars": 5,
+          "nominalCoolingBtu": 30367,
+          "powerInputW": 2230
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FUNE36BI-AF2 / CHNE36BI-CF2R",
+          "seer": 21.7,
+          "energyLabelStars": 5,
+          "nominalCoolingBtu": 36508,
+          "powerInputW": 2693
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FUNE36BI-AF2 / CHNE36BI-AF2R",
+          "seer": 21.63,
+          "energyLabelStars": 5,
+          "nominalCoolingBtu": 36508,
+          "powerInputW": 2659
+        },
+        {
+          "btu": 38000,
+          "unitModel": "FUNE38BI-AF2 / CHNE38BI-CF2R",
+          "seer": 21.65,
+          "energyLabelStars": 5,
+          "nominalCoolingBtu": 38214,
+          "powerInputW": 3009
+        },
+        {
+          "btu": 38000,
+          "unitModel": "FUNE38BI-AF2 / CHNE38BI-AF2R",
+          "seer": 21.66,
+          "energyLabelStars": 5,
+          "nominalCoolingBtu": 38214,
+          "powerInputW": 2804
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FUNE40BI-AF2 / CHNE40BI-CF2R",
+          "seer": 21.6,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 40262,
+          "powerInputW": 3324
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FUNE40BI-AF2 / CHNE40BI-AF2R",
+          "seer": 21.59,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 40262,
+          "powerInputW": 3310
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fune-i-af2",
+      "model": "FUNE-I-AF2",
+      "type": "ceiling-floor",
+      "nameTh": "เครื่องปรับอากาศตั้งแขวน Inverter",
+      "nameEn": "Ceiling/Floor Inverter",
+      "inverter": true,
+      "solar": false,
+      "description": "แอร์ตั้งแขวนระบบ DC Inverter Tasaki FUNE-I-AF2 ปรับกำลังทำความเย็นตามความร้อนในห้อง มอเตอร์ DC เสียงเงียบทั้งชุดคอยล์เย็นและคอยล์ร้อน พร้อมวาล์ว EEV SEER สูงสุด 20.55 ฉลากประหยัดไฟเบอร์ 5 สูงสุด 4 ดาว ตัวเครื่องแบบตั้งพื้นเป็นมาตรฐานและเลือกแบบแขวนเพดานได้ ขนาด 13,000–60,000 BTU/hr เหมาะกับร้านค้า ร้านอาหาร สำนักงาน และห้องประชุม",
+      "btu": [
+        13000,
+        18000,
+        24000,
+        30000,
+        36000,
+        40000,
+        44000,
+        48000,
+        56000,
+        60000
+      ],
+      "images": [
+        "/brands/tasaki/fune-i-af2-0.webp"
+      ],
+      "specs": [
+        {
+          "btu": 13000,
+          "unitModel": "FUNE13I-AF2 / CHBE13I-AF1R",
+          "seer": 19.53,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 13818,
+          "powerInputW": 1041
+        },
+        {
+          "btu": 18000,
+          "unitModel": "FUNE18I-AF2 / CHBE18I-AF1R",
+          "seer": 18.41,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 18254,
+          "powerInputW": 1424
+        },
+        {
+          "btu": 24000,
+          "unitModel": "FUNE24I-AF2 / CHBE24I-AF1R",
+          "seer": 17.71,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 24566,
+          "powerInputW": 2003
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FUNE30I-AF2 / CHBE30I-CF1R",
+          "seer": 16.13,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30366,
+          "powerInputW": 2822
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FUNE30I-AF2 / CHBE30I-AF1R",
+          "seer": 17.76,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 30025,
+          "powerInputW": 2457
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FUNE36I-AF2 / CHBE36I-CF1R",
+          "seer": 16.17,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36337,
+          "powerInputW": 3487
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FUNE36I-AF2 / CHBE36I-AF1R",
+          "seer": 17.41,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 36508,
+          "powerInputW": 3101
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FUNE40I-AF2 / CHBE40I-CF1R",
+          "seer": 16.66,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40261,
+          "powerInputW": 4021
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FUNE40I-AF2 / CHBE40I-AF1R",
+          "seer": 16.16,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40602,
+          "powerInputW": 4454
+        },
+        {
+          "btu": 44000,
+          "unitModel": "FUNE44I-AF2 / CHBE44I-CF1R",
+          "seer": 20.55,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 44014,
+          "powerInputW": 3550
+        },
+        {
+          "btu": 48000,
+          "unitModel": "FUNE48I-AF2 / CHBE48I-CF1R",
+          "seer": 17.37,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 48109,
+          "powerInputW": 4085
+        },
+        {
+          "btu": 56000,
+          "unitModel": "FUNE56I-AF2 / CHBE56I-CF1R",
+          "seer": 15.47,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 56127,
+          "powerInputW": 5710
+        },
+        {
+          "btu": 60000,
+          "unitModel": "FUNE60I-AF2 / CHBE60I-CF1R",
+          "seer": 15.07,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 60051,
+          "powerInputW": 6540
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fcae-af2",
+      "model": "FCAE-AF2",
+      "type": "4-way-cassette",
+      "nameTh": "เครื่องปรับอากาศฝังฝ้า 4 ทิศทาง Fixed Speed",
+      "nameEn": "4-Way Cassette Fixed Speed",
+      "inverter": false,
+      "solar": false,
+      "description": "แอร์ฝังฝ้า 4 ทิศทาง Tasaki FCAE-AF2 สำหรับพื้นที่ใหญ่ ขนาด 56,000 และ 60,000 BTU/hr ลมแรง 1,300 CFM กระจายรอบทิศพร้อม Auto Swing มอเตอร์พัดลม DC ปั๊มน้ำทิ้งอัตโนมัติในตัว ฉลากประหยัดไฟเบอร์ 5 ทุกรุ่น น้ำยา R-32 เหมาะกับห้องประชุมใหญ่ ร้านอาหาร โชว์รูม และพื้นที่เชิงพาณิชย์",
+      "btu": [
+        56000,
+        60000
+      ],
+      "images": [
+        "/brands/tasaki/fcae-af2-0.webp"
+      ],
+      "specs": [
+        {
+          "btu": 56000,
+          "unitModel": "FCAE56-AF2 / CHBE56-CF1R",
+          "seer": 11.71,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 56639,
+          "powerInputW": 5156
+        },
+        {
+          "btu": 60000,
+          "unitModel": "FCAE60-AF2 / CHBE60-CF1R",
+          "seer": 10.5,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 60392,
+          "powerInputW": 6187
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fcae-i-af2",
+      "model": "FCAE-I-AF2",
+      "type": "4-way-cassette",
+      "nameTh": "เครื่องปรับอากาศฝังฝ้า 4 ทิศทาง Inverter",
+      "nameEn": "4-Way Cassette Inverter",
+      "inverter": true,
+      "solar": false,
+      "description": "แอร์ฝังฝ้า 4 ทิศทางระบบ DC Inverter Tasaki FCAE-I-AF2 สำหรับพื้นที่ใหญ่ ขนาด 56,000 และ 60,000 BTU/hr มอเตอร์ DC ทั้งชุดพร้อมวาล์ว EEV SEER สูงสุด 15.24 ลมแรง 1,300 CFM กระจายรอบทิศพร้อม Auto Swing ปั๊มน้ำทิ้งอัตโนมัติในตัว ฉลากประหยัดไฟเบอร์ 5 ทุกรุ่น น้ำยา R-32 เหมาะกับห้องประชุมใหญ่ ร้านอาหาร และโชว์รูมที่เปิดแอร์ทั้งวัน",
+      "btu": [
+        56000,
+        60000
+      ],
+      "images": [
+        "/brands/tasaki/fcae-i-af2-0.webp"
+      ],
+      "specs": [
+        {
+          "btu": 56000,
+          "unitModel": "FCAE56I-AF2 / CHBE56I-CF1R",
+          "seer": 15.24,
+          "energyLabelStars": 5,
+          "nominalCoolingBtu": 56127,
+          "powerInputW": 5720
+        },
+        {
+          "btu": 60000,
+          "unitModel": "FCAE60I-AF2 / CHBE60I-CF1R",
+          "seer": 14.83,
+          "energyLabelStars": 5,
+          "nominalCoolingBtu": 60051,
+          "powerInputW": 6544
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fcc-a-aw2",
+      "model": "FCC-A-AW2",
+      "type": "4-way-cassette",
+      "nameTh": "เครื่องปรับอากาศฝังฝ้า 4 ทิศทาง Chilled Water",
+      "nameEn": "4-Way Cassette Chilled Water",
+      "inverter": false,
+      "solar": false,
+      "description": "แอร์ฝังฝ้า 4 ทิศทางระบบน้ำเย็น Tasaki FCC-A-AW2 ต่อเข้ากับระบบ Chilled Water ของอาคารได้โดยตรง ไม่ต้องมีคอยล์ร้อนแยก กระจายลมเย็นรอบทิศพร้อม Auto Swing มอเตอร์พัดลม DC แรงลมระดับเทอร์โบ ตัวเครื่องซ่อนเหนือฝ้าเห็นเพียงหน้ากากเรียบ ขนาด 25,000–48,000 BTU/hr เหมาะกับสำนักงาน โรงแรม และอาคารที่มีระบบน้ำเย็นส่วนกลาง",
+      "btu": [
+        25000,
+        30000,
+        36000,
+        48000
+      ],
+      "images": [
+        "/brands/tasaki/fcc-a-aw2-0.webp"
+      ],
+      "specs": [
+        {
+          "btu": 25000,
+          "unitModel": "FCC25A-AW2",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 25000,
+          "powerInputW": 0
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FCC30A-AW2",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 30000,
+          "powerInputW": 0
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FCC36A-AW2",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 36000,
+          "powerInputW": 0
+        },
+        {
+          "btu": 48000,
+          "unitModel": "FCC48A-AW2",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 48000,
+          "powerInputW": 0
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fche-af1m",
+      "model": "FCHE-AF1M",
+      "type": "4-way-cassette",
+      "nameTh": "เครื่องปรับอากาศฝังฝ้า 4 ทิศทาง Fixed Speed",
+      "nameEn": "4-Way Cassette Fixed Speed",
+      "inverter": false,
+      "solar": false,
+      "description": "แอร์ฝังฝ้า 4 ทิศทาง Tasaki FCHE-AF1M กระจายลมเย็นรอบทิศพร้อม Auto Swing มอเตอร์พัดลม DC ปั๊มน้ำทิ้งอัตโนมัติในตัว ตัวเครื่องซ่อนเหนือฝ้าเห็นเพียงหน้ากากเรียบ ฉลากประหยัดไฟเบอร์ 5 ทุกรุ่น น้ำยา R-32 ขนาด 19,000–48,000 BTU/hr เหมาะกับร้านค้า สำนักงาน และร้านอาหาร",
+      "btu": [
+        19000,
+        25000,
+        30000,
+        36000,
+        40000,
+        45000,
+        48000
+      ],
+      "images": [
+        "/brands/tasaki/fche-af1m-0.webp",
+        "/brands/tasaki/fche-af1m-1.webp",
+        "/brands/tasaki/fche-af1m-2.webp",
+        "/brands/tasaki/fche-af1m-3.webp"
+      ],
+      "specs": [
+        {
+          "btu": 19000,
+          "unitModel": "FCHE19-AF1M / CCHE19-AF1M",
+          "seer": 13.62,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 19209,
+          "powerInputW": 1498
+        },
+        {
+          "btu": 25000,
+          "unitModel": "FCHE25-AF1M / CCHE25-AF1M",
+          "seer": 13.68,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 25879,
+          "powerInputW": 2009
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FCHE30-AF1M / CCHE30-AF1M",
+          "seer": 13.01,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30469,
+          "powerInputW": 2487
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FCHE36-AF1M / CCHE36-AF1M",
+          "seer": 12.79,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36679,
+          "powerInputW": 3044
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FCHE36-AF1M / CCHE36-CF1M",
+          "seer": 12.81,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36951,
+          "powerInputW": 3061
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FCHE40-AF1M / CCHE40-AF1M",
+          "seer": 12.71,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40909,
+          "powerInputW": 3418
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FCHE40-AF1M / CCHE40-CF1M",
+          "seer": 12.79,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40909,
+          "powerInputW": 3440
+        },
+        {
+          "btu": 45000,
+          "unitModel": "FCHE45-AF1M / CCHE45-CF1M",
+          "seer": 11.19,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 45720,
+          "powerInputW": 4339
+        },
+        {
+          "btu": 48000,
+          "unitModel": "FCHE48-AF1M / CCHE48-CF1M",
+          "seer": 11.03,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 48825,
+          "powerInputW": 4702
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fcme-i-af1m",
+      "model": "FCME-I-AF1M",
+      "type": "4-way-cassette",
+      "nameTh": "เครื่องปรับอากาศฝังฝ้า 4 ทิศทาง Inverter",
+      "nameEn": "4-Way Cassette Inverter",
+      "inverter": true,
+      "solar": false,
+      "description": "แอร์ฝังฝ้า 4 ทิศทางระบบอินเวอร์เตอร์ Tasaki FCME-I-AF1M กระจายลมเย็นรอบทิศ 360° ทั่วทั้งห้อง ฉลากประหยัดไฟเบอร์ 5 ทุกรุ่น SEER สูงสุด 18.89 คอยล์ Golden Fins ทั้งชุดคอยล์เย็นและคอยล์ร้อน ตัวเครื่องซ่อนเหนือฝ้าเห็นเพียงหน้ากากเรียบ น้ำยา R-32 ขนาด 18,000–50,000 BTU/hr เหมาะกับสำนักงาน ห้องประชุม ร้านค้า และร้านอาหาร",
+      "btu": [
+        18000,
+        24000,
+        30000,
+        36000,
+        38000,
+        40000,
+        46000,
+        50000
+      ],
+      "images": [
+        "/brands/tasaki/fcme-i-af1m-0.webp",
+        "/brands/tasaki/fcme-i-af1m-1.webp",
+        "/brands/tasaki/fcme-i-af1m-2.webp",
+        "/brands/tasaki/fcme-i-af1m-3.webp",
+        "/brands/tasaki/fcme-i-af1m-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 18000,
+          "unitModel": "FCME18I-AF1M / CCME18I-AF1M",
+          "seer": 18.89,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 18083,
+          "powerInputW": 1608
+        },
+        {
+          "btu": 24000,
+          "unitModel": "FCME24I-AF1M / CCME24I-AF1M",
+          "seer": 17.13,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 24054,
+          "powerInputW": 2340
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FCME30I-AF1M / CCME30I-AF1M",
+          "seer": 17.39,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 30025,
+          "powerInputW": 2930
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FCME36I-AF1M / CCME36I-AF1M",
+          "seer": 17.19,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 36167,
+          "powerInputW": 3540
+        },
+        {
+          "btu": 38000,
+          "unitModel": "FCME38I-AF1M / CCME38I-CF1M",
+          "seer": 17.34,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 38214,
+          "powerInputW": 3500
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FCME40I-AF1M / CCME40I-CF1M",
+          "seer": 17.45,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 40091,
+          "powerInputW": 3600
+        },
+        {
+          "btu": 46000,
+          "unitModel": "FCME46I-AF1M / CCME46I-CF1M",
+          "seer": 15.59,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 46062,
+          "powerInputW": 5294
+        },
+        {
+          "btu": 50000,
+          "unitModel": "FCME50I-AF1M / CCME50I-CF1M",
+          "seer": 15.66,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 50156,
+          "powerInputW": 5410
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fsce-af1",
+      "model": "FSCE-AF1",
+      "type": "1-way-cassette",
+      "nameTh": "เครื่องปรับอากาศฝังฝ้า 1 ทิศทาง Fixed Speed",
+      "nameEn": "1-Way Cassette Fixed Speed",
+      "inverter": false,
+      "solar": false,
+      "description": "แอร์ฝังฝ้า 1 ทิศทาง Tasaki FSCE-AF1 ติดตั้งริมห้องแล้วส่งลมเย็นเข้าสู่พื้นที่ใช้งาน ตัวเครื่องบาง 248 มม. ซ่อนเหนือฝ้า มอเตอร์พัดลม DC พร้อม Auto Swing คอยล์เย็นเคลือบ Blue Fin ฉลากประหยัดไฟเบอร์ 5 ทุกรุ่น สูงสุด 4 ดาว น้ำยา R-32 ขนาด 13,000–60,000 BTU/hr เหมาะกับร้านค้า โชว์รูม และห้องยาว",
+      "btu": [
+        13000,
+        19000,
+        26000,
+        30000,
+        36000,
+        40000,
+        44000,
+        48000,
+        56000,
+        60000
+      ],
+      "images": [
+        "/brands/tasaki/fsce-af1-0.webp",
+        "/brands/tasaki/fsce-af1-1.webp",
+        "/brands/tasaki/fsce-af1-2.webp",
+        "/brands/tasaki/fsce-af1-3.webp",
+        "/brands/tasaki/fsce-af1-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 13000,
+          "unitModel": "FSCE13-AF1 / CHBE13-AF1M",
+          "seer": 13.81,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 13306,
+          "powerInputW": 1024
+        },
+        {
+          "btu": 19000,
+          "unitModel": "FSCE19-AF1 / CHBE19-AF1M",
+          "seer": 13.96,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 19311,
+          "powerInputW": 1473
+        },
+        {
+          "btu": 26000,
+          "unitModel": "FSCE26-AF1 / CHBE26-AF1R",
+          "seer": 13.28,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 26272,
+          "powerInputW": 2116
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FSCE30-AF1 / CHBE30-AF1R",
+          "seer": 12.83,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30537,
+          "powerInputW": 2520
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FSCE30-AF1 / CHBE30-CF1R",
+          "seer": 12.78,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30537,
+          "powerInputW": 2529
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FSCE36-AF1 / CHBE36-AF1R",
+          "seer": 12.72,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36679,
+          "powerInputW": 3060
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FSCE36-AF1 / CHBE36-CF1R",
+          "seer": 12.63,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36679,
+          "powerInputW": 3083
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FSCE40-AF1 / CHBE40-CF1R",
+          "seer": 12.68,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40261,
+          "powerInputW": 3405
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FSCE40-AF1 / CHBE40-AF1R",
+          "seer": 12.63,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40261,
+          "powerInputW": 3418
+        },
+        {
+          "btu": 44000,
+          "unitModel": "FSCE44-AF1 / CHBE44-CF1R",
+          "seer": 12.77,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 44697,
+          "powerInputW": 3710
+        },
+        {
+          "btu": 48000,
+          "unitModel": "FSCE48-AF1 / CHBE48-CF1R",
+          "seer": 11.88,
+          "energyLabelStars": 3,
+          "nominalCoolingBtu": 48450,
+          "powerInputW": 4361
+        },
+        {
+          "btu": 56000,
+          "unitModel": "FSCE56-AF1 / CHBE56-CF1R",
+          "seer": 11.78,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 56639,
+          "powerInputW": 5125
+        },
+        {
+          "btu": 60000,
+          "unitModel": "FSCE60-AF1 / CHBE60-CF1R",
+          "seer": 10.62,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 60392,
+          "powerInputW": 6088
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fsce-i-af1",
+      "model": "FSCE-I-AF1",
+      "type": "1-way-cassette",
+      "nameTh": "เครื่องปรับอากาศฝังฝ้า 1 ทิศทาง Inverter",
+      "nameEn": "1-Way Cassette Inverter",
+      "inverter": true,
+      "solar": false,
+      "description": "แอร์ฝังฝ้า 1 ทิศทางระบบ DC Inverter Tasaki FSCE-I-AF1 ติดตั้งริมห้องแล้วส่งลมเย็นเข้าสู่พื้นที่ใช้งาน ตัวเครื่องบาง 248 มม. ซ่อนเหนือฝ้า มอเตอร์ DC ทั้งชุดพร้อมวาล์ว EEV SEER สูงสุด 20.56 ฉลากประหยัดไฟเบอร์ 5 ทุกรุ่น สูงสุด 4 ดาว น้ำยา R-32 ขนาด 13,000–60,000 BTU/hr เหมาะกับร้านค้า โชว์รูม ห้องยาว และพื้นที่ที่อยากให้ฝ้ากลางห้องเรียบ",
+      "btu": [
+        13000,
+        18000,
+        24000,
+        30000,
+        36000,
+        40000,
+        44000,
+        48000,
+        56000,
+        60000
+      ],
+      "images": [
+        "/brands/tasaki/fsce-i-af1-0.webp",
+        "/brands/tasaki/fsce-i-af1-1.webp",
+        "/brands/tasaki/fsce-i-af1-2.webp",
+        "/brands/tasaki/fsce-i-af1-3.webp",
+        "/brands/tasaki/fsce-i-af1-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 13000,
+          "unitModel": "FSCE13I-AF1 / CHBE13I-AF1R",
+          "seer": 19.59,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 13136,
+          "powerInputW": 1030
+        },
+        {
+          "btu": 18000,
+          "unitModel": "FSCE18I-AF1 / CHBE18I-AF1R",
+          "seer": 18.43,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 18254,
+          "powerInputW": 1420
+        },
+        {
+          "btu": 24000,
+          "unitModel": "FSCE24I-AF1 / CHBE24I-AF1R",
+          "seer": 17.72,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 24566,
+          "powerInputW": 1998
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FSCE30I-AF1 / CHBE30I-AF1R",
+          "seer": 17.76,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 30025,
+          "powerInputW": 2451
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FSCE30I-AF1 / CHBE30I-CF1R",
+          "seer": 16.17,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30025,
+          "powerInputW": 2819
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FSCE36I-AF1 / CHBE36I-CF1R",
+          "seer": 16.19,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36167,
+          "powerInputW": 3480
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FSCE36I-AF1 / CHBE36I-AF1R",
+          "seer": 17.42,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 36167,
+          "powerInputW": 3089
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FSCE40I-AF1 / CHBE40I-CF1R",
+          "seer": 16.7,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40091,
+          "powerInputW": 4018
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FSCE40I-AF1 / CHBE40I-AF1R",
+          "seer": 16.19,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40091,
+          "powerInputW": 4432
+        },
+        {
+          "btu": 44000,
+          "unitModel": "FSCE44I-AF1 / CHBE44I-CF1R",
+          "seer": 20.56,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 44014,
+          "powerInputW": 3548
+        },
+        {
+          "btu": 48000,
+          "unitModel": "FSCE48I-AF1 / CHBE48I-CF1R",
+          "seer": 17.39,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 48109,
+          "powerInputW": 4067
+        },
+        {
+          "btu": 56000,
+          "unitModel": "FSCE56I-AF1 / CHBE56I-CF1R",
+          "seer": 15.5,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 56127,
+          "powerInputW": 5702
+        },
+        {
+          "btu": 60000,
+          "unitModel": "FSCE60I-AF1 / CHBE60I-CF1R",
+          "seer": 15.08,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 60051,
+          "powerInputW": 6527
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fide-af2",
+      "model": "FIDE-AF2",
+      "type": "ceiling-concealed",
+      "nameTh": "เครื่องปรับอากาศซ่อนในฝ้า Fixed Speed",
+      "nameEn": "Ceiling Concealed Fixed Speed",
+      "inverter": false,
+      "solar": false,
+      "description": "แอร์ซ่อนฝ้าแบบต่อท่อลม Tasaki FIDE-AF2 ตัวเครื่องซ่อนเหนือฝ้า ในห้องเห็นเพียงช่องจ่ายลม ตัวเครื่องสูงเพียง 280 มม. แรงลมเทอร์โบด้วยโบลเวอร์และมอเตอร์ DC คอยล์เย็นเคลือบ Blue Fin ฉลากประหยัดไฟเบอร์ 5 สูงสุด 4 ดาว น้ำยา R-32 ขนาด 13,000–60,000 BTU/hr เหมาะกับบ้าน ร้านค้า และสำนักงานที่ต้องการห้องเรียบ",
+      "btu": [
+        13100,
+        19100,
+        26300,
+        30400,
+        36200,
+        41100,
+        44700,
+        48500,
+        56100,
+        60100
+      ],
+      "images": [
+        "/brands/tasaki/fide-af2-0.webp",
+        "/brands/tasaki/fide-af2-1.webp",
+        "/brands/tasaki/fide-af2-2.webp",
+        "/brands/tasaki/fide-af2-3.webp",
+        "/brands/tasaki/fide-af2-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 13100,
+          "unitModel": "FIDE13-AF2 / CHBE13-AF1M",
+          "seer": 13.8,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 13306,
+          "powerInputW": 1036
+        },
+        {
+          "btu": 19100,
+          "unitModel": "FIDE19-AF2 / CHBE19-AF1M",
+          "seer": 13.64,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 19311,
+          "powerInputW": 1514
+        },
+        {
+          "btu": 26300,
+          "unitModel": "FIDE26-AF2 / CHBE26-AF1R",
+          "seer": 13.35,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 26272,
+          "powerInputW": 2118
+        },
+        {
+          "btu": 30400,
+          "unitModel": "FIDE30-AF2 / CHBE30-AF1R",
+          "seer": 12.84,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30537,
+          "powerInputW": 2575
+        },
+        {
+          "btu": 30400,
+          "unitModel": "FIDE30-AF2 / CHBE30-CF1R",
+          "seer": 12.81,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30537,
+          "powerInputW": 2554
+        },
+        {
+          "btu": 36200,
+          "unitModel": "FIDE36-AF2 / CHBE36-CF1R",
+          "seer": 12.87,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36679,
+          "powerInputW": 3028
+        },
+        {
+          "btu": 36200,
+          "unitModel": "FIDE36-AF2 / CHBE36-AF1R",
+          "seer": 12.65,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36679,
+          "powerInputW": 3079
+        },
+        {
+          "btu": 41100,
+          "unitModel": "FIDE40-AF2 / CHBE40-CF1R",
+          "seer": 12.76,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 41626,
+          "powerInputW": 3466
+        },
+        {
+          "btu": 41100,
+          "unitModel": "FIDE40-AF2 / CHBE40-AF1R",
+          "seer": 12.68,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 41626,
+          "powerInputW": 3487
+        },
+        {
+          "btu": 44700,
+          "unitModel": "FIDE44-AF2 / CHBE44-CF1R",
+          "seer": 12.02,
+          "energyLabelStars": 3,
+          "nominalCoolingBtu": 44697,
+          "powerInputW": 3959
+        },
+        {
+          "btu": 48500,
+          "unitModel": "FIDE48-AF2 / CHBE48-CF1R",
+          "seer": 11.91,
+          "energyLabelStars": 3,
+          "nominalCoolingBtu": 48450,
+          "powerInputW": 4368
+        },
+        {
+          "btu": 56100,
+          "unitModel": "FIDE56-AF2 / CHBE56-CF1R",
+          "seer": 11.57,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 56639,
+          "powerInputW": 5236
+        },
+        {
+          "btu": 60100,
+          "unitModel": "FIDE60-AF2 / CHBE60-CF1R",
+          "seer": 10.5,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 60392,
+          "powerInputW": 6171
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fide-i-af2",
+      "model": "FIDE-I-AF2",
+      "type": "ceiling-concealed",
+      "nameTh": "เครื่องปรับอากาศซ่อนในฝ้า Inverter",
+      "nameEn": "Ceiling Concealed Inverter",
+      "inverter": true,
+      "solar": false,
+      "description": "แอร์ซ่อนฝ้าแบบต่อท่อลมระบบ DC Inverter Tasaki FIDE-I-AF2 ตัวเครื่องซ่อนเหนือฝ้า ในห้องเห็นเพียงช่องจ่ายลม มอเตอร์ DC ทั้งชุดพร้อมวาล์ว EEV SEER สูงสุด 20.47 ฉลากเบอร์ 5 สูงสุด 4 ดาว ตัวเครื่องสูงเพียง 280 มม. น้ำยา R-32 ขนาด 13,000–60,000 BTU/hr เหมาะกับบ้าน โชว์รูม ร้านค้า และสำนักงานที่ต้องการห้องเรียบ",
+      "btu": [
+        13800,
+        18300,
+        24600,
+        30000,
+        36300,
+        40600,
+        44000,
+        48100,
+        56100,
+        60100
+      ],
+      "images": [
+        "/brands/tasaki/fide-i-af2-0.webp",
+        "/brands/tasaki/fide-i-af2-1.webp",
+        "/brands/tasaki/fide-i-af2-2.webp",
+        "/brands/tasaki/fide-i-af2-3.webp",
+        "/brands/tasaki/fide-i-af2-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 13800,
+          "unitModel": "FIDE13I-AF2 / CHBE13I-AF1R",
+          "seer": 19.42,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 13818,
+          "powerInputW": 1045
+        },
+        {
+          "btu": 18300,
+          "unitModel": "FIDE18I-AF2 / CHBE18I-AF1R",
+          "seer": 18.49,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 18254,
+          "powerInputW": 1425
+        },
+        {
+          "btu": 24600,
+          "unitModel": "FIDE24I-AF2 / CHBE24I-AF1R",
+          "seer": 17.84,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 24566,
+          "powerInputW": 1978
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FIDE30I-AF2 / CHBE30I-CF1R",
+          "seer": 16.27,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30366,
+          "powerInputW": 2805
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FIDE30I-AF2 / CHBE30I-AF1R",
+          "seer": 17.74,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 30025,
+          "powerInputW": 2447
+        },
+        {
+          "btu": 36300,
+          "unitModel": "FIDE36I-AF2 / CHBE36I-CF1R",
+          "seer": 16.23,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36337,
+          "powerInputW": 3493
+        },
+        {
+          "btu": 36300,
+          "unitModel": "FIDE36I-AF2 / CHBE36I-AF1R",
+          "seer": 17.48,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 36508,
+          "powerInputW": 3111
+        },
+        {
+          "btu": 40600,
+          "unitModel": "FIDE40I-AF2 / CHBE40I-CF1R",
+          "seer": 16.51,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40261,
+          "powerInputW": 4030
+        },
+        {
+          "btu": 40600,
+          "unitModel": "FIDE40I-AF2 / CHBE40I-AF1R",
+          "seer": 16.16,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40602,
+          "powerInputW": 4438
+        },
+        {
+          "btu": 44000,
+          "unitModel": "FIDE44I-AF2 / CHBE44I-CF1R",
+          "seer": 20.47,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 44014,
+          "powerInputW": 3555
+        },
+        {
+          "btu": 48100,
+          "unitModel": "FIDE48I-AF2 / CHBE48I-CF1R",
+          "seer": 19.27,
+          "energyLabelStars": 3,
+          "nominalCoolingBtu": 48109,
+          "powerInputW": 4090
+        },
+        {
+          "btu": 56100,
+          "unitModel": "FIDE56I-AF2 / CHBE56I-CF1R",
+          "seer": 15.34,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 56127,
+          "powerInputW": 5715
+        },
+        {
+          "btu": 60100,
+          "unitModel": "FIDE60I-AF2 / CHBE60I-CF1R",
+          "seer": 14.96,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 60051,
+          "powerInputW": 6545
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "ffs-c-ad2",
+      "model": "FFS-C-AD2",
+      "type": "floor-standing",
+      "nameTh": "เครื่องปรับอากาศตู้ตั้งพื้น (DX)",
+      "nameEn": "Floor Standing DX",
+      "inverter": false,
+      "solar": false,
+      "description": "เครื่องปรับอากาศตู้ตั้งพื้นระบบ DX ทาซากิ รุ่น FFS-C-AD2 ออกแบบมาสำหรับพื้นที่อุตสาหกรรมและเชิงพาณิชย์ขนาดใหญ่ที่ต้องการกำลังทำความเย็นสูง ทำงานร่วมกับชุดคอยล์ร้อนแยกต่างหากแบบระบบสารทำความเย็นโดยตรง มีขนาดให้เลือกตั้งแต่ 75,000 ถึง 300,000 BTU/hr ครอบคลุมโรงงาน คลังสินค้า และอาคารขนาดใหญ่ที่ต้องการความเย็นกำลังสูง",
+      "btu": [
+        75000,
+        100000,
+        125000,
+        150000,
+        200000,
+        250000,
+        300000
+      ],
+      "images": [
+        "/brands/tasaki/ffs-c-ad2-0.webp",
+        "/brands/tasaki/ffs-c-ad2-1.webp",
+        "/brands/tasaki/ffs-c-ad2-2.webp",
+        "/brands/tasaki/ffs-c-ad2-3.webp",
+        "/brands/tasaki/ffs-c-ad2-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 75000,
+          "unitModel": "FFS075C-AD2TDT1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 75000,
+          "powerInputW": 480
+        },
+        {
+          "btu": 100000,
+          "unitModel": "FFS100C-AD2TDT1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 100000,
+          "powerInputW": 640
+        },
+        {
+          "btu": 125000,
+          "unitModel": "FFS125C-AD2TDT1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 125000,
+          "powerInputW": 640
+        },
+        {
+          "btu": 150000,
+          "unitModel": "FFS150C-AD2TDT1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 150000,
+          "powerInputW": 1510
+        },
+        {
+          "btu": 200000,
+          "unitModel": "FFS200C-AD2TDT2",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 200000,
+          "powerInputW": 1510
+        },
+        {
+          "btu": 250000,
+          "unitModel": "FFS250C-AD2TDT2",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 250000,
+          "powerInputW": 3640
+        },
+        {
+          "btu": 300000,
+          "unitModel": "FFS300C-AD2TDT2",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 300000,
+          "powerInputW": 3640
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "ffs-c-aw1",
+      "model": "FFS-C-AW1",
+      "type": "floor-standing",
+      "nameTh": "เครื่องปรับอากาศตู้ตั้งพื้น Chilled Water",
+      "nameEn": "Floor Standing Chilled Water",
+      "inverter": false,
+      "solar": false,
+      "description": "เครื่องปรับอากาศตู้ตั้งพื้นระบบน้ำเย็น ทาซากิ รุ่น FFS-C-AW1 เชื่อมต่อกับระบบ Chilled Water ส่วนกลางของอาคาร เหมาะสำหรับโครงการขนาดใหญ่ที่มีระบบทำน้ำเย็นส่วนกลางอยู่แล้ว มีขนาดให้เลือกตั้งแต่ 60,000 ถึง 300,000 BTU/hr ครอบคลุมพื้นที่ตั้งแต่ห้องขนาดกลางไปจนถึงพื้นที่อุตสาหกรรมขนาดใหญ่ภายในอาคารเดียวกัน",
+      "btu": [
+        60000,
+        75000,
+        100000,
+        125000,
+        150000,
+        200000,
+        250000,
+        300000
+      ],
+      "images": [
+        "/brands/tasaki/ffs-c-aw1-0.webp"
+      ],
+      "specs": [
+        {
+          "btu": 60000,
+          "unitModel": "FFS060C-AW1NDF1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 60000,
+          "powerInputW": 360
+        },
+        {
+          "btu": 75000,
+          "unitModel": "FFS075C-AW1NDF1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 75000,
+          "powerInputW": 360
+        },
+        {
+          "btu": 100000,
+          "unitModel": "FFS100C-AW1NDF1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 100000,
+          "powerInputW": 480
+        },
+        {
+          "btu": 125000,
+          "unitModel": "FFS125C-AW1NDF1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 125000,
+          "powerInputW": 480
+        },
+        {
+          "btu": 150000,
+          "unitModel": "FFS150C-AW1NDF1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 150000,
+          "powerInputW": 600
+        },
+        {
+          "btu": 200000,
+          "unitModel": "FFS200C-AW1NDF1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 200000,
+          "powerInputW": 850
+        },
+        {
+          "btu": 250000,
+          "unitModel": "FFS250C-AW1NDF1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 250000,
+          "powerInputW": 600
+        },
+        {
+          "btu": 300000,
+          "unitModel": "FFS300C-AW1NDF1",
+          "seer": 0,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 300000,
+          "powerInputW": 600
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "ffse-af2",
+      "model": "FFSE-AF2",
+      "type": "floor-standing",
+      "nameTh": "เครื่องปรับอากาศตู้ตั้งพื้น Fixed Speed",
+      "nameEn": "Floor Standing Fixed Speed",
+      "inverter": false,
+      "solar": false,
+      "description": "เครื่องปรับอากาศตู้ตั้งพื้น ทาซากิ รุ่น FFSE-AF2 ออกแบบมาให้ส่งลมเย็นได้ไกล เหมาะสำหรับห้องขนาดใหญ่หรือพื้นที่เปิดโล่ง ติดตั้งง่ายแบบตั้งพื้นโดยไม่ต้องเจาะฝ้าเพดาน ได้รับฉลากประหยัดไฟเบอร์ 5 สูงสุดถึง 4 ดาว มีขนาดให้เลือกตั้งแต่ 26,300 ถึง 60,100 BTU/hr เหมาะสำหรับห้องโถง ร้านค้าขนาดใหญ่ หรือพื้นที่จัดกิจกรรมที่ต้องการความเย็นทั่วถึง",
+      "btu": [
+        26300,
+        30400,
+        36200,
+        41100,
+        44000,
+        48100,
+        56100,
+        60100
+      ],
+      "images": [
+        "/brands/tasaki/ffse-af2-0.webp",
+        "/brands/tasaki/ffse-af2-1.webp",
+        "/brands/tasaki/ffse-af2-2.webp",
+        "/brands/tasaki/ffse-af2-3.webp",
+        "/brands/tasaki/ffse-af2-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 26300,
+          "unitModel": "FFSE26-AF2 / CHBE26-AF1R",
+          "seer": 13.28,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 26272,
+          "powerInputW": 2115
+        },
+        {
+          "btu": 30400,
+          "unitModel": "FFSE30-AF2 / CHBE30-CF1R",
+          "seer": 12.73,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30537,
+          "powerInputW": 2554
+        },
+        {
+          "btu": 30400,
+          "unitModel": "FFSE30-AF2 / CHBE30-AF1R",
+          "seer": 12.77,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30537,
+          "powerInputW": 2589
+        },
+        {
+          "btu": 36200,
+          "unitModel": "FFSE36-AF2 / CHBE36-AF1R",
+          "seer": 12.76,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36679,
+          "powerInputW": 3062
+        },
+        {
+          "btu": 36200,
+          "unitModel": "FFSE36-AF2 / CHBE36-CF1R",
+          "seer": 12.69,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36679,
+          "powerInputW": 3078
+        },
+        {
+          "btu": 41100,
+          "unitModel": "FFSE40-AF2 / CHBE40-CF1R",
+          "seer": 12.64,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 41626,
+          "powerInputW": 3548
+        },
+        {
+          "btu": 41100,
+          "unitModel": "FFSE40-AF2 / CHBE40-AF1R",
+          "seer": 12.7,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 41626,
+          "powerInputW": 3481
+        },
+        {
+          "btu": 44000,
+          "unitModel": "FFSE44-AF2 / CHBE44-CF1R",
+          "seer": 12.6,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 44697,
+          "powerInputW": 3760
+        },
+        {
+          "btu": 48100,
+          "unitModel": "FFSE48-AF2 / CHBE48-CF1R",
+          "seer": 11.79,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 48450,
+          "powerInputW": 4390
+        },
+        {
+          "btu": 56100,
+          "unitModel": "FFSE56-AF2 / CHBE56-CF1R",
+          "seer": 11.52,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 56639,
+          "powerInputW": 5243
+        },
+        {
+          "btu": 60100,
+          "unitModel": "FFSE60-AF2 / CHBE60-CF1R",
+          "seer": 10.52,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 60392,
+          "powerInputW": 6143
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "ffse-i-af2",
+      "model": "FFSE-I-AF2",
+      "type": "floor-standing",
+      "nameTh": "เครื่องปรับอากาศตู้ตั้งพื้น Inverter",
+      "nameEn": "Floor Standing Inverter",
+      "inverter": true,
+      "solar": false,
+      "description": "แอร์ตู้ตั้งพื้นระบบ DC Inverter Tasaki FFSE-I-AF2 ตั้งพื้นได้โดยไม่ต้องเจาะฝ้า ใช้พื้นที่ติดตั้งน้อย ดูแลรักษาง่าย มอเตอร์ DC ทั้งชุดพร้อมวาล์ว EEV SEER สูงสุด 20.46 ฉลากประหยัดไฟเบอร์ 5 สูงสุด 4 ดาว น้ำยา R-32 ขนาด 24,600–60,100 BTU/hr เหมาะกับโชว์รูม ร้านอาหาร ห้องประชุม และพื้นที่กว้าง",
+      "btu": [
+        24600,
+        30000,
+        36500,
+        40600,
+        44000,
+        48100,
+        56100,
+        60100
+      ],
+      "images": [
+        "/brands/tasaki/ffse-i-af2-0.webp",
+        "/brands/tasaki/ffse-i-af2-1.webp",
+        "/brands/tasaki/ffse-i-af2-2.webp",
+        "/brands/tasaki/ffse-i-af2-3.webp",
+        "/brands/tasaki/ffse-i-af2-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 24600,
+          "unitModel": "FFSE24I-AF2 / CHBE24I-AF1R",
+          "seer": 17.69,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 24566,
+          "powerInputW": 2001
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FFSE30I-AF2 / CHBE30I-CF1R",
+          "seer": 16.13,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30366,
+          "powerInputW": 2802
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FFSE30I-AF2 / CHBE30I-AF1R",
+          "seer": 17.45,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 30025,
+          "powerInputW": 2457
+        },
+        {
+          "btu": 36500,
+          "unitModel": "FFSE36I-AF2 / CHBE36I-AF1R",
+          "seer": 17.3,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 36508,
+          "powerInputW": 3122
+        },
+        {
+          "btu": 36500,
+          "unitModel": "FFSE36I-AF2 / CHBE36I-CF1R",
+          "seer": 16.18,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36508,
+          "powerInputW": 3492
+        },
+        {
+          "btu": 40600,
+          "unitModel": "FFSE40I-AF2 / CHBE40I-AF1R",
+          "seer": 16.2,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40602,
+          "powerInputW": 4450
+        },
+        {
+          "btu": 40600,
+          "unitModel": "FFSE40I-AF2 / CHBE40I-CF1R",
+          "seer": 16.5,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40261,
+          "powerInputW": 4029
+        },
+        {
+          "btu": 44000,
+          "unitModel": "FFSE44I-AF2 / CHBE44I-CF1R",
+          "seer": 20.46,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 44014,
+          "powerInputW": 3547
+        },
+        {
+          "btu": 48100,
+          "unitModel": "FFSE48I-AF2 / CHBE48I-CF1R",
+          "seer": 17.18,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 48109,
+          "powerInputW": 4083
+        },
+        {
+          "btu": 56100,
+          "unitModel": "FFSE56I-AF2 / CHBE56I-CF1R",
+          "seer": 15.19,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 56127,
+          "powerInputW": 5709
+        },
+        {
+          "btu": 60100,
+          "unitModel": "FFSE60I-AF2 / CHBE60I-CF1R",
+          "seer": 14.86,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 60051,
+          "powerInputW": 6539
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fcme-i-af1-solar-hybrid",
+      "model": "FCME-I-AF1 Solar Hybrid",
+      "type": "solar-hybrid",
+      "nameTh": "เครื่องปรับอากาศฝังฝ้า 4 ทิศทาง Solar Hybrid",
+      "nameEn": "4-Way Cassette Solar Hybrid",
+      "inverter": true,
+      "solar": true,
+      "description": "แอร์ฝังฝ้า 4 ทิศทาง Tasaki FCME-I-AF1 Solar Hybrid ใช้ไฟจากแผงโซลาร์เซลล์ร่วมกับไฟบ้าน ช่วงกลางวันที่เปิดแอร์หนักที่สุด แสงแดดจะช่วยแบ่งภาระค่าไฟ กระจายลมเย็นรอบทิศ 360° ระบบอินเวอร์เตอร์น้ำยา R-32 ฉลากประหยัดไฟเบอร์ 5 ทุกรุ่น ขนาด 18,000–50,000 BTU/hr เหมาะกับสำนักงาน ห้องประชุม ร้านค้า และร้านอาหารที่เปิดแอร์ตอนกลางวัน",
+      "btu": [
+        18000,
+        24000,
+        30000,
+        36000,
+        38000,
+        40000,
+        46000,
+        50000
+      ],
+      "images": [
+        "/brands/tasaki/fcme-i-af1-solar-hybrid-0.webp",
+        "/brands/tasaki/fcme-i-af1-solar-hybrid-1.webp",
+        "/brands/tasaki/fcme-i-af1-solar-hybrid-2.webp",
+        "/brands/tasaki/fcme-i-af1-solar-hybrid-3.webp",
+        "/brands/tasaki/fcme-i-af1-solar-hybrid-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 18000,
+          "unitModel": "FCME18I-AF1M / CCME18I-AF1M",
+          "seer": 18.89,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 18083,
+          "powerInputW": 1608
+        },
+        {
+          "btu": 24000,
+          "unitModel": "FCME24I-AF1M / CCME24I-AF1M",
+          "seer": 17.13,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 24054,
+          "powerInputW": 2340
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FCME30I-AF1M / CCME30I-AF1M",
+          "seer": 17.39,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 30025,
+          "powerInputW": 2930
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FCME36I-AF1M / CCME36I-AF1M",
+          "seer": 17.19,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 36167,
+          "powerInputW": 3540
+        },
+        {
+          "btu": 38000,
+          "unitModel": "FCME38I-AF1M / CCME38I-CF1M",
+          "seer": 17.34,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 38214,
+          "powerInputW": 3500
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FCME40I-AF1M / CCME40I-CF1M",
+          "seer": 17.45,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 40091,
+          "powerInputW": 3600
+        },
+        {
+          "btu": 46000,
+          "unitModel": "FCME46I-AF1M / CCME46I-CF1M",
+          "seer": 15.59,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 46062,
+          "powerInputW": 5294
+        },
+        {
+          "btu": 50000,
+          "unitModel": "FCME50I-AF1M / CCME50I-CF1M",
+          "seer": 15.66,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 50156,
+          "powerInputW": 5410
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "ffse-i-af2-solar",
+      "model": "FFSE-I-AF2 Solar",
+      "type": "solar-hybrid",
+      "nameTh": "เครื่องปรับอากาศตู้ตั้งพื้น Solar Hybrid",
+      "nameEn": "Floor Standing Solar Hybrid",
+      "inverter": true,
+      "solar": true,
+      "description": "แอร์ตู้ตั้งพื้น Tasaki FFSE-I-AF2 Solar Hybrid ใช้ไฟจากแผงโซลาร์เซลล์ร่วมกับไฟบ้าน ตั้งพื้นได้โดยไม่ต้องเจาะฝ้า ใช้พื้นที่ติดตั้งน้อย ดูแลรักษาง่าย ระบบ DC Inverter พร้อม EEV มอเตอร์ DC ฉลากประหยัดไฟเบอร์ 5 สูงสุด 4 ดาว ขนาด 24,600–60,100 BTU/hr เหมาะกับโชว์รูม ร้านอาหาร ห้องประชุม และพื้นที่กว้างที่เปิดแอร์ตอนกลางวัน",
+      "btu": [
+        24600,
+        30000,
+        36500,
+        40600,
+        44000,
+        48100,
+        56100,
+        60100
+      ],
+      "images": [
+        "/brands/tasaki/ffse-i-af2-solar-0.webp",
+        "/brands/tasaki/ffse-i-af2-solar-1.webp",
+        "/brands/tasaki/ffse-i-af2-solar-2.webp",
+        "/brands/tasaki/ffse-i-af2-solar-3.webp",
+        "/brands/tasaki/ffse-i-af2-solar-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 24600,
+          "unitModel": "FFSE24I-AF2 / CHBE24I-AF1R",
+          "seer": 17.69,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 24566,
+          "powerInputW": 2001
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FFSE30I-AF2 / CHBE30I-CF1R",
+          "seer": 16.13,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 30366,
+          "powerInputW": 2802
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FFSE30I-AF2 / CHBE30I-AF1R",
+          "seer": 17.45,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 30025,
+          "powerInputW": 2457
+        },
+        {
+          "btu": 36500,
+          "unitModel": "FFSE36I-AF2 / CHBE36I-CF1R",
+          "seer": 16.18,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 36508,
+          "powerInputW": 3492
+        },
+        {
+          "btu": 36500,
+          "unitModel": "FFSE36I-AF2 / CHBE36I-AF1R",
+          "seer": 17.3,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 36508,
+          "powerInputW": 3122
+        },
+        {
+          "btu": 40600,
+          "unitModel": "FFSE40I-AF2 / CHBE40I-CF1R",
+          "seer": 16.5,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 40261,
+          "powerInputW": 4029
+        },
+        {
+          "btu": 40600,
+          "unitModel": "FFSE40I-AF2 / CHBE40I-AF1R",
+          "seer": 16.2,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 40602,
+          "powerInputW": 4450
+        },
+        {
+          "btu": 44000,
+          "unitModel": "FFSE44I-AF2 / CHBE44I-CF1R",
+          "seer": 20.46,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 44014,
+          "powerInputW": 3547
+        },
+        {
+          "btu": 48100,
+          "unitModel": "FFSE48I-AF2 / CHBE48I-CF1R",
+          "seer": 17.18,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 48109,
+          "powerInputW": 4083
+        },
+        {
+          "btu": 56100,
+          "unitModel": "FFSE56I-AF2 / CHBE56I-CF1R",
+          "seer": 15.19,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 56127,
+          "powerInputW": 5709
+        },
+        {
+          "btu": 60100,
+          "unitModel": "FFSE60I-AF2 / CHBE60I-CF1R",
+          "seer": 14.86,
+          "energyLabelStars": null,
+          "nominalCoolingBtu": 60051,
+          "powerInputW": 6539
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fide-i-af2-solar-hybrid",
+      "model": "FIDE-I-AF2 Solar Hybrid",
+      "type": "solar-hybrid",
+      "nameTh": "เครื่องปรับอากาศซ่อนในฝ้า Solar Hybrid",
+      "nameEn": "Ceiling Concealed Solar Hybrid",
+      "inverter": true,
+      "solar": true,
+      "description": "แอร์ซ่อนฝ้าแบบต่อท่อลม Tasaki FIDE-I-AF2 Solar Hybrid ใช้ไฟจากแผงโซลาร์เซลล์ร่วมกับไฟบ้าน ตัวเครื่องซ่อนเหนือฝ้า ในห้องเห็นเพียงช่องจ่ายลม ระบบ DC Inverter พร้อมวาล์ว EEV มอเตอร์ DC ทั้งชุด SEER สูงสุด 20.47 ตัวเครื่องสูงเพียง 280 มม. ขนาด 13,000–60,000 BTU/hr เหมาะกับบ้าน โชว์รูม ร้านค้า และสำนักงานที่ต้องการห้องเรียบ",
+      "btu": [
+        13800,
+        18300,
+        24600,
+        30000,
+        36300,
+        40600,
+        44000,
+        48100,
+        56100,
+        60100
+      ],
+      "images": [
+        "/brands/tasaki/fide-i-af2-solar-hybrid-0.webp",
+        "/brands/tasaki/fide-i-af2-solar-hybrid-1.webp",
+        "/brands/tasaki/fide-i-af2-solar-hybrid-2.webp",
+        "/brands/tasaki/fide-i-af2-solar-hybrid-3.webp",
+        "/brands/tasaki/fide-i-af2-solar-hybrid-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 13800,
+          "unitModel": "FIDE13I-AF2 / CHBE13I-AF1R",
+          "seer": 19.42,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 13818,
+          "powerInputW": 1045
+        },
+        {
+          "btu": 18300,
+          "unitModel": "FIDE18I-AF2 / CHBE18I-AF1R",
+          "seer": 18.49,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 18254,
+          "powerInputW": 1425
+        },
+        {
+          "btu": 24600,
+          "unitModel": "FIDE24I-AF2 / CHBE24I-AF1R",
+          "seer": 17.84,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 24566,
+          "powerInputW": 1978
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FIDE30I-AF2 / CHBE30I-CF1R",
+          "seer": 16.27,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30366,
+          "powerInputW": 2805
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FIDE30I-AF2 / CHBE30I-AF1R",
+          "seer": 17.74,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 30025,
+          "powerInputW": 2447
+        },
+        {
+          "btu": 36300,
+          "unitModel": "FIDE36I-AF2 / CHBE36I-CF1R",
+          "seer": 16.23,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36337,
+          "powerInputW": 3493
+        },
+        {
+          "btu": 36300,
+          "unitModel": "FIDE36I-AF2 / CHBE36I-AF1R",
+          "seer": 17.48,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 36508,
+          "powerInputW": 3111
+        },
+        {
+          "btu": 40600,
+          "unitModel": "FIDE40I-AF2 / CHBE40I-CF1R",
+          "seer": 16.51,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40261,
+          "powerInputW": 4030
+        },
+        {
+          "btu": 40600,
+          "unitModel": "FIDE40I-AF2 / CHBE40I-AF1R",
+          "seer": 16.16,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40602,
+          "powerInputW": 4438
+        },
+        {
+          "btu": 44000,
+          "unitModel": "FIDE44I-AF2 / CHBE44I-CF1R",
+          "seer": 20.47,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 44014,
+          "powerInputW": 3555
+        },
+        {
+          "btu": 48100,
+          "unitModel": "FIDE48I-AF2 / CHBE48I-CF1R",
+          "seer": 19.27,
+          "energyLabelStars": 3,
+          "nominalCoolingBtu": 48109,
+          "powerInputW": 4090
+        },
+        {
+          "btu": 56100,
+          "unitModel": "FIDE56I-AF2 / CHBE56I-CF1R",
+          "seer": 15.34,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 56127,
+          "powerInputW": 5715
+        },
+        {
+          "btu": 60100,
+          "unitModel": "FIDE60I-AF2 / CHBE60I-CF1R",
+          "seer": 14.96,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 60051,
+          "powerInputW": 6545
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fune-i-af2-solar-hybrid",
+      "model": "FUNE-I-AF2 Solar Hybrid",
+      "type": "solar-hybrid",
+      "nameTh": "เครื่องปรับอากาศตั้งแขวน Solar Hybrid",
+      "nameEn": "Ceiling/Floor Solar Hybrid",
+      "inverter": true,
+      "solar": true,
+      "description": "แอร์ตั้งแขวน Tasaki FUNE-I-AF2 Solar Hybrid ใช้ไฟจากแผงโซลาร์เซลล์ร่วมกับไฟบ้าน ตัวเครื่องแบบตั้งพื้นเป็นมาตรฐาน และเลือกแบบแขวนเพดานได้ ระบบ DC Inverter พร้อม EEV มอเตอร์ DC เสียงเงียบ SEER สูงสุด 20.55 พร้อม Auto Swing ขึ้น–ลง ขนาด 13,000–60,000 BTU/hr เหมาะกับร้านค้า ร้านตัดผม ร้านอาหาร และสำนักงานที่เปิดแอร์ตอนกลางวัน",
+      "btu": [
+        13000,
+        18000,
+        24000,
+        30000,
+        36000,
+        40000,
+        44000,
+        48000,
+        56000,
+        60000
+      ],
+      "images": [
+        "/brands/tasaki/fune-i-af2-solar-hybrid-0.webp",
+        "/brands/tasaki/fune-i-af2-solar-hybrid-1.webp",
+        "/brands/tasaki/fune-i-af2-solar-hybrid-2.webp",
+        "/brands/tasaki/fune-i-af2-solar-hybrid-3.webp",
+        "/brands/tasaki/fune-i-af2-solar-hybrid-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 13000,
+          "unitModel": "FUNE13I-AF2 / CHBE13I-AF1R",
+          "seer": 19.53,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 13818,
+          "powerInputW": 1041
+        },
+        {
+          "btu": 18000,
+          "unitModel": "FUNE18I-AF2 / CHBE18I-AF1R",
+          "seer": 18.41,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 18254,
+          "powerInputW": 1424
+        },
+        {
+          "btu": 24000,
+          "unitModel": "FUNE24I-AF2 / CHBE24I-AF1R",
+          "seer": 17.71,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 24566,
+          "powerInputW": 2003
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FUNE30I-AF2 / CHBE30I-CF1R",
+          "seer": 16.13,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 30366,
+          "powerInputW": 2822
+        },
+        {
+          "btu": 30000,
+          "unitModel": "FUNE30I-AF2 / CHBE30I-AF1R",
+          "seer": 17.76,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 30025,
+          "powerInputW": 2457
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FUNE36I-AF2 / CHBE36I-AF1R",
+          "seer": 17.41,
+          "energyLabelStars": 1,
+          "nominalCoolingBtu": 36508,
+          "powerInputW": 3101
+        },
+        {
+          "btu": 36000,
+          "unitModel": "FUNE36I-AF2 / CHBE36I-CF1R",
+          "seer": 16.17,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 36337,
+          "powerInputW": 3487
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FUNE40I-AF2 / CHBE40I-CF1R",
+          "seer": 16.66,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40261,
+          "powerInputW": 4021
+        },
+        {
+          "btu": 40000,
+          "unitModel": "FUNE40I-AF2 / CHBE40I-AF1R",
+          "seer": 16.16,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 40602,
+          "powerInputW": 4454
+        },
+        {
+          "btu": 44000,
+          "unitModel": "FUNE44I-AF2 / CHBE44I-CF1R",
+          "seer": 20.55,
+          "energyLabelStars": 4,
+          "nominalCoolingBtu": 44014,
+          "powerInputW": 3550
+        },
+        {
+          "btu": 48000,
+          "unitModel": "FUNE48I-AF2 / CHBE48I-CF1R",
+          "seer": 17.37,
+          "energyLabelStars": 2,
+          "nominalCoolingBtu": 48109,
+          "powerInputW": 4085
+        },
+        {
+          "btu": 56000,
+          "unitModel": "FUNE56I-AF2 / CHBE56I-CF1R",
+          "seer": 15.47,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 56127,
+          "powerInputW": 5710
+        },
+        {
+          "btu": 60000,
+          "unitModel": "FUNE60I-AF2 / CHBE60I-CF1R",
+          "seer": 15.07,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 60051,
+          "powerInputW": 6540
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    },
+    {
+      "slug": "fwce-i-af1m-solar-hybrid",
+      "model": "FWCE-I-AF1M Solar Hybrid",
+      "type": "solar-hybrid",
+      "nameTh": "เครื่องปรับอากาศติดผนัง Solar Hybrid",
+      "nameEn": "Wall Type Solar Hybrid",
+      "inverter": true,
+      "solar": true,
+      "description": "แอร์ติดผนัง Tasaki FWCE-I-AF1M Solar Hybrid ใช้ไฟจากแผงโซลาร์เซลล์ร่วมกับไฟบ้าน ห้องที่เปิดแอร์ตอนกลางวันได้แดดช่วยแบ่งค่าไฟ ระบบอินเวอร์เตอร์น้ำยา R-32 ฉลากประหยัดไฟเบอร์ 5 ทุกรุ่น แรงลมระดับเทอร์โบ ฟินสีทองป้องกันการกัดกร่อน และระบบทำความสะอาดเครื่อง ขนาด 13,000, 19,000 และ 25,000 BTU/hr เหมาะกับบ้าน ห้องทำงาน และร้านค้าขนาดเล็ก",
+      "btu": [
+        13000,
+        19000,
+        25000
+      ],
+      "images": [
+        "/brands/tasaki/fwce-i-af1m-solar-hybrid-0.webp",
+        "/brands/tasaki/fwce-i-af1m-solar-hybrid-1.webp",
+        "/brands/tasaki/fwce-i-af1m-solar-hybrid-2.webp",
+        "/brands/tasaki/fwce-i-af1m-solar-hybrid-3.webp",
+        "/brands/tasaki/fwce-i-af1m-solar-hybrid-4.webp"
+      ],
+      "specs": [
+        {
+          "btu": 13000,
+          "unitModel": "FWCE13I-AF1M / CWCE13I-AF1M",
+          "seer": 18.28,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 12283,
+          "powerInputW": 1089
+        },
+        {
+          "btu": 19000,
+          "unitModel": "FWCE19I-AF1M / CWCE19I-AF1M",
+          "seer": 17.54,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 18083,
+          "powerInputW": 1646
+        },
+        {
+          "btu": 25000,
+          "unitModel": "FWCE25I-AF1M / CWCE25I-AF1M",
+          "seer": 18.43,
+          "energyLabelStars": 0,
+          "nominalCoolingBtu": 24054,
+          "powerInputW": 2081
+        }
+      ],
+      "sourceUrl": "https://www.tasaki.co.th"
+    }
+  ]
+}

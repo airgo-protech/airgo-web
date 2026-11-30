@@ -1,0 +1,37 @@
+import Link from 'next/link'
+import { navItems } from './nav'
+import { company, lineHref, telHref } from '@/lib/site'
+import { getDict, href, type Locale } from '@/lib/i18n'
+import { Logo } from './Logo'
+import { MobileMenu } from './MobileMenu'
+import { ThemeToggle } from './ThemeToggle'
+import { LangSwitch } from './LangSwitch'
+
+export function Header({ lang }: { lang: Locale }) {
+  const t = getDict(lang)
+  const items = navItems(lang)
+  return (
+    <header className="sticky top-0 z-40 border-b border-rule bg-page/95 backdrop-blur">
+      <div className="container-x flex h-16 items-center justify-between gap-3">
+        <Link href={href(lang, '/')} className="shrink-0" aria-label={lang === 'en' ? company.nameEn : company.nameTh}>
+          <Logo className="h-10 w-auto" />
+        </Link>
+        <nav className="hidden items-center gap-1 lg:flex" aria-label={t.menu}>
+          {items.map((n) => (
+            <Link key={n.href} href={n.href} className="rounded-lg px-3 py-2 text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-heading">
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-1.5">
+          <a href={telHref(company.phone)} data-track="call" className="mr-1 hidden text-sm font-semibold text-heading xl:block">{company.phone}</a>
+          {company.lineId && <a href={lineHref(company.lineId)} target="_blank" rel="noopener" data-track="line" className="btn btn-line mr-1 hidden !px-3 !py-2 text-sm md:inline-flex">LINE</a>}
+          <LangSwitch lang={lang} label={t.switchTo} title={t.switchLabel} />
+          <ThemeToggle labels={t.theme} />
+          <Link href={href(lang, '/contact')} className="btn btn-primary ml-1 hidden !py-2 text-sm sm:inline-flex">{t.quoteCta}</Link>
+          <MobileMenu items={[...items, { href: href(lang, '/contact'), label: `${t.nav.contact} / ${t.quoteCta}` }]} label={t.menu} />
+        </div>
+      </div>
+    </header>
+  )
+}
