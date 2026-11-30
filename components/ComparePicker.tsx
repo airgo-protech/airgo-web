@@ -9,7 +9,7 @@ export type CatalogEntry = {
   slug: string; model: string; brand: string; type: string; name: string; image: string; range: string; inverter: boolean
   sizes: { btu: number; variant: number; label: string }[]
 }
-type Brand = { name: string; logo: string; count: number }
+type Brand = { name: string; slug: string; logo: string; count: number }
 type T = {
   slots: string[]; pickBrand: string; noModels: string; pickModel: string; pickSize: string; choose: string; change: string
   allTypes: string; close: string; remove: string; add: string; share: string; copied: string
@@ -121,8 +121,8 @@ export function ComparePicker({ catalog, brands, selected, t }: { catalog: Catal
               const on = b.name === brand
               return (
                 <button key={b.name} type="button" disabled={!b.count} onClick={() => { setBrand(b.name); setType('') }} aria-pressed={on}
-                  className={`relative grid h-16 place-items-center rounded-xl border bg-white px-3 transition disabled:cursor-not-allowed ${on ? 'border-brand ring-2 ring-brand/30' : 'border-rule hover:border-brand'} ${b.count ? '' : 'opacity-40 grayscale'}`}>
-                  <BrandLogo name={b.name} logo={b.logo} className="h-7 w-full" />
+                  className={`logo-tile relative grid h-16 place-items-center rounded-xl border px-3 transition disabled:cursor-not-allowed ${on ? 'border-brand ring-2 ring-brand/30' : 'border-rule hover:border-brand'} ${b.count ? '' : 'opacity-40 grayscale'}`}>
+                  <BrandLogo name={b.name} logo={b.logo} slug={b.slug} className="h-7 w-full" />
                   {!b.count && <span className="absolute -bottom-2 rounded-full bg-surface px-2 text-[10px] font-medium text-muted ring-1 ring-rule">{t.noModels}</span>}
                 </button>
               )

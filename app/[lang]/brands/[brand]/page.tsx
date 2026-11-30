@@ -5,7 +5,7 @@ import { getBrand, getBrandCatalog } from '@/lib/catalog'
 import { PageHeader } from '@/components/PageHeader'
 import { ProductCard } from '@/components/ProductCard'
 import { QuoteForm } from '@/components/QuoteForm'
-import { BrandLogo, DARK_LOGOS } from '@/components/BrandLogo'
+import { BrandLogo } from '@/components/BrandLogo'
 import { alternates, getDict, hasLocale, href, locales, pick, shortType } from '@/lib/i18n'
 
 export const revalidate = 3600
@@ -36,7 +36,6 @@ export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[b
   const d = getDict(lang)
   const t = d.brands
   const types = await getBrandCatalog(brand.id)
-  const darkLogo = DARK_LOGOS[brand.slug]
 
   return (
     <>
@@ -51,10 +50,7 @@ export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[b
       )}
       <div className="container-x py-10">
         {brand.logo && (
-          <div className="mb-6">
-            <span className={`inline-flex rounded-xl border border-rule bg-white px-5 py-3 ${darkLogo ? 'theme-light-only' : ''}`}><BrandLogo name={brand.name} logo={brand.logo} className="h-10 w-40" /></span>
-            {darkLogo && <span className="theme-dark-only"><BrandLogo name={brand.name} logo={darkLogo} className="h-10 w-40" /></span>}
-          </div>
+          <span className="logo-tile mb-6 inline-flex rounded-xl border border-rule px-5 py-3"><BrandLogo name={brand.name} logo={brand.logo} slug={brand.slug} className="h-10 w-40" /></span>
         )}
         {types.map((ty) => (
           <section key={ty.slug} id={ty.slug} className="scroll-mt-32 py-6">

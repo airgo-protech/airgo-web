@@ -26,8 +26,8 @@ export default async function BrandsPage({ params }: PageProps<'/[lang]/brands'>
       <div className="container-x grid gap-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
         {brands.map((b) => (
           <Link key={b.slug} href={href(lang, `/brands/${b.slug}`)} className={`group overflow-hidden rounded-2xl border bg-card transition hover:-translate-y-0.5 hover:shadow-lg ${b.featured ? 'border-tasaki ring-2 ring-tasaki/30' : 'border-rule hover:border-brand'}`}>
-            <div className="grid h-36 place-items-center bg-white px-10">
-              <BrandLogo name={b.name} logo={b.logo} className="h-14 w-full max-w-[200px] transition group-hover:scale-105" />
+            <div className="logo-tile grid h-36 place-items-center px-10">
+              <BrandLogo name={b.name} logo={b.logo} slug={b.slug} className="h-14 w-full max-w-[200px] transition group-hover:scale-105" />
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-rule p-5">
               <div>

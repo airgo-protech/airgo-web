@@ -112,3 +112,11 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
 }
 :root[data-theme="dark"] .theme-dark-only { display: revert; }
 :root[data-theme="dark"] .theme-light-only { display: none; }
+
+/* Brand-logo tile: white in light theme; in dark theme a dark tile with the
+   white/dark-friendly logo variant (see DARK_LOGOS in components/BrandLogo.tsx). */
+.logo-tile { background: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-tile { background: radial-gradient(120% 120% at 50% 0%, #262b33 0%, #1a1d24 70%); }
+}
+:root[data-theme="dark"] .logo-tile { background: radial-gradient(120% 120% at 50% 0%, #262b33 0%, #1a1d24 70%); }

@@ -78,8 +78,8 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {brands.map((b) => (
             <Link key={b.slug} href={href(lang, `/brands/${b.slug}`)} aria-label={b.name} title={b.name}
-              className={`group grid h-24 place-items-center rounded-2xl border bg-white px-5 transition hover:-translate-y-0.5 hover:shadow-lg ${b.featured ? 'border-tasaki ring-2 ring-tasaki/30' : 'border-rule hover:border-brand'}`}>
-              <BrandLogo name={b.name} logo={b.logo} className="h-10 w-full max-w-[140px] transition group-hover:scale-105" />
+              className={`logo-tile group grid h-24 place-items-center rounded-2xl border px-5 transition hover:-translate-y-0.5 hover:shadow-lg ${b.featured ? 'border-tasaki ring-2 ring-tasaki/30' : 'border-rule hover:border-brand'}`}>
+              <BrandLogo name={b.name} logo={b.logo} slug={b.slug} className="h-10 w-full max-w-[140px] transition group-hover:scale-105" />
             </Link>
           ))}
         </div>

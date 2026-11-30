@@ -48,8 +48,8 @@ export default async function ComparePage({ params, searchParams }: PageProps<'/
     }
   })
 
-  const allBrands = await prisma.brand.findMany({ orderBy: { sortOrder: 'asc' }, select: { name: true, logo: true } })
-  const brands = allBrands.map((b) => ({ name: b.name, logo: b.logo, count: catalog.filter((c) => c.brand === b.name).length }))
+  const allBrands = await prisma.brand.findMany({ orderBy: { sortOrder: 'asc' }, select: { name: true, slug: true, logo: true } })
+  const brands = allBrands.map((b) => ({ name: b.name, slug: b.slug, logo: b.logo, count: catalog.filter((c) => c.brand === b.name).length }))
 
   const items: CompareItem[] = keys.flatMap((k) => {
     const p = products.find((x) => x.slug === k.slug)
