@@ -31,7 +31,7 @@ export function CompareTable({ items, lang, t }: { items: CompareItem[]; lang: '
               <th className="sticky left-0 z-20 min-w-[120px] bg-card md:min-w-[200px]" />
               {items.map((i) => (
                 <th key={i.slug + i.spec.id} className="min-w-[170px] p-3 text-center font-normal">
-                  <div className="relative mx-auto aspect-[4/3] w-full max-w-[200px] rounded-xl bg-img">
+                  <div className="relative mx-auto aspect-[4/3] w-full max-w-[200px] rounded-xl stage">
                     {i.image && <Image src={i.image} alt={`${i.brand} ${i.model}`} fill sizes="200px" className="object-contain p-2" />}
                   </div>
                   <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-tasaki">{i.brand}</p>

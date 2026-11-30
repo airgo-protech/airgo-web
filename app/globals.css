@@ -92,3 +92,14 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
 /* TIS (มอก.) marks are black line art: invert them on dark backgrounds. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tis-icon { filter: invert(1); } }
 :root[data-theme="dark"] .tis-icon { filter: invert(1); }
+
+/* Product photo backdrop ("studio stage"). Product images are transparent
+   cut-outs, so the stage can follow the theme: soft white in light mode, a dark
+   grey with a gentle spotlight behind the unit in dark mode. */
+@layer components {
+  .stage { background: radial-gradient(120% 90% at 50% 55%, #ffffff 0%, #eef1f5 75%); }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .stage { background: radial-gradient(90% 75% at 50% 58%, #3a404b 0%, #252a32 45%, #1b1f26 100%); }
+}
+:root[data-theme="dark"] .stage { background: radial-gradient(90% 75% at 50% 58%, #3a404b 0%, #252a32 45%, #1b1f26 100%); }

@@ -9,7 +9,7 @@ export function ProductCard({ lang, slug, model, nameTh, nameEn, images, btu, in
   const name = pick(lang, nameTh, nameEn)
   return (
     <Link href={href(lang, `/products/${slug}`)} className="group flex flex-col overflow-hidden rounded-2xl border border-rule bg-card transition hover:-translate-y-0.5 hover:border-brand hover:shadow-lg">
-      <div className="relative aspect-[4/3] bg-img">
+      <div className="relative aspect-[4/3] stage">
         {images[0] && <Image src={images[0]} alt={`${brandName ?? ''} ${model} ${name}`.trim()} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-contain p-3 transition group-hover:scale-[1.03] md:p-4" />}
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {inverter && <span className="rounded-full bg-tasaki px-2 py-0.5 text-[11px] font-semibold text-white">Inverter</span>}
