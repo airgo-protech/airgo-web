@@ -37,6 +37,23 @@ export function ProjectGallery({ images, title, labels }: { images: string[]; ti
         )}
       </button>
 
+      {/* album strip: small, lazy-loaded thumbnails (only fetched when the card scrolls into view) */}
+      {images.length > 1 && (
+        <div className="grid grid-cols-4 gap-1 border-t border-rule bg-card p-1">
+          {images.slice(1, 5).map((src, n) => {
+            const i = n + 1
+            const more = i === 4 && images.length > 5 ? images.length - 5 : 0
+            return (
+              <button key={src} type="button" onClick={() => setOpen(i)} aria-label={`${labels.viewAll} ${i + 1}/${images.length}`}
+                className="group relative aspect-square overflow-hidden rounded-md bg-surface">
+                <Image src={src} alt="" fill sizes="96px" loading="lazy" className="object-cover transition duration-300 group-hover:scale-105" />
+                {more > 0 && <span className="absolute inset-0 grid place-items-center bg-black/55 text-sm font-semibold text-white">+{more}</span>}
+              </button>
+            )
+          })}
+        </div>
+      )}
+
       {open != null && (
         <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[60] flex flex-col bg-black" onClick={close}
           onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
