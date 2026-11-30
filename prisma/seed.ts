@@ -10,6 +10,7 @@ import path from 'node:path'
 import { prisma } from '../lib/db'
 import { hashPassword } from '../lib/password'
 import tasaki from '../data/tasaki.json'
+import tasakiSpecs from '../data/tasaki-specs.json'
 import { projects } from '../data/projects'
 
 const brands: { slug: string; name: string; featured?: boolean; sortOrder: number; logo?: string; tagline: string; taglineEn?: string; description: string; descriptionEn?: string }[] = [
@@ -69,6 +70,23 @@ async function main() {
     newProducts++
   }
 
+  // Full catalog specs (data/tasaki-specs.json, exported from tasaki.co.th).
+  // Technical fields only — this never touches the admin's prices.
+  let specRows = 0
+  for (const [slug, rows] of Object.entries(tasakiSpecs as Record<string, Record<string, unknown>[]>)) {
+    const product = await prisma.product.findUnique({ where: { slug }, select: { id: true } })
+    if (!product) continue
+    for (const row of rows) {
+      const { btu, unitModel, ...tech } = row as { btu: number; unitModel: string } & Record<string, unknown>
+      await prisma.productSpec.upsert({
+        where: { productId_btu_unitModel: { productId: product.id, btu, unitModel } },
+        update: tech,
+        create: { productId: product.id, btu, unitModel, ...tech },
+      })
+      specRows++
+    }
+  }
+
   let files: string[] = []
   try { files = readdirSync(path.join(process.cwd(), 'public', 'projects')) } catch {}
   let newProjects = 0
@@ -93,7 +111,7 @@ async function main() {
     })
     console.log(`seed: created first admin ${email}`)
   }
-  console.log(`seed: +${newProducts} products, +${newProjects} projects (existing rows left untouched)`)
+  console.log(`seed: +${newProducts} products, +${newProjects} projects, ${specRows} spec rows synced (prices and admin edits untouched)`)
 }
 
 main().catch((e) => { console.error(e); process.exit(1) }).finally(() => prisma.$disconnect())

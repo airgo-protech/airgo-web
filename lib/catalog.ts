@@ -14,7 +14,7 @@ export const getBrandCatalog = (brandId: number) =>
 export const getProduct = (slug: string) =>
   prisma.product.findFirst({
     where: { slug, hidden: false },
-    include: { brand: true, type: true, specs: { orderBy: { btu: 'asc' } } },
+    include: { brand: true, type: true, specs: { orderBy: [{ btu: 'asc' }, { unitModel: 'asc' }] } },
   })
 
 export const getProductSlugs = () => prisma.product.findMany({ where: { hidden: false }, select: { slug: true, updatedAt: true } })

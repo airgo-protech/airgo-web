@@ -88,3 +88,7 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
   .eyebrow { font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
   .prose-th p { line-height: 1.85; }
 }
+
+/* TIS (มอก.) marks are black line art: invert them on dark backgrounds. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tis-icon { filter: invert(1); } }
+:root[data-theme="dark"] .tis-icon { filter: invert(1); }

@@ -63,16 +63,70 @@ model Product {
 
 // One row per BTU size. Prices are optional: null = "ขอราคา" (ask for a quote).
 // priceWholesale is the unit-only dealer price and is never rendered publicly.
+// One row per BTU size, mirroring the manufacturer catalog's spec sheet
+// (same fields as tasaki.co.th). Technical fields are synced from
+// data/tasaki-specs.json on deploy; prices are admin-only and never synced.
+// Prices: null = "ขอราคา". priceUnitOnly / priceWholesale are never rendered publicly.
 model ProductSpec {
   id                String   @id @default(cuid())
   productId         String
   product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
   btu               Int
   unitModel         String   @default("")
-  nominalCoolingBtu Int?
-  powerInputW       Int?
-  seer              Float?
-  energyLabelStars  Int?
+
+  // ── Overall ──
+  nominalAirFlowCfm        Int?
+  powerSourceOverallVPhHz  String  @default("")
+  nominalCoolingBtu        Int?
+  powerInputW              Int?
+  seer                     Float?
+  energyLabelStars         Int?
+  matchingCoolingCapacityW Int?
+  cop                      Float?
+  iplv                     Float?
+  totalRunningAmpA         Float?
+  tisStandardNo            String  @default("")
+
+  // ── Fan coil unit (indoor) ──
+  powerSourceVPhHz      String @default("")
+  indoorCoilType        String @default("")
+  indoorFanType         String @default("")
+  indoorFanQty          Int?
+  indoorMotorType       String @default("")
+  indoorFanPowerOutputW Int?
+  indoorDimensionMm     String @default("")
+  indoorWeightKg        Float?
+
+  // ── Condensing unit (outdoor) ──
+  outdoorPowerSourceVPhHz String @default("")
+  compressorType          String @default("")
+  compressorPowerInputW   Int?
+  condenserCoilType       String @default("")
+  outdoorFanType          String @default("")
+  outdoorFanQty           Int?
+  outdoorMotorType        String @default("")
+  outdoorFanPowerOutputW  Int?
+  outdoorFanRlaAmp        Float?
+  outdoorDimensionMm      String @default("")
+  outdoorWeightKg         Float?
+  shippingWeightKg        Float?
+
+  // ── Refrigerant ──
+  refrigerant         String @default("")
+  meteringDevice      String @default("")
+  refrigerantCircuits Int?
+  refrigerantChargeKg Float?
+
+  // ── Piping ──
+  connectionSuctionIn  String @default("")
+  connectionLiquidIn   String @default("")
+  connectionDrainIn    String @default("")
+  connectionWaterInOut String @default("")
+  waterFlowRate        String @default("")
+  waterPressureDropKpa Float?
+  maxIndoorUnits       Int?
+
+  // ── Prices (admin) ──
   priceInstalled    Int?
   priceUnitOnly     Int?
   priceWholesale    Int?

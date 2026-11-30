@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { btuRange, formatBaht, formatBtu, getProduct, getProductSlugs, getRelated } from '@/lib/catalog'
+import { btuRange, getProduct, getProductSlugs, getRelated } from '@/lib/catalog'
 import { SITE_URL, company } from '@/lib/site'
 import { alternates, getDict, hasLocale, href, locales, pick, type Locale } from '@/lib/i18n'
 import { Gallery } from '@/components/Gallery'
 import { JsonLd } from '@/components/JsonLd'
 import { ProductCard } from '@/components/ProductCard'
 import { QuoteForm } from '@/components/QuoteForm'
+import { SpecTable, type PublicSpec } from '@/components/SpecTable'
 
 export const revalidate = 3600
 
@@ -51,7 +52,8 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
   const name = pick(lang, p.nameTh, p.nameEn)
   const typeName = pick(lang, p.type.nameTh, p.type.nameEn)
   const description = describe(lang, p)
-  const hasPrice = p.specs.some((s) => s.priceInstalled)
+  // Strip internal prices before anything reaches the client component.
+  const publicSpecs: PublicSpec[] = p.specs.map(({ priceUnitOnly: _u, priceWholesale: _w, productId: _p, ...rest }) => rest)
   const prices = p.specs.map((s) => s.priceInstalled).filter((n): n is number => !!n)
   const url = `${SITE_URL}${href(lang, `/products/${p.slug}`)}`
 
@@ -110,37 +112,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
           </div>
         </div>
 
-        {p.specs.length > 0 && (
-          <section className="mt-14">
-            <h2 className="text-2xl font-bold text-heading">{t.specsTitle(p.model)}</h2>
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-rule bg-card">
-              <table className="w-full min-w-[640px] text-sm">
-                <thead className="bg-surface text-left text-muted">
-                  <tr>
-                    <th className="px-4 py-3 font-semibold">{t.cols.size}</th><th className="px-4 py-3 font-semibold">{t.cols.model}</th>
-                    <th className="px-4 py-3 font-semibold">{t.cols.capacity}</th><th className="px-4 py-3 font-semibold">{t.cols.power}</th>
-                    <th className="px-4 py-3 font-semibold">{t.cols.seer}</th><th className="px-4 py-3 font-semibold">{t.cols.label}</th>
-                    {hasPrice && <th className="px-4 py-3 font-semibold">{t.cols.price}</th>}
-                  </tr>
-                </thead>
-                <tbody>
-                  {p.specs.map((s) => (
-                    <tr key={s.id} className="border-t border-rule">
-                      <td className="px-4 py-3 font-semibold text-heading">{formatBtu(s.btu)} BTU</td>
-                      <td className="px-4 py-3">{s.unitModel || '–'}</td>
-                      <td className="px-4 py-3">{s.nominalCoolingBtu ? formatBtu(s.nominalCoolingBtu) : '–'}</td>
-                      <td className="px-4 py-3">{s.powerInputW ? formatBtu(s.powerInputW) : '–'}</td>
-                      <td className="px-4 py-3">{s.seer ?? '–'}</td>
-                      <td className="px-4 py-3 text-amber-500">{s.energyLabelStars ? '★'.repeat(s.energyLabelStars) : '–'}</td>
-                      {hasPrice && <td className="px-4 py-3 font-semibold">{s.priceInstalled ? formatBaht(s.priceInstalled) : t.ask}</td>}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-2 text-xs text-muted">{t.specNote}</p>
-          </section>
-        )}
+        <SpecTable specs={publicSpecs} lang={lang} title={t.specsTitle(p.model)} note={t.specNote} />
 
         <section id="quote" className="mt-14 grid scroll-mt-24 gap-8 rounded-3xl border border-rule bg-card p-6 md:grid-cols-[1fr_1.4fr] md:p-10">
           <div>
