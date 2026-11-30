@@ -9,7 +9,7 @@ export function MobileMenu({ items, label }: { items: { href: string; label: str
   const [prev, setPrev] = useState(pathname)
   if (pathname !== prev) { setPrev(pathname); setOpen(false) }
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={label} className="grid size-10 place-items-center rounded-lg border border-rule text-ink">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}

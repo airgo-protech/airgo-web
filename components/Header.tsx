@@ -16,15 +16,15 @@ export function Header({ lang }: { lang: Locale }) {
         <Link href={href(lang, '/')} className="shrink-0" aria-label={lang === 'en' ? company.nameEn : company.nameTh}>
           <Logo className="h-10 w-auto" />
         </Link>
-        <nav className="hidden items-center gap-1 lg:flex" aria-label={t.menu}>
+        <nav className="hidden items-center gap-0.5 whitespace-nowrap xl:flex" aria-label={t.menu}>
           {items.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded-lg px-3 py-2 text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-heading">
+            <Link key={n.href} href={n.href} className="rounded-lg px-2.5 py-2 text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-heading">
               {n.label}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-1.5">
-          <a href={telHref(company.phone)} data-track="call" className="mr-1 hidden text-sm font-semibold text-heading xl:block">{company.phone}</a>
+          <a href={telHref(company.phone)} data-track="call" className="mr-1 hidden whitespace-nowrap text-sm font-semibold text-heading 2xl:block">{company.phone}</a>
           {company.lineId && <a href={lineHref(company.lineId)} target="_blank" rel="noopener" data-track="line" className="btn btn-line mr-1 hidden !px-3 !py-2 text-sm md:inline-flex">LINE</a>}
           <LangSwitch lang={lang} label={t.switchTo} title={t.switchLabel} />
           <ThemeToggle labels={t.theme} />

@@ -31,7 +31,7 @@ const th = {
   langName: 'ไทย',
   switchTo: 'EN',
   switchLabel: 'Switch to English',
-  nav: { products: 'สินค้า', tasaki: 'แอร์ Tasaki', brands: 'แบรนด์', projectWork: 'งานโครงการ', projects: 'ผลงาน', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา' },
+  nav: { products: 'สินค้า', compare: 'เปรียบเทียบ', tasaki: 'แอร์ Tasaki', brands: 'แบรนด์', projectWork: 'งานโครงการ', projects: 'ผลงาน', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา' },
   menu: 'เมนู',
   quoteCta: 'ขอใบเสนอราคา',
   call: 'โทร',
@@ -148,6 +148,14 @@ const th = {
     doneTitle: 'ได้รับข้อมูลแล้ว ขอบคุณครับ', doneBody: 'ทีมขายจะติดต่อกลับภายในวันทำการ',
     errors: { kind: 'กรุณาเลือกประเภทงาน', name: 'กรุณากรอกชื่อ', phone: 'กรุณากรอกเบอร์โทรให้ถูกต้อง' },
   },
+  compare: {
+    metaTitle: 'เปรียบเทียบแอร์ สเปก ค่าไฟ SEER ราคา',
+    metaDescription: 'เปรียบเทียบแอร์ Tasaki และแบรนด์อื่นสูงสุด 3 รุ่น ดูความเย็นจริง กำลังไฟ SEER ฉลากเบอร์ 5 ขนาดเครื่อง น้ำยา และท่อ แบบเทียบกันทีละบรรทัด',
+    title: 'เปรียบเทียบแอร์', intro: 'เลือกได้สูงสุด 3 รุ่น ข้ามประเภทได้ แถวที่ค่าไม่เท่ากันจะถูกไฮไลต์',
+    slot: (n: number) => `รุ่นที่ ${n}`, pickModel: 'เลือกรุ่น…', pickSize: 'ขนาด', remove: 'นำออก', add: '+ เพิ่มรุ่น',
+    onlyDiff: 'แสดงเฉพาะที่ต่างกัน', empty: 'เลือกอย่างน้อย 2 รุ่นเพื่อเริ่มเปรียบเทียบ', viewProduct: 'ดูรุ่นนี้', quote: 'ขอราคารุ่นที่เลือก',
+    share: 'คัดลอกลิงก์', copied: 'คัดลอกแล้ว', compareThis: 'เปรียบเทียบรุ่นนี้', phase1: 'ไฟ 1 เฟส', phase3: 'ไฟ 3 เฟส',
+  },
   notFound: { title: 'ไม่พบหน้าที่ต้องการ', body: 'หน้านี้อาจถูกย้ายแล้ว ลองดูสินค้าหรือติดต่อทีมขาย', products: 'ดูสินค้า', contact: 'ติดต่อเรา' },
 }
 
@@ -159,7 +167,7 @@ const en: Dict = {
   langName: 'English',
   switchTo: 'TH',
   switchLabel: 'เปลี่ยนเป็นภาษาไทย',
-  nav: { products: 'Products', tasaki: 'Tasaki AC', brands: 'Brands', projectWork: 'Project Work', projects: 'Portfolio', about: 'About', contact: 'Contact' },
+  nav: { products: 'Products', compare: 'Compare', tasaki: 'Tasaki AC', brands: 'Brands', projectWork: 'Project Work', projects: 'Portfolio', about: 'About', contact: 'Contact' },
   menu: 'Menu',
   quoteCta: 'Get a Quote',
   call: 'Call',
@@ -275,6 +283,14 @@ const en: Dict = {
     submit: 'Request a quote', sending: 'Sending…', privacy: 'Your details are only used to reply to your quotation request.',
     doneTitle: 'Thank you, we have your request', doneBody: 'Our sales team will contact you within one business day.',
     errors: { kind: 'Please choose a request type', name: 'Please enter your name', phone: 'Please enter a valid phone number' },
+  },
+  compare: {
+    metaTitle: 'Compare Air Conditioners: Specs, SEER, Power, Price',
+    metaDescription: 'Compare up to 3 Tasaki and other air conditioners side by side: rated capacity, power input, SEER, energy label, dimensions, refrigerant and piping.',
+    title: 'Compare air conditioners', intro: 'Pick up to 3 models, across categories. Rows that differ are highlighted.',
+    slot: (n: number) => `Model ${n}`, pickModel: 'Choose a model…', pickSize: 'Size', remove: 'Remove', add: '+ Add model',
+    onlyDiff: 'Show differences only', empty: 'Choose at least 2 models to compare', viewProduct: 'View model', quote: 'Get a quote for these',
+    share: 'Copy link', copied: 'Copied', compareThis: 'Compare this model', phase1: 'Single-phase', phase3: 'Three-phase',
   },
   notFound: { title: 'Page not found', body: 'This page may have moved. Try our products or contact sales.', products: 'View products', contact: 'Contact us' },
 }

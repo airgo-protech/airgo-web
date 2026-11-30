@@ -106,6 +106,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
             {description && <div className="prose-th mt-6 text-ink/85"><p>{description}</p></div>}
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#quote" className="btn btn-primary">{t.askPrice}</a>
+              {p.specs[0] && <Link href={`${href(lang, '/compare')}?m1=${p.slug}:${p.specs[0].btu}:0`} className="btn btn-ghost">⇄ {d.compare.compareThis}</Link>}
               <Link href={href(lang, '/products')} className="btn btn-ghost">{t.allProducts}</Link>
             </div>
             <p className="mt-4 text-sm text-muted">{t.trust(company.short)}</p>
