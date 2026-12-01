@@ -1,20 +1,99 @@
 // Portfolio migrated from the old Wix blog (airgoprotech.com/blog, category
-// "ผลงานการติดตั้ง"). Photos were downloaded from Wix's CDN into public/projects/.
+// "ผลงานการติดตั้ง" — 12 posts, 57 photos). Facts (brands, BTU, unit counts,
+// locations) are taken from each post; photos were downloaded from Wix in full
+// and stored as public/projects/<photo prefix>-<n>.webp. Order = newest first.
 import type { Sector } from '../generated/prisma/enums'
 
-export const projects: {
-  slug: string; titleEn: string; summaryEn: string; title: string; client: string; sector: Sector; brandName: string
-  unitType: string; units: number | null; summary: string; images: string[]; wixPath: string
-}[] = [
-  { slug: 'siriraj-hospital', titleEn: 'Siriraj Hospital', summaryEn: 'Installed 229 Daikin Sky Air units.', title: 'โรงพยาบาลศิริราช', client: 'โรงพยาบาลศิริราช', sector: 'GOVERNMENT', brandName: 'Daikin', unitType: 'Sky Air', units: 229, summary: 'ติดตั้งเครื่องปรับอากาศ Daikin Sky Air จำนวน 229 เครื่อง', images: ['/projects/siriraj-hospital-1.jpg', '/projects/siriraj-hospital-2.jpg', '/projects/siriraj-hospital-3.jpg'], wixPath: '/post/โรงพยาบาลศิริราช' },
-  { slug: 'state-railway-of-thailand', titleEn: 'State Railway of Thailand', summaryEn: 'Installed 213 Tasaki units, 13,000–60,000 BTU, across multiple stations.', title: 'การรถไฟแห่งประเทศไทย', client: 'การรถไฟแห่งประเทศไทย', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: '13,000–60,000 BTU', units: 213, summary: 'ติดตั้งแอร์ Tasaki ขนาด 13,000–60,000 BTU รวม 213 เครื่อง ในสถานีหลายแห่ง', images: ['/projects/state-railway-of-thailand-1.jpg', '/projects/state-railway-of-thailand-2.jpg', '/projects/state-railway-of-thailand-3.jpg', '/projects/state-railway-of-thailand-4.jpg'], wixPath: '/post/การรถไฟแห่งประเทศไทย' },
-  { slug: 'swu-ongkharak', titleEn: 'Srinakharinwirot University, Ongkharak', summaryEn: 'Installed 118 LG Inverter units.', title: 'มหาวิทยาลัยศรีนครินทรวิโรฒ องครักษ์', client: 'มศว องครักษ์', sector: 'GOVERNMENT', brandName: 'LG', unitType: 'Inverter', units: 118, summary: 'ติดตั้งแอร์ LG Inverter จำนวน 118 เครื่อง', images: ['/projects/swu-ongkharak-1.jpg', '/projects/swu-ongkharak-2.jpg', '/projects/swu-ongkharak-3.jpg'], wixPath: '/post/__มศว' },
-  { slug: 'thammasat-nesdc', titleEn: 'Thammasat University & NESDC', summaryEn: 'Air-conditioning installation for Thammasat University and the National Economic and Social Development Council.', title: 'มหาวิทยาลัยธรรมศาสตร์ และ สภาพัฒน์ฯ', client: 'ม.ธรรมศาสตร์ รังสิต / สศช.', sector: 'GOVERNMENT', brandName: '', unitType: '', units: null, summary: 'งานติดตั้งระบบปรับอากาศสำหรับมหาวิทยาลัยธรรมศาสตร์ และสำนักงานสภาพัฒนาการเศรษฐกิจและสังคมแห่งชาติ', images: ['/projects/thammasat-nesdc-1.jpg', '/projects/thammasat-nesdc-2.jpg', '/projects/thammasat-nesdc-3.jpg', '/projects/thammasat-nesdc-4.jpg', '/projects/thammasat-nesdc-5.jpg'], wixPath: '/post/ม-ธรรมศาสตร์-และสภาพัฒน์ฯ' },
-  { slug: 'nacc-office', titleEn: 'Office of the NACC', summaryEn: 'Renovation of the executive-room air-conditioning system.', title: 'สำนักงาน ป.ป.ช.', client: 'สำนักงาน ป.ป.ช.', sector: 'GOVERNMENT', brandName: '', unitType: '', units: null, summary: 'ปรับปรุงระบบปรับอากาศห้องผู้บริหาร', images: ['/projects/nacc-office-1.jpg', '/projects/nacc-office-2.jpg', '/projects/nacc-office-3.jpg', '/projects/nacc-office-4.jpg', '/projects/nacc-office-5.jpg', '/projects/nacc-office-6.jpg'], wixPath: '/post/สำนักงาน-ป-ป-ช' },
-  { slug: 'royal-thai-police-pathumwan', titleEn: 'Royal Thai Police HQ, Pathum Wan', summaryEn: 'Installation of large floor-standing air conditioners.', title: 'สำนักงานตำรวจแห่งชาติ ปทุมวัน', client: 'สำนักงานตำรวจแห่งชาติ', sector: 'GOVERNMENT', brandName: '', unitType: 'ตู้ตั้งพื้นขนาดใหญ่', units: null, summary: 'ติดตั้งเครื่องปรับอากาศแบบตู้ตั้งพื้นขนาดใหญ่', images: ['/projects/royal-thai-police-pathumwan-1.jpg', '/projects/royal-thai-police-pathumwan-2.jpg', '/projects/royal-thai-police-pathumwan-3.jpg', '/projects/royal-thai-police-pathumwan-4.jpg'], wixPath: '/post/สำนักงานตำรวจแห่งชาติ-ปทุมวัน' },
-  { slug: 'police-logistics-office', titleEn: 'Logistics Office, Royal Thai Police', summaryEn: 'Air-conditioning installation for the Logistics Office.', title: 'สำนักงานส่งกำลังบำรุง สำนักงานตำรวจแห่งชาติ', client: 'สำนักงานตำรวจแห่งชาติ', sector: 'GOVERNMENT', brandName: '', unitType: '', units: null, summary: 'งานติดตั้งระบบปรับอากาศ สำนักงานส่งกำลังบำรุง', images: ['/projects/police-logistics-office-1.jpg', '/projects/police-logistics-office-2.jpg', '/projects/police-logistics-office-3.jpg', '/projects/police-logistics-office-4.jpg'], wixPath: '/post/โรงเรียนสตรีวิทยา' },
-  { slug: 'police-meeting-room', titleEn: 'Meeting Room, Royal Thai Police Logistics', summaryEn: 'Tasaki AHU and VRF system for a meeting room.', title: 'ห้องประชุม สกบ. สำนักงานตำรวจแห่งชาติ', client: 'สำนักงานตำรวจแห่งชาติ', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: 'AHU / VRF', units: null, summary: 'ติดตั้งระบบ AHU และ VRF Tasaki สำหรับห้องประชุม', images: ['/projects/police-meeting-room-1.jpg', '/projects/police-meeting-room-2.jpg', '/projects/police-meeting-room-3.jpg', '/projects/police-meeting-room-4.jpg'], wixPath: '/post/ห้องประชุม-สกบ-สำนักงานตำรวจ' },
-  { slug: 'aerothai', titleEn: 'Aeronautical Radio of Thailand (AEROTHAI)', summaryEn: 'Installed 5 Daikin units.', title: 'บริษัท วิทยุการบินแห่งประเทศไทย จำกัด', client: 'วิทยุการบินแห่งประเทศไทย', sector: 'GOVERNMENT', brandName: 'Daikin', unitType: '', units: 5, summary: 'ติดตั้งแอร์ Daikin จำนวน 5 เครื่อง', images: ['/projects/aerothai-1.jpg', '/projects/aerothai-2.jpg', '/projects/aerothai-3.jpg', '/projects/aerothai-4.jpg'], wixPath: '/post/บริษัท-วิทยุการบินแห่งประเทศไทย-จำกัด' },
-  { slug: 'nakhon-chai-si-residence', titleEn: 'Private Residence, Nakhon Chai Si', summaryEn: 'Installed 27 Daikin Inverter units.', title: 'บ้านพักอาศัย นครชัยศรี', client: 'บ้านพักอาศัย', sector: 'RESIDENTIAL', brandName: 'Daikin', unitType: 'Inverter', units: 27, summary: 'ติดตั้งแอร์ Daikin Inverter จำนวน 27 เครื่อง', images: ['/projects/nakhon-chai-si-residence-1.jpg', '/projects/nakhon-chai-si-residence-2.jpg', '/projects/nakhon-chai-si-residence-3.jpg', '/projects/nakhon-chai-si-residence-4.jpg'], wixPath: '/post/บ้านนครชัยศรี' },
-  { slug: 'nak-niwat-14-residence', titleEn: 'Private Residence, Nak Niwat 14', summaryEn: 'Daikin VRV system, delivered with the contractor and designer.', title: 'บ้านพักอาศัย นาคนิวาส 14', client: 'บ้านพักอาศัย', sector: 'RESIDENTIAL', brandName: 'Daikin', unitType: 'VRV', units: null, summary: 'ติดตั้งระบบ Daikin VRV ร่วมกับผู้รับเหมาและผู้ออกแบบ', images: ['/projects/nak-niwat-14-residence-1.jpg', '/projects/nak-niwat-14-residence-2.jpg', '/projects/nak-niwat-14-residence-3.jpg', '/projects/nak-niwat-14-residence-4.jpg', '/projects/nak-niwat-14-residence-5.jpg', '/projects/nak-niwat-14-residence-6.jpg'], wixPath: '/post/บ้านนาคนิวาส-14' },
+type P = {
+  slug: string; title: string; titleEn: string; client: string; sector: Sector; brandName: string
+  unitType: string; units: number | null; summary: string; summaryEn: string; images: string[]; wixPath: string
+}
+
+const photos = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `/projects/${prefix}-${i + 1}.webp`)
+
+export const projects: P[] = [
+  {
+    slug: 'nesdc', title: 'สำนักงานสภาพัฒนาการเศรษฐกิจและสังคมแห่งชาติ (สภาพัฒน์ฯ)', titleEn: 'Office of the NESDC',
+    client: 'สำนักงานสภาพัฒนาการเศรษฐกิจและสังคมแห่งชาติ', sector: 'GOVERNMENT', brandName: '', unitType: 'VRV', units: 160,
+    summary: 'รื้อถอนและติดตั้งใหม่เป็นระบบ VRV อาคาร 1 และอาคาร 5 จำนวน 160 เครื่อง',
+    summaryEn: 'Removed and reinstalled 160 units as VRV systems in Buildings 1 and 5.',
+    images: photos('nesdc', 7), wixPath: '/post/ม-ธรรมศาสตร์-และสภาพัฒน์ฯ-1',
+  },
+  {
+    slug: 'thammasat-rangsit', title: 'มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต', titleEn: 'Thammasat University, Rangsit Campus',
+    client: 'มหาวิทยาลัยธรรมศาสตร์', sector: 'GOVERNMENT', brandName: '', unitType: 'FCU 140 · AHU 10', units: 150,
+    summary: 'อาคารสังคมศาสตร์ (SC) ติดตั้ง FCU (Fan Coil Unit) 140 ชุด กระจายความเย็นทั่วห้องเรียน และ AHU (Air Handling Unit) 10 ชุด ควบคุมคุณภาพอากาศและอุณหภูมิในพื้นที่ขนาดใหญ่',
+    summaryEn: 'Social Science (SC) building: 140 fan coil units for the classrooms and 10 air handling units for large areas.',
+    images: photos('thammasat', 6), wixPath: '/post/ม-ธรรมศาสตร์-และสภาพัฒน์ฯ',
+  },
+  {
+    slug: 'swu-ongkharak', title: 'มหาวิทยาลัยศรีนครินทรวิโรฒ องครักษ์', titleEn: 'Srinakharinwirot University, Ongkharak',
+    client: 'มศว องครักษ์ จ.นครนายก', sector: 'GOVERNMENT', brandName: 'LG', unitType: 'Inverter', units: 118,
+    summary: 'จำหน่ายและติดตั้งแอร์ LG Inverter จำนวน 118 เครื่อง ประหยัดพลังงานและควบคุมอุณหภูมิได้แม่นยำ เพื่อบรรยากาศการเรียนรู้ที่ดี',
+    summaryEn: 'Supplied and installed 118 LG Inverter air conditioners, Ongkharak campus (Nakhon Nayok).',
+    images: photos('swu-ongkharak', 3), wixPath: '/post/__มศว',
+  },
+  {
+    slug: 'siriraj-hospital', title: 'โรงพยาบาลศิริราช', titleEn: 'Siriraj Hospital',
+    client: 'โรงพยาบาลศิริราช', sector: 'GOVERNMENT', brandName: 'Daikin', unitType: 'Sky Air แบบแขวน', units: 229,
+    summary: 'ลูกค้าที่กลับมาใช้บริการอีกครั้ง ติดตั้งแอร์ Daikin Sky Air แบบแขวน จำนวน 229 เครื่อง เพื่อผู้ป่วยและบุคลากร ดีไซน์ทันสมัย ประหยัดพลังงาน เสียงเงียบ',
+    summaryEn: 'A returning client: 229 Daikin Sky Air ceiling-suspended units for patients and staff.',
+    images: photos('siriraj-hospital', 4), wixPath: '/post/โรงพยาบาลศิริราช',
+  },
+  {
+    slug: 'nacc-office', title: 'สำนักงาน ป.ป.ช.', titleEn: 'Office of the NACC',
+    client: 'สำนักงานคณะกรรมการป้องกันและปราบปรามการทุจริตแห่งชาติ', sector: 'GOVERNMENT', brandName: '', unitType: 'ปรับปรุงระบบ', units: null,
+    summary: 'ปรับปรุงระบบปรับอากาศห้องผู้บริหาร อาคาร 1 ชั้น 3–4',
+    summaryEn: 'Renovation of the air-conditioning in the executive suite, Building 1, floors 3–4.',
+    images: photos('nacc-office', 7), wixPath: '/post/สำนักงาน-ป-ป-ช',
+  },
+  {
+    slug: 'royal-thai-police-pathumwan', title: 'สำนักงานตำรวจแห่งชาติ ปทุมวัน', titleEn: 'Royal Thai Police, Pathum Wan',
+    client: 'สำนักงานตำรวจแห่งชาติ', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: 'ตู้ตั้งพื้น 62,000 BTU', units: 8,
+    summary: 'ติดตั้งแอร์ Tasaki แบบตู้ตั้งพื้น ขนาด 62,000 BTU จำนวน 8 เครื่อง เหมาะกับพื้นที่ขนาดใหญ่',
+    summaryEn: 'Eight 62,000 BTU Tasaki floor-standing units for large areas.',
+    images: photos('royal-thai-police-pathumwan', 4), wixPath: '/post/สำนักงานตำรวจแห่งชาติ-ปทุมวัน',
+  },
+  {
+    slug: 'police-logistics-office', title: 'สำนักงานส่งกำลังบำรุง สำนักงานตำรวจแห่งชาติ', titleEn: 'Logistics Office, Royal Thai Police',
+    client: 'กองพลาธิการ สำนักงานส่งกำลังบำรุง', sector: 'GOVERNMENT', brandName: 'LG', unitType: 'Inverter ฝังฝ้า/แขวน 13,000–48,000 BTU', units: 44,
+    summary: 'ติดตั้งแอร์ LG Inverter แบบฝังฝ้าและแบบแขวน ขนาด 13,000–48,000 BTU จำนวน 44 เครื่อง ให้กองพลาธิการ สำนักงานส่งกำลังบำรุง',
+    summaryEn: '44 LG Inverter cassette and ceiling units, 13,000–48,000 BTU, for the Quartermaster Division.',
+    images: photos('police-logistics-office', 4), wixPath: '/post/โรงเรียนสตรีวิทยา',
+  },
+  {
+    slug: 'police-meeting-room', title: 'ห้องประชุม สกบ. สำนักงานตำรวจแห่งชาติ', titleEn: 'Meeting Room, Royal Thai Police Logistics',
+    client: 'สำนักงานส่งกำลังบำรุง สำนักงานตำรวจแห่งชาติ', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: 'AHU VRF 150,000 BTU', units: 2,
+    summary: 'จำหน่ายและติดตั้ง Tasaki AHU VRF ขนาด 150,000 BTU จำนวน 2 ชุด ปรับปรุงห้องประชุม 1 ชั้น 4 อาคาร 1 ประหยัดพลังงานและควบคุมอุณหภูมิได้แม่นยำ',
+    summaryEn: 'Two 150,000 BTU Tasaki AHU VRF units to renovate Meeting Room 1, floor 4, Building 1.',
+    images: photos('police-meeting-room', 4), wixPath: '/post/ห้องประชุม-สกบ-สำนักงานตำรวจ',
+  },
+  {
+    slug: 'state-railway-of-thailand', title: 'การรถไฟแห่งประเทศไทย', titleEn: 'State Railway of Thailand',
+    client: 'การรถไฟแห่งประเทศไทย', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: 'แบบแขวน 13,000–60,000 BTU', units: 213,
+    summary: 'ติดตั้งแอร์ Tasaki แบบแขวน ขนาด 13,000–60,000 BTU จำนวน 213 เครื่อง ในสถานีทั่วประเทศ (ปี 2566)',
+    summaryEn: '213 Tasaki ceiling-suspended units, 13,000–60,000 BTU, at stations nationwide (2023).',
+    images: photos('state-railway-of-thailand', 4), wixPath: '/post/การรถไฟแห่งประเทศไทย',
+  },
+  {
+    slug: 'aerothai', title: 'บริษัท วิทยุการบินแห่งประเทศไทย จำกัด', titleEn: 'Aeronautical Radio of Thailand (AEROTHAI)',
+    client: 'วิทยุการบินแห่งประเทศไทย', sector: 'GOVERNMENT', brandName: 'Daikin', unitType: 'แบบแขวนและติดผนัง', units: 5,
+    summary: 'ติดตั้งแอร์ Daikin แบบแขวนและแบบติดผนัง จำนวน 5 เครื่อง',
+    summaryEn: 'Five Daikin ceiling-suspended and wall-mounted units.',
+    images: photos('aerothai', 4), wixPath: '/post/บริษัท-วิทยุการบินแห่งประเทศไทย-จำกัด',
+  },
+  {
+    slug: 'nakhon-chai-si-residence', title: 'บ้านพักอาศัย นครชัยศรี', titleEn: 'Private Residence, Nakhon Chai Si',
+    client: 'บ้านพักอาศัย', sector: 'RESIDENTIAL', brandName: 'Daikin', unitType: 'Inverter', units: 27,
+    summary: 'ติดตั้งแอร์ Daikin Inverter แบบติดผนัง จำนวน 27 เครื่อง',
+    summaryEn: '27 Daikin Inverter split-type units.',
+    images: photos('nakhon-chai-si-residence', 4), wixPath: '/post/บ้านนครชัยศรี',
+  },
+  {
+    slug: 'nak-niwat-14-residence', title: 'บ้านพักอาศัย นาคนิวาส 14', titleEn: 'Private Residence, Nak Niwat 14',
+    client: 'บ้านพักอาศัย', sector: 'RESIDENTIAL', brandName: 'Daikin', unitType: 'VRV', units: null,
+    summary: 'ออกแบบและติดตั้งระบบ Daikin VRV ให้เข้ากับดีไซน์บ้าน ร่วมกับทรงยุทธการโยธา (ผู้รับเหมา) และ Keen Design (ผู้ออกแบบ)',
+    summaryEn: 'Designed and installed a Daikin VRV system to suit the house, with builder Songyut Kanyotha and Keen Design.',
+    images: photos('nak-niwat-14-residence', 6), wixPath: '/post/บ้านนาคนิวาส-14',
+  },
 ]
