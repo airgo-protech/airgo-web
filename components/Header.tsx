@@ -6,6 +6,7 @@ import { Logo } from './Logo'
 import { MobileMenu } from './MobileMenu'
 import { ThemeToggle } from './ThemeToggle'
 import { LangSwitch } from './LangSwitch'
+import { StaffOnly } from './StaffOnly'
 
 export function Header({ lang }: { lang: Locale }) {
   const t = getDict(lang)
@@ -30,7 +31,9 @@ export function Header({ lang }: { lang: Locale }) {
           <ThemeToggle labels={t.theme} />
           {/* Staff sign-in: /admin sends signed-out visitors to /admin/login, signed-in staff straight to the panel */}
           <a href="/admin" rel="nofollow" title={t.signIn} aria-label={t.signIn}
-            className="hidden size-10 place-items-center rounded-lg border border-rule text-ink hover:border-brand hover:text-brand sm:grid">
+            className="relative hidden size-10 place-items-center rounded-lg border border-rule text-ink hover:border-brand hover:text-brand sm:grid">
+            {/* green dot = this browser is signed in */}
+            <StaffOnly><span className="absolute -right-1 -top-1 size-3 rounded-full bg-emerald-500 ring-2 ring-page" aria-hidden /></StaffOnly>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
               <circle cx="12" cy="12" r="3" />
