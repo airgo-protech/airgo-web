@@ -8,7 +8,7 @@ export function Gallery({ images, alt, photoLabel }: { images: string[]; alt: st
   return (
     <div>
       <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-rule stage">
-        <Image src={images[i]} alt={alt} fill priority={i === 0} sizes="(min-width:768px) 50vw, 100vw" className="object-contain p-6" />
+        <Image src={images[i]} alt={alt} fill preload={i === 0} sizes="(min-width:768px) 50vw, 100vw" className="object-contain p-6" />
       </div>
       {images.length > 1 && (
         <div className="mt-3 grid grid-cols-5 gap-2">

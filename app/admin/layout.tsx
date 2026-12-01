@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 // Separate root layout: the admin is Thai-only, always light, and never cached.
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th" data-theme="light" className={thai.variable}>
+    <html lang="th" data-theme="light" className={thai.variable} data-scroll-behavior="smooth">
       <body className="min-h-dvh bg-surface text-ink">{children}</body>
     </html>
   )

@@ -34,7 +34,7 @@ export default async function ArticlesPage({ params }: PageProps<'/[lang]/articl
           <div className="relative mb-10">
             <StaffEditLink to={`/admin/articles/${first.id}`} className={cardEditCls}>✎ {lang === 'en' ? 'Edit' : 'แก้ไข'}</StaffEditLink>
             <Link href={href(lang, `/articles/${first.slug}`)} className="group grid overflow-hidden rounded-3xl border border-rule bg-card transition hover:shadow-lg md:grid-cols-2">
-              {first.cover ? <CoverImage src={first.cover} alt={first.title} priority sizes="(min-width:768px) 600px, 100vw" className="aspect-[4/3] md:aspect-auto md:min-h-[22rem]" /> : <div className="aspect-[4/3] bg-surface" />}
+              {first.cover ? <CoverImage src={first.cover} alt={first.title} preload sizes="(min-width:768px) 600px, 100vw" className="aspect-[4/3] md:aspect-auto md:min-h-[22rem]" /> : <div className="aspect-[4/3] bg-surface" />}
               <div className="flex flex-col justify-center p-6 md:p-10">
                 <p className="text-sm text-muted">{fmtDate(first.publishedAt, lang)}</p>
                 <h2 className="mt-2 text-2xl font-bold leading-snug text-heading md:text-3xl">{first.title}</h2>

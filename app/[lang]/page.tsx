@@ -31,7 +31,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           </div>
           <div className="relative mx-auto aspect-square w-full max-w-md">
             <div className="absolute inset-6 rounded-full bg-white/5" />
-            {products[0]?.images[0] && <Image src={products[0].images[0]} alt={`Tasaki ${products[0].model}`} fill priority sizes="(min-width:768px) 40vw, 90vw" className="object-contain drop-shadow-2xl" />}
+            {products[0]?.images[0] && <Image src={products[0].images[0]} alt={`Tasaki ${products[0].model}`} fill preload sizes="(min-width:768px) 40vw, 90vw" className="object-contain drop-shadow-2xl" />}
           </div>
         </div>
         <div className="container-x relative grid grid-cols-2 gap-px overflow-hidden rounded-t-2xl bg-white/10 md:grid-cols-4">

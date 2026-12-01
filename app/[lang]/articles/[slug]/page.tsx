@@ -61,7 +61,7 @@ export default async function ArticlePage({ params }: PageProps<'/[lang]/article
       <div className="mt-3"><StaffEditLink to={`/admin/articles/${a.id}`}>✎ {lang === 'en' ? 'Edit article' : 'แก้ไขบทความ'}</StaffEditLink></div>
       {a.cover && (
         <div className="mt-6 overflow-hidden rounded-3xl bg-surface">
-          <Image src={a.cover} alt={a.title} width={1200} height={1200} priority sizes="(min-width:768px) 768px, 100vw" className="mx-auto h-auto max-h-[80vh] w-auto" />
+          <Image src={a.cover} alt={a.title} width={1200} height={1200} preload sizes="(min-width:768px) 768px, 100vw" className="mx-auto h-auto max-h-[80vh] w-auto" />
         </div>
       )}
       <div className="mt-6"><ArticleBody body={a.body} title={a.title} /></div>

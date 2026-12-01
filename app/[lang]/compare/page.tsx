@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { unstable_cache } from 'next/cache'
 import { prisma } from '@/lib/db'
 import { btuRange, formatBtu } from '@/lib/catalog'
 import { MAX_COMPARE, parseKey } from '@/lib/compare'
@@ -17,6 +18,21 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/compare'>)
   return { title: t.metaTitle, description: t.metaDescription, alternates: alternates(lang, '/compare') }
 }
 
+// This page reads searchParams so it renders per request; cache the catalogue so a
+// visit doesn't wait on a (possibly cold) database. Admin edits clear it via revalidatePublic().
+const getCompareData = unstable_cache(
+  () => Promise.all([
+    prisma.product.findMany({
+      where: { hidden: false },
+      orderBy: [{ type: { sortOrder: 'asc' } }, { brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }],
+      include: { brand: true, type: true, specs: { orderBy: [{ btu: 'asc' }, { unitModel: 'asc' }] } },
+    }),
+    prisma.brand.findMany({ orderBy: { sortOrder: 'asc' }, select: { name: true, slug: true, logo: true } }),
+  ]),
+  ['compare-catalog'],
+  { revalidate: 3600, tags: ['catalog'] },
+)
+
 export default async function ComparePage({ params, searchParams }: PageProps<'/[lang]/compare'>) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
@@ -25,11 +41,7 @@ export default async function ComparePage({ params, searchParams }: PageProps<'/
   const sp = await searchParams
   const keys = Array.from({ length: MAX_COMPARE }, (_, i) => parseKey(sp[`m${i + 1}`])).filter((k) => k !== null)
 
-  const products = await prisma.product.findMany({
-    where: { hidden: false },
-    orderBy: [{ type: { sortOrder: 'asc' } }, { brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }],
-    include: { brand: true, type: true, specs: { orderBy: [{ btu: 'asc' }, { unitModel: 'asc' }] } },
-  })
+  const [products, allBrands] = await getCompareData()
 
   const phaseOf = (v: string) => { const ph = v.split('/')[1]; return ph === '1' ? t.phase1 : ph === '3' ? t.phase3 : '' }
   // per product: sizes with a variant index for BTUs that have several condensing units
@@ -48,7 +60,6 @@ export default async function ComparePage({ params, searchParams }: PageProps<'/
     }
   })
 
-  const allBrands = await prisma.brand.findMany({ orderBy: { sortOrder: 'asc' }, select: { name: true, slug: true, logo: true } })
   const brands = allBrands.map((b) => ({ name: b.name, slug: b.slug, logo: b.logo, count: catalog.filter((c) => c.brand === b.name).length }))
 
   const items: CompareItem[] = keys.flatMap((k) => {

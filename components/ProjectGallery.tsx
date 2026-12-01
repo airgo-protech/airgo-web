@@ -66,7 +66,7 @@ export function ProjectGallery({ images, title, labels }: { images: string[]; ti
             <button type="button" onClick={close} aria-label={labels.close} className="grid size-10 place-items-center rounded-full bg-white/10 text-xl hover:bg-white/20">✕</button>
           </div>
           <div className="relative min-h-0 flex-1">
-            <Image key={images[open]} src={images[open]} alt={`${title} ${open + 1}`} fill sizes="100vw" className="object-contain" priority onClick={(e) => e.stopPropagation()} />
+            <Image key={images[open]} src={images[open]} alt={`${title} ${open + 1}`} fill sizes="100vw" className="object-contain" loading="eager" onClick={(e) => e.stopPropagation()} />
             {images.length > 1 && (
               <>
                 <button type="button" onClick={(e) => { e.stopPropagation(); step(-1) }} aria-label={labels.prev} className="absolute left-2 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/25 md:left-6">‹</button>

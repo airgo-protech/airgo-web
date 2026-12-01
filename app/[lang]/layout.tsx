@@ -77,7 +77,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   }
 
   return (
-    <html lang={t.htmlLang} className={thai.variable} suppressHydrationWarning>
+    <html lang={t.htmlLang} className={thai.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
       </head>
