@@ -8,3 +8,4 @@ next-env.d.ts
 /output
 !.env.example
 /public/uploads
+.neon

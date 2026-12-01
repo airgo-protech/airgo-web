@@ -4,8 +4,12 @@ import { wixRedirects } from './lib/wixRedirects'
 const nextConfig: NextConfig = {
   images: {
     qualities: [75, 90],
-    // admin-uploaded photos live on Vercel Blob
-    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
+    remotePatterns: [
+      // admin-uploaded photos: Neon Object Storage (public_read `uploads` bucket)…
+      { protocol: 'https', hostname: '**.aws.neon.tech', pathname: '/uploads/**' },
+      // …and older uploads on Vercel Blob
+      { protocol: 'https', hostname: '*.public.blob.vercel-storage.com' },
+    ],
   },
   // photos are resized in the browser first; stay under Vercel's 4.5 MB request cap
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
