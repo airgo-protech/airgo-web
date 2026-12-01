@@ -19,7 +19,7 @@ export const company = {
   phone: '083-817-5550',
   // LINE Official Account — shown as the main chat CTA (mobile bar, contact page).
   lineId: '@119iitzf',
-  email: 'airgo.com@gmail.com',
+  email: 'airgo.thailand@gmail.com',
   facebook: 'https://www.facebook.com/profile.php?id=61554461707637',
   hours: 'จันทร์–เสาร์ 08:00–17:00',
   certifications: ['ISO 9001:2015'],
