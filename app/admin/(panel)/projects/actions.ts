@@ -6,6 +6,12 @@ import { revalidatePublic } from '@/lib/revalidate'
 import type { Sector } from '@/generated/prisma/enums'
 
 export type ProjectState = { error?: string }
+
+/** Only same-site paths (e.g. "/projects#siriraj-hospital", "/en/projects"); never "//host" or a URL. */
+const safeReturn = (v: FormDataEntryValue | null) => {
+  const s = typeof v === 'string' ? v : ''
+  return /^\/(?![\/\\])[\w\-/.#?=&%]*$/.test(s) && s.length < 200 ? s : null
+}
 const SECTORS: Sector[] = ['GOVERNMENT', 'PRIVATE', 'RESIDENTIAL']
 const s = (f: FormData, k: string, max = 300) => String(f.get(k) ?? '').trim().slice(0, max)
 
@@ -39,7 +45,7 @@ export async function saveProject(id: string | null, _: ProjectState, f: FormDat
     await prisma.project.create({ data: { ...data, slug, sortOrder: (first?.sortOrder ?? 0) - 1 } }) // newest first
   }
   revalidatePublic()
-  redirect('/admin/projects?saved=1')
+  redirect(safeReturn(f.get('return')) ?? '/admin/projects?saved=1')
 }
 
 export async function deleteProject(id: string) {

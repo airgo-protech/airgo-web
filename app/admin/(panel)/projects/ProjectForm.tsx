@@ -6,11 +6,12 @@ import { inputCls, labelCls, SubmitButton } from '@/components/admin/ui'
 
 type P = { id: string; title: string; titleEn: string; client: string; sector: string; brandName: string; unitType: string; units: number | null; summary: string; summaryEn: string; images: string[] }
 
-export function ProjectForm({ project }: { project?: P }) {
+export function ProjectForm({ project, returnTo }: { project?: P; returnTo?: string }) {
   const [state, action] = useActionState<ProjectState, FormData>(saveProject.bind(null, project?.id ?? null), {})
   const p = project
   return (
     <form action={action} className="grid gap-6">
+      {returnTo && <input type="hidden" name="return" value={returnTo} />}
       <section className="grid gap-4 rounded-2xl border border-rule bg-white p-5">
         <h2 className="font-semibold text-heading">รูปผลงาน</h2>
         <ImageUploader name="images" initial={p?.images ?? []} folder="projects" />
@@ -38,7 +39,7 @@ export function ProjectForm({ project }: { project?: P }) {
         <label className={`${labelCls} sm:col-span-2`}>รายละเอียด (English)<textarea name="summaryEn" rows={3} defaultValue={p?.summaryEn} className={inputCls} /></label>
       </section>
       {state.error && <p role="alert" className="text-sm font-medium text-red-600">{state.error}</p>}
-      <div className="flex gap-3"><SubmitButton>{p ? 'บันทึก' : 'เพิ่มผลงาน'}</SubmitButton><a href="/admin/projects" className="btn btn-ghost !py-2 text-sm">ยกเลิก</a></div>
+      <div className="flex gap-3"><SubmitButton>{p ? 'บันทึก' : 'เพิ่มผลงาน'}</SubmitButton><a href={returnTo ?? '/admin/projects'} className="btn btn-ghost !py-2 text-sm">ยกเลิก</a></div>
     </form>
   )
 }
