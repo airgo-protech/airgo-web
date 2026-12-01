@@ -3,12 +3,13 @@ import Link from 'next/link'
 import { prisma } from '@/lib/db'
 import { requireAdmin } from '@/lib/auth'
 import { ProjectForm } from '../ProjectForm'
+import { safeReturn } from '@/lib/safeReturn'
 
 export const metadata = { title: 'แก้ไขผลงาน' }
 
 export default async function EditProject({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ return?: string }> }) {
   const ret = (await searchParams).return
-  const returnTo = ret && /^\/(?![\/\\])/.test(ret) && ret.length < 200 ? ret : undefined
+  const returnTo = safeReturn(ret) ?? undefined
   await requireAdmin(['ADMIN', 'ASSISTANT'])
   const { id } = await params
   const project = id === 'new' ? undefined : await prisma.project.findUnique({ where: { id } })

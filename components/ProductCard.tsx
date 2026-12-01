@@ -2,13 +2,16 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { btuRange } from '@/lib/catalog'
 import { href, pick, type Locale } from '@/lib/i18n'
+import { StaffEditLink, cardEditCls } from './StaffEditLink'
 
-type Props = { lang: Locale; slug: string; model: string; nameTh: string; nameEn: string; images: string[]; btu: number[]; inverter: boolean; solar: boolean; brandName?: string }
+type Props = { id?: string; lang: Locale; slug: string; model: string; nameTh: string; nameEn: string; images: string[]; btu: number[]; inverter: boolean; solar: boolean; brandName?: string }
 
-export function ProductCard({ lang, slug, model, nameTh, nameEn, images, btu, inverter, solar, brandName }: Props) {
+export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu, inverter, solar, brandName }: Props) {
   const name = pick(lang, nameTh, nameEn)
   return (
-    <Link href={href(lang, `/products/${slug}`)} className="group flex flex-col overflow-hidden rounded-2xl border border-rule bg-card transition hover:-translate-y-0.5 hover:border-brand hover:shadow-lg">
+    <div className="relative flex">
+    {id && <StaffEditLink to={`/admin/products/${id}`} className={cardEditCls}>✎ {lang === 'en' ? 'Edit' : 'แก้ไข'}</StaffEditLink>}
+    <Link href={href(lang, `/products/${slug}`)} className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-rule bg-card transition hover:-translate-y-0.5 hover:border-brand hover:shadow-lg">
       <div className="relative aspect-[4/3] stage">
         {images[0] && <Image src={images[0]} alt={`${brandName ?? ''} ${model} ${name}`.trim()} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-contain p-3 transition group-hover:scale-[1.03] md:p-4" />}
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
@@ -23,5 +26,6 @@ export function ProductCard({ lang, slug, model, nameTh, nameEn, images, btu, in
         <p className="mt-auto pt-2 text-sm font-medium text-ink">{btuRange(btu)}</p>
       </div>
     </Link>
+    </div>
   )
 }

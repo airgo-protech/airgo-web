@@ -3,15 +3,11 @@ import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/db'
 import { requireAdmin } from '@/lib/auth'
 import { revalidatePublic } from '@/lib/revalidate'
+import { safeReturn } from '@/lib/safeReturn'
 import type { Sector } from '@/generated/prisma/enums'
 
 export type ProjectState = { error?: string }
 
-/** Only same-site paths (e.g. "/projects#siriraj-hospital", "/en/projects"); never "//host" or a URL. */
-const safeReturn = (v: FormDataEntryValue | null) => {
-  const s = typeof v === 'string' ? v : ''
-  return /^\/(?![\/\\])[\w\-/.#?=&%]*$/.test(s) && s.length < 200 ? s : null
-}
 const SECTORS: Sector[] = ['GOVERNMENT', 'PRIVATE', 'RESIDENTIAL']
 const s = (f: FormData, k: string, max = 300) => String(f.get(k) ?? '').trim().slice(0, max)
 

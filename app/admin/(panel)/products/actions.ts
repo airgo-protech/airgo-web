@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/db'
 import { requireAdmin } from '@/lib/auth'
 import { revalidatePublic } from '@/lib/revalidate'
+import { safeReturn } from '@/lib/safeReturn'
 import { parseSpecValue, SPEC_FIELDS } from '@/lib/specFields'
 import tasakiSpecs from '@/data/tasaki-specs.json'
 
@@ -81,7 +82,7 @@ export async function saveProduct(id: string | null, _: ProductState, f: FormDat
         })),
   ])
   revalidatePublic()
-  redirect('/admin/products?saved=1')
+  redirect(safeReturn(f.get('return')) ?? '/admin/products?saved=1')
 }
 
 export async function toggleHidden(id: string) {

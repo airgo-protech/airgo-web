@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db'
 import { PageHeader } from '@/components/PageHeader'
 import { ProductCard } from '@/components/ProductCard'
 import { CtaQuote } from '@/components/CtaQuote'
+import { StaffEditLink } from '@/components/StaffEditLink'
 import { alternates, getDict, hasLocale, href, pick, shortType } from '@/lib/i18n'
 
 export const revalidate = 3600
@@ -28,6 +29,7 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
   return (
     <>
       <PageHeader lang={lang} crumbs={[{ href: href(lang, '/products'), label: d.nav.products }]} eyebrow={d.nav.products} title={t.title} intro={t.intro} />
+      <div className="container-x pt-6"><StaffEditLink to="/admin/products/new">+ {lang === 'en' ? 'Add a product (any brand)' : 'เพิ่มสินค้า (ทุกแบรนด์)'}</StaffEditLink></div>
       <section className="container-x grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         {t.points.map(([a, b]) => <div key={a} className="rounded-2xl border border-rule bg-card p-5"><p className="font-semibold text-heading">{a}</p><p className="mt-2 text-sm text-muted">{b}</p></div>)}
       </section>

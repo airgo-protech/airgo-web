@@ -11,15 +11,16 @@ type P = {
 }
 type Opt = { id: number; name: string }
 
-export function ProductForm({ p, locked = false, brands, types }: { p?: P; locked?: boolean; brands?: Opt[]; types?: Opt[] }) {
+export function ProductForm({ p, locked = false, brands, types, returnTo, brandId }: { p?: P; locked?: boolean; brands?: Opt[]; types?: Opt[]; returnTo?: string; brandId?: number }) {
   const [state, action] = useActionState<ProductState, FormData>(saveProduct.bind(null, p?.id ?? null), {})
   return (
     <form action={action} className="grid gap-6">
+      {returnTo && <input type="hidden" name="return" value={returnTo} />}
       <section className="grid gap-4 rounded-2xl border border-rule bg-white p-5 sm:grid-cols-2">
         {!p && brands && types && (
           <>
             <label className={labelCls}>แบรนด์ *
-              <select name="brandId" required className={inputCls} defaultValue="">
+              <select name="brandId" required className={inputCls} defaultValue={brandId ?? ''}>
                 <option value="" disabled>เลือกแบรนด์</option>
                 {brands.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
               </select>
@@ -61,8 +62,8 @@ export function ProductForm({ p, locked = false, brands, types }: { p?: P; locke
       {state.error && <p role="alert" className="text-sm font-medium text-red-600">{state.error}</p>}
       <div className="flex gap-3">
         <SubmitButton>{p ? 'บันทึก' : 'เพิ่มสินค้า'}</SubmitButton>
-        <a href="/admin/products" className="btn btn-ghost !py-2 text-sm">ยกเลิก</a>
-        {p && <a href={`/products/${p.slug}`} target="_blank" className="ml-auto self-center text-sm text-muted hover:text-brand">ดูหน้าสินค้า ↗</a>}
+        <a href={returnTo ?? '/admin/products'} className="btn btn-ghost !py-2 text-sm">ยกเลิก</a>
+        {p && <a href={`/products/${p.slug}`} className="ml-auto self-center text-sm text-muted hover:text-brand">ดูหน้าสินค้า →</a>}
       </div>
     </form>
   )

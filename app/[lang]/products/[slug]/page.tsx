@@ -9,6 +9,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { ProductCard } from '@/components/ProductCard'
 import { QuoteForm } from '@/components/QuoteForm'
 import { SpecTable, type PublicSpec } from '@/components/SpecTable'
+import { StaffEditLink } from '@/components/StaffEditLink'
 
 export const revalidate = 3600
 
@@ -110,6 +111,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
               <Link href={href(lang, '/products')} className="btn btn-ghost">{t.allProducts}</Link>
             </div>
             <p className="mt-4 text-sm text-muted">{t.trust(company.short)}</p>
+            <div className="mt-4"><StaffEditLink to={`/admin/products/${p.id}`}>✎ {lang === 'en' ? 'Edit product / set prices' : 'แก้ไขสินค้า / ตั้งราคา'}</StaffEditLink></div>
           </div>
         </div>
 

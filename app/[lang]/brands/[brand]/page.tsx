@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { ProductCard } from '@/components/ProductCard'
 import { QuoteForm } from '@/components/QuoteForm'
 import { BrandLogo } from '@/components/BrandLogo'
+import { StaffEditLink } from '@/components/StaffEditLink'
 import { alternates, getDict, hasLocale, href, locales, pick, shortType } from '@/lib/i18n'
 
 export const revalidate = 3600
@@ -49,6 +50,10 @@ export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[b
         </nav>
       )}
       <div className="container-x py-10">
+        <div className="mb-4 flex flex-wrap gap-2">
+          <StaffEditLink to={`/admin/brands#${brand.slug}`}>✎ {lang === 'en' ? 'Edit brand' : 'แก้ไขแบรนด์'}</StaffEditLink>
+          <StaffEditLink to={`/admin/products/new?brand=${brand.id}`}>+ {lang === 'en' ? `Add a ${brand.name} product` : `เพิ่มสินค้า ${brand.name}`}</StaffEditLink>
+        </div>
         {brand.logo && (
           <span className="logo-tile mb-6 inline-flex rounded-xl border border-rule px-5 py-3"><BrandLogo name={brand.name} logo={brand.logo} slug={brand.slug} className="h-10 w-40" /></span>
         )}

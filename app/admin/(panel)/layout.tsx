@@ -21,7 +21,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <aside className="border-b border-rule bg-white md:sticky md:top-0 md:h-dvh md:border-b-0 md:border-r">
         <div className="flex items-center justify-between gap-3 p-4 md:block">
           <Link href={items[0].href}><Logo className="h-9 w-auto" /></Link>
-          <a href="/" target="_blank" className="text-xs text-muted hover:text-brand md:mt-2 md:block">ดูหน้าเว็บ ↗</a>
+          <Link href="/" className="text-xs text-muted hover:text-brand md:mt-2 md:block">← กลับไปหน้าเว็บ</Link>
         </div>
         <AdminNav items={items} />
         <div className="hidden border-t border-rule p-4 text-sm md:absolute md:inset-x-0 md:bottom-0 md:block">
