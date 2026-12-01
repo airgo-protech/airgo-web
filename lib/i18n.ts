@@ -37,6 +37,7 @@ const th = {
   call: 'โทร',
   chatLine: 'แชท LINE',
   theme: { light: 'ธีมสว่าง', dark: 'ธีมมืด', toggle: 'สลับธีม' },
+  signIn: 'ลงชื่อเข้าใช้ (ผู้ดูแล)',
   site: {
     title: 'แอร์โก้ โปร-เทค | ขายแอร์ ติดตั้งแอร์ งานโครงการ ราคาส่ง',
     description: 'บริษัท แอร์โก้ โปร-เทค จำกัด ตัวแทนจำหน่ายและติดตั้งแอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane รับงานโครงการภาครัฐและเอกชน จำหน่ายแอร์ไม่รวมติดตั้งราคาส่ง ประสบการณ์กว่า 15 ปี',
@@ -173,6 +174,7 @@ const en: Dict = {
   call: 'Call',
   chatLine: 'Chat on LINE',
   theme: { light: 'Light theme', dark: 'Dark theme', toggle: 'Toggle theme' },
+  signIn: 'Staff sign-in',
   site: {
     title: 'Airgo Pro-Tech | Air Conditioner Sales, Installation & Projects in Thailand',
     description: 'Airgo Pro-Tech Co., Ltd. sells and installs Tasaki, Daikin, Samsung, LG, Midea and Trane air conditioners for government and private projects, plus unit-only trade pricing. Over 15 years of experience in Bangkok, Thailand.',
