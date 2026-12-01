@@ -82,12 +82,6 @@ export async function saveProduct(id: string | null, _: ProductState, f: FormDat
         })),
   ])
   revalidatePublic()
-  redirect(safeReturn(f.get('return')) ?? '/admin/products?saved=1')
-}
-
-export async function toggleHidden(id: string) {
-  await requireAdmin()
-  const p = await prisma.product.findUniqueOrThrow({ where: { id }, select: { hidden: true } })
-  await prisma.product.update({ where: { id }, data: { hidden: !p.hidden } })
-  revalidatePublic()
+  const saved = await prisma.product.findUnique({ where: { id: productId! }, select: { slug: true } })
+  redirect(safeReturn(f.get('return')) ?? `/products/${saved?.slug ?? ''}`)
 }

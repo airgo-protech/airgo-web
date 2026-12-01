@@ -33,30 +33,21 @@ export async function saveProject(id: string | null, _: ProjectState, f: FormDat
     units: Number.isFinite(unitsRaw) && unitsRaw > 0 ? unitsRaw : null,
     summary: s(f, 'summary', 2000), summaryEn: s(f, 'summaryEn', 2000), images,
   }
+  let slug: string
   if (id) {
-    await prisma.project.update({ where: { id }, data })
+    slug = (await prisma.project.update({ where: { id }, data, select: { slug: true } })).slug
   } else {
-    const slug = await uniqueSlug(slugify(data.titleEn || ''))
+    slug = await uniqueSlug(slugify(data.titleEn || ''))
     const first = await prisma.project.findFirst({ orderBy: { sortOrder: 'asc' }, select: { sortOrder: true } })
     await prisma.project.create({ data: { ...data, slug, sortOrder: (first?.sortOrder ?? 0) - 1 } }) // newest first
   }
   revalidatePublic()
-  redirect(safeReturn(f.get('return')) ?? '/admin/projects?saved=1')
+  redirect(safeReturn(f.get('return')) ?? `/projects#${slug}`)
 }
 
-export async function deleteProject(id: string) {
+export async function deleteProject(id: string, returnTo?: string) {
   await requireAdmin(['ADMIN', 'ASSISTANT'])
   await prisma.project.delete({ where: { id } })
   revalidatePublic()
-  redirect('/admin/projects?deleted=1')
-}
-
-export async function moveProject(id: string, dir: -1 | 1) {
-  await requireAdmin(['ADMIN', 'ASSISTANT'])
-  const all = await prisma.project.findMany({ orderBy: { sortOrder: 'asc' }, select: { id: true } })
-  const i = all.findIndex((p) => p.id === id), j = i + dir
-  if (i < 0 || j < 0 || j >= all.length) return
-  ;[all[i], all[j]] = [all[j], all[i]]
-  await prisma.$transaction(all.map((p, n) => prisma.project.update({ where: { id: p.id }, data: { sortOrder: n } })))
-  revalidatePublic()
+  redirect(safeReturn(returnTo?.split('#')[0]) ?? '/projects')
 }

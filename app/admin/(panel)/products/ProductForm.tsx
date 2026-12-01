@@ -62,7 +62,7 @@ export function ProductForm({ p, locked = false, brands, types, returnTo, brandI
       {state.error && <p role="alert" className="text-sm font-medium text-red-600">{state.error}</p>}
       <div className="flex gap-3">
         <SubmitButton>{p ? 'บันทึก' : 'เพิ่มสินค้า'}</SubmitButton>
-        <a href={returnTo ?? '/admin/products'} className="btn btn-ghost !py-2 text-sm">ยกเลิก</a>
+        <a href={returnTo ?? (p ? `/products/${p.slug}` : '/products')} className="btn btn-ghost !py-2 text-sm">ยกเลิก</a>
         {p && <a href={`/products/${p.slug}`} className="ml-auto self-center text-sm text-muted hover:text-brand">ดูหน้าสินค้า →</a>}
       </div>
     </form>

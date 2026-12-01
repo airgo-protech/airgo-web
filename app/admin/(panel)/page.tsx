@@ -23,6 +23,12 @@ export default async function Dashboard() {
   return (
     <div className="max-w-6xl">
       <h1 className="text-2xl font-bold text-heading">ภาพรวม</h1>
+      <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-dashed border-brand/50 bg-brand-soft px-4 py-3 text-sm">
+        <span className="mr-1 text-ink">แก้ไขเนื้อหาได้จากหน้าเว็บโดยตรง (กด ✎ / +):</span>
+        {[['/products', 'สินค้า & ราคา'], ['/brands', 'แบรนด์'], ['/projects', 'ผลงาน']].map(([h, l]) => (
+          <Link key={h} href={h} className="rounded-full bg-white px-3 py-1 font-semibold text-brand ring-1 ring-brand/30 hover:bg-brand hover:text-white">{l} →</Link>
+        ))}
+      </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Link href="/admin/leads?status=new" className={`${card} hover:border-brand`}><p className="text-sm text-muted">ลูกค้าใหม่รอติดต่อ</p><p className="mt-1 text-3xl font-bold text-brand">{newCount}</p></Link>
         <div className={card}><p className="text-sm text-muted">Leads 7 วันล่าสุด</p><p className="mt-1 text-3xl font-bold text-heading">{week}</p></div>

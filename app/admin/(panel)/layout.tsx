@@ -10,12 +10,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     ? [
         { href: '/admin', label: 'ภาพรวม' },
         { href: '/admin/leads', label: 'ลูกค้า (Leads)' },
-        { href: '/admin/products', label: 'สินค้า & ราคา' },
-        { href: '/admin/brands', label: 'แบรนด์' },
-        { href: '/admin/projects', label: 'ผลงาน' },
         { href: '/admin/users', label: 'ผู้ใช้' },
       ]
-    : [{ href: '/admin/projects', label: 'ผลงาน' }]
+    : []
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[230px_1fr]">
       <aside className="border-b border-rule bg-white md:sticky md:top-0 md:h-dvh md:border-b-0 md:border-r">

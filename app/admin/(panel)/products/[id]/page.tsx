@@ -13,7 +13,7 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
   const { id } = await params
   const sp = await searchParams
   const returnTo = safeReturn(sp.return) ?? undefined
-  const back = <Link href={returnTo ?? '/admin/products'} className="text-sm text-muted hover:text-brand">{returnTo ? '← กลับไปหน้าเว็บ' : '← สินค้าทั้งหมด'}</Link>
+  const back = <Link href={returnTo ?? '/products'} className="text-sm text-muted hover:text-brand">← กลับไปหน้าเว็บ</Link>
 
   if (id === 'new') {
     const [brands, types] = await Promise.all([

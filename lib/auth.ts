@@ -57,7 +57,7 @@ export const getAdmin = cache(async () => {
 export type Admin = NonNullable<Awaited<ReturnType<typeof getAdmin>>>
 
 /** Where each role lands after sign-in / when it opens a page it can't use. */
-export const homeFor = (role: AdminRole) => (role === 'ADMIN' ? '/admin' : '/admin/projects')
+export const homeFor = (role: AdminRole) => (role === 'ADMIN' ? '/admin' : '/projects')
 
 /**
  * Gate for every admin page and server action. Redirects to the login page when

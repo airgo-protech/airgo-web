@@ -39,7 +39,7 @@ export function ProjectForm({ project, returnTo }: { project?: P; returnTo?: str
         <label className={`${labelCls} sm:col-span-2`}>รายละเอียด (English)<textarea name="summaryEn" rows={3} defaultValue={p?.summaryEn} className={inputCls} /></label>
       </section>
       {state.error && <p role="alert" className="text-sm font-medium text-red-600">{state.error}</p>}
-      <div className="flex gap-3"><SubmitButton>{p ? 'บันทึก' : 'เพิ่มผลงาน'}</SubmitButton><a href={returnTo ?? '/admin/projects'} className="btn btn-ghost !py-2 text-sm">ยกเลิก</a></div>
+      <div className="flex gap-3"><SubmitButton>{p ? 'บันทึก' : 'เพิ่มผลงาน'}</SubmitButton><a href={returnTo ?? '/projects'} className="btn btn-ghost !py-2 text-sm">ยกเลิก</a></div>
     </form>
   )
 }
