@@ -9,6 +9,7 @@ export function navItems(lang: Locale) {
     { href: href(lang, '/brands'), label: n.brands },
     { href: href(lang, '/project-work'), label: n.projectWork },
     { href: href(lang, '/projects'), label: n.projects },
+    { href: href(lang, '/articles'), label: n.articles },
     { href: href(lang, '/about'), label: n.about },
   ]
 }

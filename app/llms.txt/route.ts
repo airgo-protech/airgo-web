@@ -6,10 +6,11 @@ export const revalidate = 3600
 
 // llms.txt: a plain-text map of the site for AI assistants / AI search.
 export async function GET() {
-  const [brands, products, projects] = await Promise.all([
+  const [brands, products, projects, articles] = await Promise.all([
     prisma.brand.findMany({ orderBy: { sortOrder: 'asc' } }),
     prisma.product.findMany({ where: { hidden: false }, orderBy: [{ brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }], include: { brand: true, type: true } }),
     prisma.project.findMany({ orderBy: { sortOrder: 'asc' } }),
+    prisma.article.findMany({ where: { hidden: false }, orderBy: { publishedAt: 'desc' }, select: { slug: true, title: true } }),
   ])
   const lines = [
     `# ${company.nameTh} (${company.nameEn})`,
@@ -34,6 +35,9 @@ export async function GET() {
     '',
     '## ผลงานตัวอย่าง',
     ...projects.map((p) => `- ${p.title}: ${p.summary}`),
+    '',
+    '## บทความ',
+    ...articles.map((a) => `- [${a.title}](${SITE_URL}/articles/${encodeURIComponent(a.slug)})`),
   ]
   return new Response(lines.join('\n'), { headers: { 'content-type': 'text/plain; charset=utf-8' } })
 }

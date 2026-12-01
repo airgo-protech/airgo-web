@@ -31,7 +31,7 @@ const th = {
   langName: 'ไทย',
   switchTo: 'EN',
   switchLabel: 'Switch to English',
-  nav: { products: 'สินค้า', compare: 'เปรียบเทียบ', tasaki: 'แอร์ Tasaki', brands: 'แบรนด์', projectWork: 'งานโครงการ', projects: 'ผลงาน', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา' },
+  nav: { products: 'สินค้า', compare: 'เปรียบเทียบ', tasaki: 'แอร์ Tasaki', brands: 'แบรนด์', projectWork: 'งานโครงการ', projects: 'ผลงาน', articles: 'บทความ', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา' },
   menu: 'เมนู',
   quoteCta: 'ขอใบเสนอราคา',
   call: 'โทร',
@@ -157,6 +157,13 @@ const th = {
     onlyDiff: 'แสดงเฉพาะที่ต่างกัน', empty: 'เลือกอย่างน้อย 2 รุ่นเพื่อเริ่มเปรียบเทียบ', viewProduct: 'ดูรุ่นนี้', quote: 'ขอราคารุ่นที่เลือก',
     share: 'คัดลอกลิงก์', copied: 'คัดลอกแล้ว', compareThis: 'เปรียบเทียบรุ่นนี้', phase1: 'ไฟ 1 เฟส', phase3: 'ไฟ 3 เฟส',
   },
+  articles: {
+    metaTitle: 'บทความเรื่องแอร์ เคล็ดลับ ดูแลรักษา ประหยัดไฟ',
+    metaDescription: 'บทความความรู้เรื่องแอร์จาก แอร์โก้ โปร-เทค: เลือก BTU ให้พอดีห้อง แอร์ Inverter ล้างแอร์บ่อยแค่ไหน แอร์น้ำหยด แอร์มีกลิ่น ประหยัดค่าไฟ และระบบ VRV/VRF',
+    title: 'บทความเรื่องแอร์', intro: 'เคล็ดลับเลือกแอร์ ดูแลรักษา และประหยัดค่าไฟ จากทีมช่างและวิศวกรของเรา',
+    readMore: 'อ่านต่อ', back: '← บทความทั้งหมด', more: 'บทความอื่นที่น่าอ่าน', thaiOnly: '',
+    ctaTitle: 'ปรึกษาเรื่องแอร์กับทีมงาน', ctaBody: 'เลือกแอร์ ติดตั้ง ล้าง/ซ่อม หรืองานโครงการ ทักมาได้เลย',
+  },
   notFound: { title: 'ไม่พบหน้าที่ต้องการ', body: 'หน้านี้อาจถูกย้ายแล้ว ลองดูสินค้าหรือติดต่อทีมขาย', products: 'ดูสินค้า', contact: 'ติดต่อเรา' },
 }
 
@@ -168,7 +175,7 @@ const en: Dict = {
   langName: 'English',
   switchTo: 'TH',
   switchLabel: 'เปลี่ยนเป็นภาษาไทย',
-  nav: { products: 'Products', compare: 'Compare', tasaki: 'Tasaki AC', brands: 'Brands', projectWork: 'Project Work', projects: 'Portfolio', about: 'About', contact: 'Contact' },
+  nav: { products: 'Products', compare: 'Compare', tasaki: 'Tasaki AC', brands: 'Brands', projectWork: 'Project Work', projects: 'Portfolio', articles: 'Articles', about: 'About', contact: 'Contact' },
   menu: 'Menu',
   quoteCta: 'Get a Quote',
   call: 'Call',
@@ -293,6 +300,13 @@ const en: Dict = {
     slot: (n: number) => `Model ${n}`, pickBrand: 'Choose a brand', noModels: 'Coming soon', choose: '+ Choose an AC', change: 'Change', allTypes: 'All types', close: 'Close', pickModel: 'Choose a model', pickSize: 'Size', remove: 'Remove', add: '+ Add model',
     onlyDiff: 'Show differences only', empty: 'Choose at least 2 models to compare', viewProduct: 'View model', quote: 'Get a quote for these',
     share: 'Copy link', copied: 'Copied', compareThis: 'Compare this model', phase1: 'Single-phase', phase3: 'Three-phase',
+  },
+  articles: {
+    metaTitle: 'Air Conditioning Articles & Tips',
+    metaDescription: 'Air-conditioning know-how from Airgo Pro-Tech (in Thai): choosing BTU, inverter vs fixed speed, cleaning, water leaks, odours, saving energy and VRV/VRF systems.',
+    title: 'Articles', intro: 'Tips on choosing, maintaining and saving energy with air conditioners.',
+    readMore: 'Read', back: '← All articles', more: 'More articles', thaiOnly: 'Our articles are written in Thai.',
+    ctaTitle: 'Talk to our air-conditioning team', ctaBody: 'Choosing a unit, installation, cleaning/repair or a project: get in touch.',
   },
   notFound: { title: 'Page not found', body: 'This page may have moved. Try our products or contact sales.', products: 'View products', contact: 'Contact us' },
 }

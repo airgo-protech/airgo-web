@@ -235,3 +235,21 @@ model AdminLoginAttempt {
   @@index([email, createdAt])
   @@index([ip, createdAt])
 }
+
+// Articles ("บทความ"), migrated from the old Wix blog and edited on the site by
+// ADMIN. `body` is simple Markdown: paragraphs, "## " headings, "- " lists,
+// **bold** and ![](image) lines (rendered by components/ArticleBody.tsx).
+model Article {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  excerpt     String   @default("")
+  body        String   @default("")
+  cover       String   @default("")
+  wixPath     String   @default("") // old /post/... path, for the 301 redirect
+  hidden      Boolean  @default(false)
+  publishedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([publishedAt])
+}

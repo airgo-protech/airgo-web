@@ -12,6 +12,7 @@ import { hashPassword } from '../lib/password'
 import tasaki from '../data/tasaki.json'
 import tasakiSpecs from '../data/tasaki-specs.json'
 import { projects } from '../data/projects'
+import articles from '../data/articles.json'
 
 const brands: { slug: string; name: string; featured?: boolean; sortOrder: number; logo?: string; tagline: string; taglineEn?: string; description: string; descriptionEn?: string }[] = [
   { slug: 'tasaki', name: 'Tasaki', featured: true, sortOrder: 0, logo: '/brands/logos/tasaki.png',
@@ -101,6 +102,16 @@ async function main() {
     }
   }
 
+  // Articles migrated from the old Wix blog (insert-only, like everything else).
+  let newArticles = 0
+  for (const a of articles) {
+    if (await prisma.article.findUnique({ where: { slug: a.slug }, select: { id: true } })) continue
+    await prisma.article.create({
+      data: { slug: a.slug, title: a.title, excerpt: a.excerpt, body: a.body, cover: a.cover, wixPath: `/post/${a.wixSlug}`, publishedAt: a.publishedAt ? new Date(a.publishedAt) : new Date() },
+    })
+    newArticles++
+  }
+
   // First admin account: set ADMIN_EMAIL / ADMIN_PASSWORD (and optionally ADMIN_NAME) in Vercel and deploy once.
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase()
   const password = process.env.ADMIN_PASSWORD
@@ -111,7 +122,7 @@ async function main() {
     })
     console.log(`seed: created first admin ${email}`)
   }
-  console.log(`seed: +${newProducts} products, +${newProjects} projects, ${specRows} spec rows synced (prices and admin edits untouched)`)
+  console.log(`seed: +${newProducts} products, +${newProjects} projects, +${newArticles} articles, ${specRows} spec rows synced (prices and admin edits untouched)`)
 }
 
 main().catch((e) => { console.error(e); process.exit(1) }).finally(() => prisma.$disconnect())
