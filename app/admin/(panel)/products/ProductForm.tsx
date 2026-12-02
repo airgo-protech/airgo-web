@@ -7,7 +7,7 @@ import { inputCls, labelCls, SubmitButton } from '@/components/admin/ui'
 
 type P = {
   id: string; slug: string; model: string; nameTh: string; nameEn: string; description: string; descriptionEn: string
-  hidden: boolean; featured: boolean; inverter: boolean; solar: boolean; images: string[]; specs: EditorSpec[]
+  hidden: boolean; featured: boolean; inverter: boolean; images: string[]; specs: EditorSpec[]
 }
 type Opt = { id: number; name: string }
 
@@ -41,7 +41,6 @@ export function ProductForm({ p, locked = false, brands, types, returnTo, brandI
         <label className={`${labelCls} sm:col-span-2`}>คำอธิบาย (English)<textarea name="descriptionEn" rows={4} defaultValue={p?.descriptionEn} className={inputCls} placeholder="เว้นว่างได้ ระบบสร้างข้อความสรุปจากรุ่นและขนาดให้" /></label>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm sm:col-span-2">
           <label className="flex items-center gap-2"><input type="checkbox" name="inverter" defaultChecked={p?.inverter} disabled={locked} className="accent-[var(--brand)]" /> Inverter</label>
-          <label className="flex items-center gap-2"><input type="checkbox" name="solar" defaultChecked={p?.solar} disabled={locked} className="accent-[var(--brand)]" /> Solar Hybrid</label>
           <label className="flex items-center gap-2"><input type="checkbox" name="featured" defaultChecked={p?.featured} className="accent-[var(--brand)]" /> รุ่นแนะนำ</label>
           <label className="flex items-center gap-2"><input type="checkbox" name="hidden" defaultChecked={p?.hidden} className="accent-[var(--brand)]" /> ซ่อนจากหน้าเว็บ</label>
         </div>

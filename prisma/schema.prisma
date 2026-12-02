@@ -47,7 +47,6 @@ model Product {
   description String        @default("")
   descriptionEn String      @default("") // empty → the EN page builds a summary from model/type/BTU
   inverter    Boolean       @default(false)
-  solar       Boolean       @default(false)
   btu         Int[]
   images      String[]
   featured    Boolean       @default(false)

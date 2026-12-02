@@ -62,13 +62,13 @@ export async function saveProduct(id: string | null, _: ProductState, f: FormDat
     for (let i = 2; await prisma.product.findUnique({ where: { slug } }); i++) slug = `${brand.slug}-${slugify(model)}-${i}`
     const last = await prisma.product.findFirst({ where: { brandId }, orderBy: { sortOrder: 'desc' }, select: { sortOrder: true } })
     const created = await prisma.product.create({
-      data: { ...base, slug, model, brandId, typeId, inverter: f.get('inverter') === 'on', solar: f.get('solar') === 'on', sortOrder: (last?.sortOrder ?? 0) + 1 },
+      data: { ...base, slug, model, brandId, typeId, inverter: f.get('inverter') === 'on', sortOrder: (last?.sortOrder ?? 0) + 1 },
     })
     productId = created.id
   } else {
     await prisma.product.update({
       where: { id },
-      data: { ...base, ...(locked ? {} : { model: model || undefined, inverter: f.get('inverter') === 'on', solar: f.get('solar') === 'on' }) },
+      data: { ...base, ...(locked ? {} : { model: model || undefined, inverter: f.get('inverter') === 'on' }) },
     })
   }
 

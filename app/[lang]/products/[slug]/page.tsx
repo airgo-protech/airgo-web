@@ -102,7 +102,6 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
             <div className="mt-4 flex flex-wrap gap-2 text-sm">
               <span className="rounded-full bg-surface px-3 py-1 font-medium text-ink">{btuRange(p.btu)}</span>
               {p.inverter && <span className="rounded-full bg-tasaki px-3 py-1 font-semibold text-white">Inverter</span>}
-              {p.solar && <span className="rounded-full bg-amber-500 px-3 py-1 font-semibold text-white">Solar Hybrid</span>}
             </div>
             {description && <div className="prose-th mt-6 text-ink/85"><p>{description}</p></div>}
             <div className="mt-8 flex flex-wrap gap-3">

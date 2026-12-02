@@ -18,8 +18,8 @@ const brands: { slug: string; name: string; featured?: boolean; sortOrder: numbe
   { slug: 'tasaki', name: 'Tasaki', featured: true, sortOrder: 0, logo: '/brands/logos/tasaki.png',
     tagline: 'แอร์ไทยมาตรฐาน มอก. ผลิตในประเทศไทย อะไหล่พร้อม',
     taglineEn: 'Thai-made, TIS-certified, parts always in stock',
-    descriptionEn: 'Tasaki is a Thai air-conditioning brand manufactured in Thailand, covering residential, commercial and project systems: wall mounted, ceiling/floor, cassette, ceiling concealed, floor standing and Solar Hybrid.',
-    description: 'Tasaki แอร์แบรนด์ไทยที่ผลิตในประเทศไทย ครบทั้งแอร์บ้าน แอร์พาณิชย์ และระบบสำหรับงานโครงการ ตั้งแต่ติดผนัง ตั้ง/แขวน ฝังฝ้า ซ่อนในฝ้า ตู้ตั้งพื้น ไปจนถึง Solar Hybrid' },
+    descriptionEn: 'Tasaki is a Thai air-conditioning brand manufactured in Thailand, covering residential, commercial and project systems: wall mounted, ceiling/floor, cassette, ceiling concealed and floor standing.',
+    description: 'Tasaki แอร์แบรนด์ไทยที่ผลิตในประเทศไทย ครบทั้งแอร์บ้าน แอร์พาณิชย์ และระบบสำหรับงานโครงการ ตั้งแต่ติดผนัง ตั้ง/แขวน ฝังฝ้า ซ่อนในฝ้า ไปจนถึงตู้ตั้งพื้น' },
   { slug: 'daikin', logo: '/brands/logos/daikin.svg', name: 'Daikin', sortOrder: 1, tagline: '', description: '' },
   { slug: 'samsung', logo: '/brands/logos/samsung.svg', name: 'Samsung', sortOrder: 2, tagline: '', description: '' },
   { slug: 'lg', logo: '/brands/logos/lg.svg', name: 'LG', sortOrder: 3, tagline: '', description: '' },
@@ -59,7 +59,7 @@ async function main() {
     await prisma.product.create({
       data: {
         slug: p.slug, brandId: brand.id, typeId: typeIds.get(p.type)!, model: p.model, nameTh: p.nameTh, nameEn: p.nameEn,
-        description: p.description, inverter: p.inverter, solar: p.solar, btu: p.btu, images: p.images, sortOrder: i,
+        description: p.description, inverter: p.inverter, btu: p.btu, images: p.images, sortOrder: i,
         specs: {
           create: p.specs.map((s) => ({
             btu: s.btu, unitModel: s.unitModel, nominalCoolingBtu: s.nominalCoolingBtu, powerInputW: s.powerInputW,

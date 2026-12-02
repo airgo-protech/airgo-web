@@ -31,7 +31,7 @@ const th = {
   langName: 'ไทย',
   switchTo: 'EN',
   switchLabel: 'Switch to English',
-  nav: { products: 'สินค้า', compare: 'เปรียบเทียบ', tasaki: 'แอร์ Tasaki', brands: 'แบรนด์', projectWork: 'งานโครงการ', projects: 'ผลงาน', articles: 'บทความ', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา' },
+  nav: { products: 'สินค้า', compare: 'เปรียบเทียบ', brands: 'แบรนด์', projectWork: 'งานโครงการ', projects: 'ผลงาน', articles: 'บทความ', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา' },
   menu: 'เมนู',
   quoteCta: 'ขอใบเสนอราคา',
   call: 'โทร',
@@ -65,7 +65,7 @@ const th = {
   crumbsHome: 'หน้าแรก',
   products: {
     title: 'แอร์ทุกรุ่น พร้อมติดตั้ง หรือไม่รวมติดตั้ง', metaTitle: 'สินค้า แอร์ทุกรุ่น พร้อมติดตั้ง หรือไม่รวมติดตั้ง',
-    metaDescription: 'แอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane ทุกประเภท ติดผนัง ตั้ง/แขวน ฝังฝ้า ซ่อนในฝ้า ตู้ตั้งพื้น Solar Hybrid ซื้อพร้อมติดตั้ง หรือไม่รวมติดตั้งราคาส่งสำหรับผู้รับเหมา',
+    metaDescription: 'แอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane ทุกประเภท ติดผนัง ตั้ง/แขวน ฝังฝ้า ซ่อนในฝ้า ตู้ตั้งพื้น ซื้อพร้อมติดตั้ง หรือไม่รวมติดตั้งราคาส่งสำหรับผู้รับเหมา',
     intro: 'สำหรับบ้าน ร้านค้า สำนักงาน รวมถึงผู้รับเหมาและช่างที่มีทีมติดตั้งเอง',
     points: [
       ['พร้อมติดตั้ง หรือไม่รวมติดตั้ง', 'เลือกได้ทั้งแบบติดตั้งโดยทีมช่างของเรา หรือรับเฉพาะเครื่องไปติดตั้งเอง'],
@@ -175,7 +175,7 @@ const en: Dict = {
   langName: 'English',
   switchTo: 'TH',
   switchLabel: 'เปลี่ยนเป็นภาษาไทย',
-  nav: { products: 'Products', compare: 'Compare', tasaki: 'Tasaki AC', brands: 'Brands', projectWork: 'Project Work', projects: 'Portfolio', articles: 'Articles', about: 'About', contact: 'Contact' },
+  nav: { products: 'Products', compare: 'Compare', brands: 'Brands', projectWork: 'Project Work', projects: 'Portfolio', articles: 'Articles', about: 'About', contact: 'Contact' },
   menu: 'Menu',
   quoteCta: 'Get a Quote',
   call: 'Call',
@@ -209,7 +209,7 @@ const en: Dict = {
   crumbsHome: 'Home',
   products: {
     title: 'All models, installed or unit only', metaTitle: 'Products: Air Conditioners Installed or Unit Only',
-    metaDescription: 'Tasaki, Daikin, Samsung, LG, Midea and Trane air conditioners: wall mounted, ceiling/floor, cassette, ceiling concealed, floor standing and Solar Hybrid. Buy installed, or unit only at trade prices.',
+    metaDescription: 'Tasaki, Daikin, Samsung, LG, Midea and Trane air conditioners: wall mounted, ceiling/floor, cassette, ceiling concealed and floor standing. Buy installed, or unit only at trade prices.',
     intro: 'For homes, shops and offices, and for contractors and installers with their own crews.',
     points: [
       ['Installed or unit only', 'Have our technicians install it, or take the units and install them yourself.'],
