@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/db'
-import { SITE_URL, company, fullAddress } from '@/lib/site'
+import { SITE_URL, SERVICE_AREA, company, fullAddress } from '@/lib/site'
 import { btuRange } from '@/lib/catalog'
 
 export const revalidate = 3600
@@ -15,8 +15,9 @@ export async function GET() {
   const lines = [
     `# ${company.nameTh} (${company.nameEn})`,
     '',
-    `> ตัวแทนจำหน่ายและติดตั้งเครื่องปรับอากาศ ${brands.map((b) => b.name).join(', ')} รับงานโครงการภาครัฐและเอกชน จำหน่ายแอร์พร้อมติดตั้งและไม่รวมติดตั้ง (ราคาส่งสำหรับผู้รับเหมา) ก่อตั้งปี ${company.founded} มาตรฐาน ${company.certifications.join(', ')}`,
+    `> ตัวแทนจำหน่ายและติดตั้งเครื่องปรับอากาศ ${brands.map((b) => b.name).join(', ')} รับงานประมูล งานราชการ หอพัก โรงงาน และอาคาร ติดตั้งงานพรีเมียม และขายราคาส่งให้ผู้รับเหมารายย่อย ให้บริการ${SERVICE_AREA.th} (ทุกงานเสนอราคาตามหน้างาน) ก่อตั้งปี ${company.founded} มาตรฐาน ${company.certifications.join(', ')}`,
     '',
+    `- พื้นที่ให้บริการ: ${SERVICE_AREA.th} (${SERVICE_AREA.en})`,
     `- ที่อยู่: ${fullAddress()}`,
     `- โทร: ${company.phone}`,
     ...(company.lineId ? [`- LINE: ${company.lineId}`] : []),

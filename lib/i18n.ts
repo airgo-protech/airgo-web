@@ -40,12 +40,12 @@ const th = {
   signIn: 'ลงชื่อเข้าใช้ (ผู้ดูแล)',
   site: {
     title: 'แอร์โก้ โปร-เทค | ขายแอร์ ติดตั้งแอร์ งานโครงการ ราคาส่ง',
-    description: 'บริษัท แอร์โก้ โปร-เทค จำกัด จำหน่ายและติดตั้งแอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane รับงานประมูล งานราชการ หอพัก โรงงาน และอาคาร พร้อมราคาส่งสำหรับผู้รับเหมารายย่อย ประสบการณ์กว่า 15 ปี',
+    description: 'บริษัท แอร์โก้ โปร-เทค จำกัด จำหน่ายและติดตั้งแอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane รับงานประมูล งานราชการ หอพัก โรงงาน และอาคาร ทั่วประเทศไทย พร้อมราคาส่งสำหรับผู้รับเหมารายย่อย ประสบการณ์กว่า 15 ปี',
     orgDescription: 'ตัวแทนจำหน่ายและติดตั้งเครื่องปรับอากาศ งานโครงการภาครัฐและเอกชน และแอร์ไม่รวมติดตั้ง',
   },
-  footer: { about: (y: number) => `จำหน่าย ติดตั้ง และดูแลระบบปรับอากาศ งานโครงการภาครัฐและเอกชน ตั้งแต่ปี ${y + 543}`, contact: 'ติดต่อ', menu: 'เมนู', tel: 'โทร', fax: 'แฟกซ์', mobile: 'มือถือ', email: 'อีเมล', hours: 'เวลาทำการ' },
+  footer: { about: (y: number) => `จำหน่าย ติดตั้ง และดูแลระบบปรับอากาศ งานโครงการภาครัฐและเอกชน ให้บริการทั่วประเทศไทย ตั้งแต่ปี ${y + 543}`, contact: 'ติดต่อ', menu: 'เมนู', tel: 'โทร', fax: 'แฟกซ์', mobile: 'มือถือ', email: 'อีเมล', hours: 'เวลาทำการ' },
   home: {
-    eyebrow: (y: number) => `ตัวแทนจำหน่ายและติดตั้งแอร์ ตั้งแต่ปี ${y + 543}`,
+    eyebrow: (y: number) => `ตัวแทนจำหน่ายและติดตั้งแอร์ทั่วประเทศไทย ตั้งแต่ปี ${y + 543}`,
     h1a: 'ติดตั้งแอร์โครงการ', h1b: 'ครบ จบ ที่เดียว',
     intro: 'รับงานประมูลและงานราชการ หอพัก โรงงาน และอาคาร ครบตั้งแต่สำรวจหน้างาน ออกแบบระบบ จำหน่าย จนถึงติดตั้งแอร์งานคุณภาพระดับพรีเมียม พร้อมราคาส่งสำหรับผู้รับเหมารายย่อย',
     ctaQuote: 'ขอใบเสนอราคาฟรี', ctaProducts: 'ดูสินค้าทั้งหมด',
@@ -184,12 +184,12 @@ const en: Dict = {
   signIn: 'Staff sign-in',
   site: {
     title: 'Airgo Pro-Tech | Air Conditioner Sales, Installation & Projects in Thailand',
-    description: 'Airgo Pro-Tech Co., Ltd. sells and installs Tasaki, Daikin, Samsung, LG, Midea and Trane air conditioners for government and private projects, including public tenders, dormitories, factories and buildings, plus trade pricing for small contractors. Over 15 years of experience in Bangkok, Thailand.',
+    description: 'Airgo Pro-Tech Co., Ltd. sells and installs Tasaki, Daikin, Samsung, LG, Midea and Trane air conditioners for government and private projects, including public tenders, dormitories, factories and buildings nationwide across Thailand, plus trade pricing for small contractors. Over 15 years of experience in Bangkok, Thailand.',
     orgDescription: 'Air-conditioning dealer and installer for government and private projects, with unit-only trade sales.',
   },
-  footer: { about: (y: number) => `Air-conditioning sales, installation and maintenance for government and private projects since ${y}.`, contact: 'Contact', menu: 'Menu', tel: 'Tel', fax: 'Fax', mobile: 'Mobile', email: 'Email', hours: 'Hours' },
+  footer: { about: (y: number) => `Air-conditioning sales, installation and maintenance for government and private projects, nationwide across Thailand, since ${y}.`, contact: 'Contact', menu: 'Menu', tel: 'Tel', fax: 'Fax', mobile: 'Mobile', email: 'Email', hours: 'Hours' },
   home: {
-    eyebrow: (y: number) => `Air-conditioning dealer & installer since ${y}`,
+    eyebrow: (y: number) => `Air-conditioning dealer & installer across Thailand since ${y}`,
     h1a: 'Project air conditioning,', h1b: 'done end to end',
     intro: 'Public tenders and government work, dormitories, factories and buildings: site survey, system design, supply and premium-quality installation, plus trade pricing for small contractors.',
     ctaQuote: 'Get a free quote', ctaProducts: 'Browse all products',

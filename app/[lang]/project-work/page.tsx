@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { PageHeader } from '@/components/PageHeader'
 import { CtaQuote } from '@/components/CtaQuote'
 import { JsonLd } from '@/components/JsonLd'
-import { SITE_URL } from '@/lib/site'
+import { SITE_URL, AREA_SERVED_LD } from '@/lib/site'
 import { alternates, getDict, hasLocale, href } from '@/lib/i18n'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/project-work'>): Promise<Metadata> {
@@ -20,7 +20,7 @@ export default async function ProjectWorkPage({ params }: PageProps<'/[lang]/pro
   const t = d.projectWork
   return (
     <>
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', serviceType: 'HVAC installation for government and commercial projects', provider: { '@id': `${SITE_URL}/#business` }, areaServed: 'TH' }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', serviceType: 'HVAC installation for government tenders, dormitories, factories and buildings', provider: { '@id': `${SITE_URL}/#business` }, areaServed: AREA_SERVED_LD }} />
       <PageHeader lang={lang} crumbs={[{ href: href(lang, '/project-work'), label: d.nav.projectWork }]} eyebrow={d.nav.projectWork} title={t.title} intro={t.intro} />
       <section className="container-x py-12">
         <h2 className="text-2xl font-bold text-heading">{t.stepsTitle}</h2>

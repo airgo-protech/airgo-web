@@ -10,6 +10,10 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.airgopr
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
 export const INDEXABLE = !productionHost || new URL(SITE_URL).host === productionHost
 
+// Service area: the whole country (installation crews and delivery nationwide).
+export const SERVICE_AREA = { th: 'ทั่วประเทศไทย', en: 'Nationwide across Thailand' }
+export const AREA_SERVED_LD = { '@type': 'Country', name: 'Thailand', alternateName: 'ประเทศไทย' } as const
+
 export const company = {
   nameTh: 'บริษัท แอร์โก้ โปร-เทค จำกัด',
   nameEn: 'Airgo Pro-Tech Co., Ltd.',

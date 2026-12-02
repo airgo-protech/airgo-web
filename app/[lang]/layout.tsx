@@ -9,7 +9,7 @@ import { FloatingContact } from '@/components/FloatingContact'
 import { JsonLd } from '@/components/JsonLd'
 import { AttributionCapture } from '@/components/AttributionCapture'
 import { ThemeSync } from '@/components/ThemeSync'
-import { company, fullAddress, lineHref, SITE_URL, INDEXABLE } from '@/lib/site'
+import { company, fullAddress, lineHref, SITE_URL, INDEXABLE, AREA_SERVED_LD } from '@/lib/site'
 import { alternates, getDict, hasLocale, locales } from '@/lib/i18n'
 
 // Prompt (Cadson Demak, OFL) self-hosted from app/fonts — no Google Fonts request at runtime.
@@ -71,7 +71,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
     },
     hasMap: company.mapUrl,
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '17:00' }],
-    areaServed: 'TH',
+    areaServed: AREA_SERVED_LD,
     sameAs: [company.facebook, ...(company.lineId ? [lineHref(company.lineId)] : [])],
     brand: ['Tasaki', 'Daikin', 'Samsung', 'LG', 'Midea', 'Trane'].map((name) => ({ '@type': 'Brand', name })),
     description: `${t.site.orgDescription} ${fullAddress()}`,
