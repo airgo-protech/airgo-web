@@ -47,6 +47,11 @@ export type PublicSpec = {
   waterFlowRate: string
   waterPressureDropKpa: number | null
   maxIndoorUnits: number | null
+  indoorSoundDb: string
+  outdoorSoundDb: string
+  maxPipeLengthM: number | null
+  maxHeightDiffM: number | null
+  chargelessPipeLengthM: number | null
 }
 
 // value: plain comparable value (used by /compare to flag rows that differ)
@@ -121,6 +126,7 @@ export function specSections(en: boolean): SpecSection[] {
         num(t('กำลังมอเตอร์พัดลม (W)', 'Fan motor output (W)'), (s) => s.indoorFanPowerOutputW),
         str(t('ขนาด กว้าง×สูง×ลึก (มม.)', 'Dimensions W×H×D (mm)'), (s) => s.indoorDimensionMm),
         num(t('น้ำหนัก (กก.)', 'Weight (kg)'), (s) => s.indoorWeightKg),
+        str(t('ระดับเสียง dB(A) (ลมแรง → เบา)', 'Sound level dB(A) (high → low)'), (s) => s.indoorSoundDb),
       ],
     },
     {
@@ -138,6 +144,7 @@ export function specSections(en: boolean): SpecSection[] {
         str(t('ขนาด กว้าง×สูง×ลึก (มม.)', 'Dimensions W×H×D (mm)'), (s) => s.outdoorDimensionMm),
         num(t('น้ำหนัก (กก.)', 'Weight (kg)'), (s) => s.outdoorWeightKg),
         num(t('น้ำหนักขนส่ง (กก.)', 'Shipping weight (kg)'), (s) => s.shippingWeightKg),
+        str(t('ระดับเสียง dB(A)', 'Sound level dB(A)'), (s) => s.outdoorSoundDb),
       ],
     },
     {
@@ -162,6 +169,9 @@ export function specSections(en: boolean): SpecSection[] {
         str(t('อัตราการไหลของน้ำ', 'Water flow rate'), (s) => s.waterFlowRate),
         num(t('แรงดันตกฝั่งน้ำ (kPa)', 'Water pressure drop (kPa)'), (s) => s.waterPressureDropKpa),
         num(t('จำนวนคอยล์เย็นสูงสุด', 'Max. indoor units'), (s) => s.maxIndoorUnits),
+        num(t('ระยะเดินท่อสูงสุด (ม.)', 'Max. piping length (m)'), (s) => s.maxPipeLengthM),
+        num(t('ความต่างระดับสูงสุด (ม.)', 'Max. height difference (m)'), (s) => s.maxHeightDiffM),
+        num(t('เดินท่อได้โดยไม่ต้องเติมน้ำยา (ม.)', 'Chargeless piping length (m)'), (s) => s.chargelessPipeLengthM),
       ],
     },
   ]

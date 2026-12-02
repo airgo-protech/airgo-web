@@ -31,6 +31,7 @@ export const SPEC_GROUPS: { title: string; fields: SpecField[] }[] = [
       { key: 'indoorFanPowerOutputW', label: 'กำลังมอเตอร์ (W)', kind: 'int' },
       { key: 'indoorDimensionMm', label: 'ขนาด W×H×D (มม.)', kind: 'str', hint: '805 x 285 x 194' },
       { key: 'indoorWeightKg', label: 'น้ำหนัก (กก.)', kind: 'float' },
+      { key: 'indoorSoundDb', label: 'ระดับเสียง dB(A)', kind: 'str', hint: '36 / 32 / 27 / 19' },
     ],
   },
   {
@@ -48,6 +49,7 @@ export const SPEC_GROUPS: { title: string; fields: SpecField[] }[] = [
       { key: 'outdoorDimensionMm', label: 'ขนาด W×H×D (มม.)', kind: 'str' },
       { key: 'outdoorWeightKg', label: 'น้ำหนัก (กก.)', kind: 'float' },
       { key: 'shippingWeightKg', label: 'น้ำหนักขนส่ง (กก.)', kind: 'float' },
+      { key: 'outdoorSoundDb', label: 'ระดับเสียง dB(A)', kind: 'str', hint: '49 / 44 / 40' },
     ],
   },
   {
@@ -69,6 +71,9 @@ export const SPEC_GROUPS: { title: string; fields: SpecField[] }[] = [
       { key: 'waterFlowRate', label: 'อัตราการไหลของน้ำ', kind: 'str' },
       { key: 'waterPressureDropKpa', label: 'แรงดันตกฝั่งน้ำ (kPa)', kind: 'float' },
       { key: 'maxIndoorUnits', label: 'คอยล์เย็นสูงสุด', kind: 'int' },
+      { key: 'maxPipeLengthM', label: 'ระยะเดินท่อสูงสุด (ม.)', kind: 'int' },
+      { key: 'maxHeightDiffM', label: 'ความต่างระดับสูงสุด (ม.)', kind: 'int' },
+      { key: 'chargelessPipeLengthM', label: 'เดินท่อได้โดยไม่เติมน้ำยา (ม.)', kind: 'float' },
     ],
   },
 ]

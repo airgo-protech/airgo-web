@@ -117,13 +117,19 @@ model ProductSpec {
   refrigerantChargeKg Float?
 
   // ── Piping ──
-  connectionSuctionIn  String @default("")
-  connectionLiquidIn   String @default("")
-  connectionDrainIn    String @default("")
-  connectionWaterInOut String @default("")
-  waterFlowRate        String @default("")
-  waterPressureDropKpa Float?
-  maxIndoorUnits       Int?
+  connectionSuctionIn   String @default("")
+  connectionLiquidIn    String @default("")
+  connectionDrainIn     String @default("")
+  connectionWaterInOut  String @default("")
+  waterFlowRate         String @default("")
+  waterPressureDropKpa  Float?
+  maxIndoorUnits        Int?
+  // sound and piping limits (Daikin publishes these; Tasaki doesn't)
+  indoorSoundDb         String @default("") // dB(A), fan speeds high → low, e.g. "36 / 32 / 27 / 19"
+  outdoorSoundDb        String @default("")
+  maxPipeLengthM        Int?
+  maxHeightDiffM        Int?
+  chargelessPipeLengthM Float? // piping length covered by the factory charge
 
   // ── Prices (admin) ──
   priceInstalled Int?
