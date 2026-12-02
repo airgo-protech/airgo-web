@@ -1,0 +1,230 @@
+{
+ "types": [],
+ "products": [
+  {
+   "slug": "trane-eternity-inverter",
+   "model": "Eternity Inverter",
+   "type": "wall-mounted",
+   "nameTh": "Eternity Inverter (MYWE)",
+   "nameEn": "Eternity Inverter (MYWE)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ Trane ฉลากประหยัดไฟเบอร์ 5 SEER 17.1–18.2 พัดลม 7 ระดับพร้อม Turbo และ Mute คอยล์ทองแดง Golden Fin เคลือบกันการกัดกร่อน แผ่นกรอง Silver Ion รับประกันคอมเพรสเซอร์ 12 ปี น้ำยา R-32",
+   "btu": [
+    9400,
+    12100,
+    18000,
+    24100
+   ],
+   "images": [
+    "/brands/trane/eternity-inverter-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  },
+  {
+   "slug": "trane-eternity-5",
+   "model": "Eternity Series 5",
+   "type": "wall-mounted",
+   "nameTh": "Eternity Series 5 (Fixed Speed)",
+   "nameEn": "Eternity Series 5 (Fixed Speed)",
+   "inverter": false,
+   "description": "แอร์ติดผนัง Trane ระบบธรรมดา (Fixed Speed) ฉลากประหยัดไฟเบอร์ 5 SEER 13.0–13.1 คอยล์ทองแดง Golden Fin เคลือบกันการกัดกร่อน แผ่นกรอง Silver Ion Turbo และ Sleep รับประกันคอมเพรสเซอร์ 12 ปี น้ำยา R-32",
+   "btu": [
+    9200,
+    12200,
+    19000,
+    25000
+   ],
+   "images": [
+    "/brands/trane/eternity-5-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  },
+  {
+   "slug": "trane-high-wall",
+   "model": "High-Wall",
+   "type": "wall-mounted",
+   "nameTh": "High-Wall 30,000–36,000 BTU",
+   "nameEn": "High-Wall 30,000–36,000 BTU",
+   "inverter": false,
+   "description": "แอร์ติดผนังขนาดใหญ่ 30,000–36,000 BTU สำหรับพื้นที่ 41–60 ตร.ม. ระบบธรรมดา แผ่นกรอง Electrostatic (อุปกรณ์เสริม) Powercool และ Econo mode มีทั้งไฟ 1 เฟสและ 3 เฟส รับประกันคอมเพรสเซอร์ 7 ปี น้ำยา R-32",
+   "btu": [
+    30000,
+    36000
+   ],
+   "images": [
+    "/brands/trane/high-wall-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  },
+  {
+   "slug": "trane-harmony-cassette",
+   "model": "Harmony Inverter Cassette",
+   "type": "4-way-cassette",
+   "nameTh": "Harmony Inverter ฝังฝ้ากระจายลมรอบทิศทาง",
+   "nameEn": "Harmony Inverter Round-Flow Cassette",
+   "inverter": true,
+   "description": "แอร์ฝังฝ้ากระจายลมรอบทิศทางอินเวอร์เตอร์ ระบบ All DC (คอมเพรสเซอร์และพัดลม DC) ฉลากประหยัดไฟเบอร์ 5 ปี 2024 ทุกรุ่น SEER สูงสุด 20.0 ขนาด 18,000–60,000 BTU มีทั้งไฟ 1 เฟสและ 3 เฟส น้ำยา R-32",
+   "btu": [
+    18100,
+    25000,
+    30500,
+    36500,
+    42000,
+    48000,
+    60000
+   ],
+   "images": [
+    "/brands/trane/harmony-cassette-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  },
+  {
+   "slug": "trane-harmony-1way",
+   "model": "Harmony Inverter 1-Way",
+   "type": "1-way-cassette",
+   "nameTh": "Harmony Inverter ฝังฝ้า 1 ทิศทาง",
+   "nameEn": "Harmony Inverter One-Way Cassette",
+   "inverter": true,
+   "description": "แอร์ฝังฝ้าทิศทางเดียวอินเวอร์เตอร์ ตัวเครื่องบางเพียง 13 ซม. ระบบ All DC ฉลากประหยัดไฟเบอร์ 5 SEER 17.1–18.0 ขนาด 18,000 และ 24,000 BTU น้ำยา R-32",
+   "btu": [
+    18100,
+    24000
+   ],
+   "images": [
+    "/brands/trane/harmony-1way-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  },
+  {
+   "slug": "trane-harmony-ceiling-floor",
+   "model": "Harmony Inverter Ceiling-Floor",
+   "type": "ceiling-floor",
+   "nameTh": "Harmony Inverter ตั้ง/แขวน",
+   "nameEn": "Harmony Inverter Ceiling-Floor",
+   "inverter": true,
+   "description": "แอร์ตั้ง/แขวนอินเวอร์เตอร์ ติดตั้งได้ทั้งแขวนใต้ฝ้าและติดผนังต่ำ ระบบ All DC ฉลากประหยัดไฟเบอร์ 5 ปี 2024 ทุกรุ่น Auto-Swing ขนาด 13,000–60,000 BTU มีทั้งไฟ 1 เฟสและ 3 เฟส น้ำยา R-32",
+   "btu": [
+    13000,
+    19000,
+    25000,
+    30500,
+    37000,
+    42000,
+    48000,
+    60000
+   ],
+   "images": [
+    "/brands/trane/harmony-ceiling-floor-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  },
+  {
+   "slug": "trane-1way-standard",
+   "model": "1-Way Cassette Standard",
+   "type": "1-way-cassette",
+   "nameTh": "ฝังฝ้า 1 ทิศทาง Standard",
+   "nameEn": "1-Way Cassette Standard",
+   "inverter": false,
+   "description": "แอร์ฝังฝ้าทิศทางเดียว ระบบธรรมดา ตัวเครื่องสูงเพียง 25 ซม. ทุกรุ่น ทำงานเงียบ Power Cool และ Sweep ขนาด 12,000–60,000 BTU คอยล์ร้อนทองแดง รับประกันคอมเพรสเซอร์ 7 ปี น้ำยา R-32",
+   "btu": [
+    12000,
+    18000,
+    24000,
+    30000,
+    36000,
+    42000,
+    48000,
+    60000
+   ],
+   "images": [
+    "/brands/trane/1way-standard-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  },
+  {
+   "slug": "trane-invisible-free-blow",
+   "model": "Invisible Standard (Free Blow)",
+   "type": "ceiling-concealed",
+   "nameTh": "Invisible Standard ซ่อนใต้ฝ้า แบบ Free Blow",
+   "nameEn": "Invisible Standard Concealed (Free Blow)",
+   "inverter": false,
+   "description": "แอร์ซ่อนใต้ฝ้าแบบเป่าลมตรง (Free Blow) ระบบธรรมดา พร้อม Return Air Plenum ทำงานเงียบ ขนาด 12,000–60,000 BTU คอยล์ร้อนทองแดง รับประกันคอมเพรสเซอร์ 7 ปี น้ำยา R-32",
+   "btu": [
+    12000,
+    18000,
+    24000,
+    30000,
+    36000,
+    42000,
+    48000,
+    60000
+   ],
+   "images": [
+    "/brands/trane/invisible-free-blow-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  },
+  {
+   "slug": "trane-invisible-ducted",
+   "model": "Invisible Standard (Ducted)",
+   "type": "ceiling-concealed",
+   "nameTh": "Invisible Standard ซ่อนใต้ฝ้า แบบต่อท่อลม",
+   "nameEn": "Invisible Standard Concealed (Ducted)",
+   "inverter": false,
+   "description": "แอร์ซ่อนใต้ฝ้าแบบต่อท่อลม ระบบธรรมดา สำหรับงานท่อลมยาว ขนาด 12,000–60,000 BTU คอยล์ร้อนทองแดง รับประกันคอมเพรสเซอร์ 7 ปี น้ำยา R-32",
+   "btu": [
+    12000,
+    18000,
+    24000,
+    30000,
+    36000,
+    42000,
+    48000,
+    60000
+   ],
+   "images": [
+    "/brands/trane/invisible-ducted-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  },
+  {
+   "slug": "trane-invisible-premium",
+   "model": "Invisible Premium",
+   "type": "ceiling-concealed",
+   "nameTh": "Invisible Premium ซ่อนในฝ้า",
+   "nameEn": "Invisible Premium Concealed",
+   "inverter": false,
+   "description": "แอร์ซ่อนในฝ้าดีไซน์พิเศษ สูงเพียง 26 ซม. (ถอด Plenum) เงียบสุด 39 dBA เหมาะกับห้องชุด โรงแรม สำนักงาน ขนาด 30,000–60,000 BTU คอยล์ร้อนเคลือบ Galvanize รับประกันคอมเพรสเซอร์ 7 ปี น้ำยา R-32",
+   "btu": [
+    30000,
+    36000,
+    42000,
+    48000,
+    60000
+   ],
+   "images": [
+    "/brands/trane/invisible-premium-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  },
+  {
+   "slug": "trane-yukon",
+   "model": "Yukon",
+   "type": "floor-standing",
+   "nameTh": "Yukon ตู้ตั้งพื้น (R-32)",
+   "nameEn": "Yukon Floor Standing (R-32)",
+   "inverter": false,
+   "description": "แอร์ตู้ตั้งพื้น ดีไซน์ใหม่ขนาดกะทัดรัด เทอร์โมสตัทดิจิทัล พัดลม Single Inlet ทำงานเงียบ ฝาหน้าเปิดบำรุงรักษาง่าย ขนาด 36,000–60,000 BTU รับประกันคอมเพรสเซอร์ 7 ปี น้ำยา R-32",
+   "btu": [
+    36000,
+    42000,
+    48000,
+    60000
+   ],
+   "images": [
+    "/brands/trane/yukon-0.webp"
+   ],
+   "source": "https://www.trane.com/commercial/asia-pacific/th/th/products-systems/unitary.html"
+  }
+ ]
+}

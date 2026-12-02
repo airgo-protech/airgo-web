@@ -17,6 +17,8 @@ import samsung from '../data/samsung.json'
 import samsungSpecs from '../data/samsung-specs.json'
 import lg from '../data/lg.json'
 import lgSpecs from '../data/lg-specs.json'
+import trane from '../data/trane.json'
+import traneSpecs from '../data/trane-specs.json'
 import { projects } from '../data/projects'
 import articles from '../data/articles.json'
 
@@ -42,7 +44,11 @@ const brands: { slug: string; name: string; featured?: boolean; sortOrder: numbe
     description: 'LG แอร์ติดผนังอินเวอร์เตอร์ DUALCOOL และ ARTCOOL ระบบ AI Air ปรับความเย็นอัตโนมัติ ลมนุ่ม Soft Air ควบคุมผ่านแอป ThinQ มีตั้งแต่รุ่นคุ้มค่าจนถึงรุ่นประหยัดไฟเบอร์ 5 ระดับ 5 ดาว',
     descriptionEn: 'LG DUALCOOL and ARTCOOL inverter wall-mounted air conditioners with AI Air, Soft Air and ThinQ app control, from value models to 5-star energy-label models.' },
   { slug: 'midea', logo: '/brands/logos/midea.svg', name: 'Midea', sortOrder: 4, tagline: '', description: '' },
-  { slug: 'trane', logo: '/brands/logos/trane.svg', name: 'Trane', sortOrder: 5, tagline: '', description: '' },
+  { slug: 'trane', logo: '/brands/logos/trane.svg', name: 'Trane', sortOrder: 5,
+    tagline: 'แอร์แบรนด์อเมริกัน สำหรับงานบ้านและงานพาณิชย์',
+    taglineEn: 'American air-conditioning brand for homes and commercial spaces',
+    description: 'Trane แอร์ติดผนัง Eternity อินเวอร์เตอร์และระบบธรรมดา และแอร์พาณิชย์ Harmony Inverter ฝังฝ้ารอบทิศทาง ฝังฝ้า 1 ทิศทาง ตั้ง/แขวน รวมถึงแอร์ซ่อนใต้ฝ้า Invisible และตู้ตั้งพื้น Yukon รับประกันคอมเพรสเซอร์นาน 7–12 ปี',
+    descriptionEn: 'Trane Eternity inverter and fixed-speed wall-mounted units, Harmony Inverter round-flow cassette, one-way cassette and ceiling-floor units, Invisible concealed units and Yukon floor-standing units, with 7–12 year compressor warranties.' },
 ]
 
 // Portfolio photos saved from the Wix site: public/projects/<slug>-<n>.jpg, in numeric order.
@@ -73,7 +79,7 @@ async function main() {
   }
 
   let newProducts = 0
-  const catalogues = [{ brand: 'tasaki', products: tasaki.products }, { brand: 'daikin', products: daikin.products }, { brand: 'samsung', products: samsung.products }, { brand: 'lg', products: lg.products }]
+  const catalogues = [{ brand: 'tasaki', products: tasaki.products }, { brand: 'daikin', products: daikin.products }, { brand: 'samsung', products: samsung.products }, { brand: 'lg', products: lg.products }, { brand: 'trane', products: trane.products }]
   for (const c of catalogues) {
     const brand = await prisma.brand.findUniqueOrThrow({ where: { slug: c.brand } })
     for (const [i, p] of (c.products as { slug: string; type: string; model: string; nameTh: string; nameEn: string; description: string; inverter: boolean; btu: number[]; images: string[] }[]).entries()) {
@@ -89,9 +95,9 @@ async function main() {
   }
 
   // Full catalog specs (data/<brand>-specs.json, exported from the maker's site:
-  // tasaki.co.th, daikin.co.th, samsung.com/th, lg.com/th). Technical fields only — never the admin's prices.
+  // tasaki.co.th, daikin.co.th, samsung.com/th, lg.com/th, Trane Thailand spec catalogs). Technical fields only — never the admin's prices.
   let specRows = 0
-  for (const [slug, rows] of Object.entries({ ...tasakiSpecs, ...daikinSpecs, ...samsungSpecs, ...lgSpecs } as Record<string, Record<string, unknown>[]>)) {
+  for (const [slug, rows] of Object.entries({ ...tasakiSpecs, ...daikinSpecs, ...samsungSpecs, ...lgSpecs, ...traneSpecs } as Record<string, Record<string, unknown>[]>)) {
     const product = await prisma.product.findUnique({ where: { slug }, select: { id: true } })
     if (!product) continue
     for (const row of rows) {

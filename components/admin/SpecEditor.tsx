@@ -11,7 +11,7 @@ const show = (v: unknown) => (v == null ? '' : String(v))
 /**
  * Spreadsheet-style editor: one column per size, one row per catalog field.
  * Submits spec[<key>][<field>] (key = existing id or new-N), specKeys and deleteSpecs.
- * techLocked: catalog fields come from the factory data feed (Tasaki, Daikin, Samsung, LG) — prices stay editable.
+ * techLocked: catalog fields come from the factory data feed (Tasaki, Daikin, Samsung, LG, Trane) — prices stay editable.
  */
 export function SpecEditor({ specs, techLocked }: { specs: EditorSpec[]; techLocked: boolean }) {
   const [cols, setCols] = useState<Col[]>(specs.map((s) => ({ key: s.id, isNew: false, init: s })))
