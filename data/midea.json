@@ -1,0 +1,306 @@
+{
+ "types": [],
+ "products": [
+  {
+   "slug": "midea-celest",
+   "model": "CELEST",
+   "type": "wall-mounted",
+   "nameTh": "CELEST Inverter",
+   "nameEn": "CELEST Inverter",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ Midea ระบบ AI ประหยัดไฟเพิ่มขึ้นถึง 30% Cool Flash เย็นเร็ว ทำงานได้แม้อากาศภายนอกร้อนถึง 55°C I-Clean ล้างคอยล์ด้วยน้ำแข็ง และคอยล์เคลือบ Hyper Graphene ทนการกัดกร่อน",
+   "btu": [
+    9360,
+    12000,
+    18000,
+    24000
+   ],
+   "images": [
+    "/brands/midea/celest-0.webp",
+    "/brands/midea/celest-1.webp",
+    "/brands/midea/celest-2.webp",
+    "/brands/midea/celest-3.webp",
+    "/brands/midea/celest-4.webp",
+    "/brands/midea/celest-5.webp",
+    "/brands/midea/celest-6.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-chione",
+   "model": "CHIONE",
+   "type": "wall-mounted",
+   "nameTh": "CHIONE Inverter",
+   "nameEn": "CHIONE Inverter",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ Midea ระบบ ECO MASTER ด้วย AI ประหยัดไฟเพิ่มขึ้น 30% Cool Flash เย็นเร็ว AI Humidity Control คุมความชื้น 40–70% Silent Mode Auto Dedusting I-Clean และควบคุมผ่านแอป",
+   "btu": [
+    9360,
+    12000,
+    18000,
+    24566
+   ],
+   "images": [
+    "/brands/midea/chione-0.webp",
+    "/brands/midea/chione-1.webp",
+    "/brands/midea/chione-2.webp",
+    "/brands/midea/chione-3.webp",
+    "/brands/midea/chione-4.webp",
+    "/brands/midea/chione-5.webp",
+    "/brands/midea/chione-6.webp",
+    "/brands/midea/chione-7.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-numen",
+   "model": "NUMEN",
+   "type": "wall-mounted",
+   "nameTh": "NUMEN Series (Inverter)",
+   "nameEn": "NUMEN Series (Inverter)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ Midea ระบบควบคุมอัจฉริยะด้วย AI และ AI ECOMASTER ประหยัดพลังงานกว่า 30% Cool Flash เย็นเร็ว I-Clean แผ่นกรอง Air Magic และคอยล์ร้อนเคลือบกราฟีน HYPER GRAPFINS",
+   "btu": [
+    9360,
+    12000,
+    18000,
+    22000,
+    24566
+   ],
+   "images": [
+    "/brands/midea/numen-0.webp",
+    "/brands/midea/numen-1.webp",
+    "/brands/midea/numen-2.webp",
+    "/brands/midea/numen-3.webp",
+    "/brands/midea/numen-4.webp",
+    "/brands/midea/numen-5.webp",
+    "/brands/midea/numen-6.webp",
+    "/brands/midea/numen-7.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-ultimate-comfort-2",
+   "model": "Ultimate Comfort II Plus",
+   "type": "wall-mounted",
+   "nameTh": "Ultimate Comfort II Plus (Inverter)",
+   "nameEn": "Ultimate Comfort II Plus (Inverter)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ Midea บานสวิงสองชั้น Twinflap ลมนุ่ม Comfort Breeze Boost Mode เย็นเร็วภายใน 6 วินาที บานสวิง 360 องศา ส่งลมได้ 3 ทิศทาง ระบบกรองอากาศ 2 ชั้น ทำงานเงียบเป็นพิเศษ",
+   "btu": [
+    12300
+   ],
+   "images": [
+    "/brands/midea/ultimate-comfort-2-0.webp",
+    "/brands/midea/ultimate-comfort-2-1.webp",
+    "/brands/midea/ultimate-comfort-2-2.webp",
+    "/brands/midea/ultimate-comfort-2-3.webp",
+    "/brands/midea/ultimate-comfort-2-4.webp",
+    "/brands/midea/ultimate-comfort-2-5.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-mpro-easy",
+   "model": "mPRO EASY",
+   "type": "wall-mounted",
+   "nameTh": "mPRO EASY (Inverter)",
+   "nameEn": "mPRO EASY (Inverter)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ Midea ฉลากประหยัดไฟเบอร์ 5 สูงสุด 4 ดาว แผ่นกรอง 2 ชั้น Air Magic กรอง PM2.5 IONIZER ระบบทำความสะอาดตัวเอง ฝาครอบแม่เหล็กถอดล้างแผ่นกรองง่าย คอยล์ร้อนเคลือบกราฟีน",
+   "btu": [
+    8800,
+    12000,
+    18100,
+    24000
+   ],
+   "images": [
+    "/brands/midea/mpro-easy-0.webp",
+    "/brands/midea/mpro-easy-1.webp",
+    "/brands/midea/mpro-easy-2.webp",
+    "/brands/midea/mpro-easy-3.webp",
+    "/brands/midea/mpro-easy-4.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-icy-easy",
+   "model": "ICY EASY",
+   "type": "wall-mounted",
+   "nameTh": "ICY EASY (Inverter)",
+   "nameEn": "ICY EASY (Inverter)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ Midea ฉลากประหยัดไฟเบอร์ 5 สูงสุด 2 ดาว แผ่นกรอง Bio HEPA 2 ชั้น กรองฝุ่นถึง 0.3 ไมครอน Golden Fin กันการกัดกร่อน ระบบทำความสะอาดตัวเอง แผงวงจรรองรับไฟ 130–300V",
+   "btu": [
+    9000,
+    12000,
+    18000,
+    24000
+   ],
+   "images": [
+    "/brands/midea/icy-easy-0.webp",
+    "/brands/midea/icy-easy-1.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-eco-easy-2",
+   "model": "ECO EASY 2",
+   "type": "wall-mounted",
+   "nameTh": "ECO EASY 2 (Inverter)",
+   "nameEn": "ECO EASY 2 (Inverter)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ Midea รุ่นคุ้มค่า iEco Mode ประหยัดไฟตลอด 8 ชั่วโมงการนอน แผ่นกรอง Cold Catalyst และแผ่นกรอง 2 ชั้น ระบบทำความสะอาดตัวเอง แผงวงจรรองรับไฟ 130–300V",
+   "btu": [
+    9040,
+    12350,
+    17500,
+    22000
+   ],
+   "images": [
+    "/brands/midea/eco-easy-2-0.webp",
+    "/brands/midea/eco-easy-2-1.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-tornado-easy",
+   "model": "TORNADO EASY",
+   "type": "wall-mounted",
+   "nameTh": "TORNADO EASY (Fixed Speed)",
+   "nameEn": "TORNADO EASY (Fixed Speed)",
+   "inverter": false,
+   "description": "แอร์ติดผนัง Midea ระบบธรรมดา (Fixed Speed) ลมแรงเย็นเร็วในปุ่มเดียว 3D Air Flow กระจายลม 110° แนวตั้ง 120° แนวนอน แผ่นกรอง Bio HEPA และ Cold Catalyst ระบบทำความสะอาดตัวเอง คอยล์ร้อนเคลือบกราฟีน",
+   "btu": [
+    9300,
+    12300,
+    18200,
+    25000
+   ],
+   "images": [
+    "/brands/midea/tornado-easy-0.webp",
+    "/brands/midea/tornado-easy-1.webp",
+    "/brands/midea/tornado-easy-2.webp",
+    "/brands/midea/tornado-easy-3.webp",
+    "/brands/midea/tornado-easy-4.webp",
+    "/brands/midea/tornado-easy-5.webp",
+    "/brands/midea/tornado-easy-6.webp",
+    "/brands/midea/tornado-easy-7.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-cassette",
+   "model": "MCD1",
+   "type": "4-way-cassette",
+   "nameTh": "ฝังฝ้า 4 ทิศทาง (Inverter)",
+   "nameEn": "4-Way Cassette (Inverter)",
+   "inverter": true,
+   "description": "แอร์ฝังฝ้า 4 ทิศทางสำหรับพื้นที่พาณิชย์ ระบบอินเวอร์เตอร์ ขนาด 19,800–52,000 BTU สำหรับร้านค้า สำนักงาน และห้องประชุม",
+   "btu": [
+    19800,
+    24800,
+    30300,
+    36000,
+    36600,
+    42500,
+    48900,
+    52000
+   ],
+   "images": [
+    "/brands/midea/cassette-0.webp",
+    "/brands/midea/cassette-1.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-ceiling-floor-inverter",
+   "model": "MUE",
+   "type": "ceiling-floor",
+   "nameTh": "ตั้ง/แขวน (Inverter)",
+   "nameEn": "Ceiling-Floor (Inverter)",
+   "inverter": true,
+   "description": "แอร์แขวนใต้ฝ้าหรือตั้งพื้นระบบอินเวอร์เตอร์ ติดตั้งได้ทั้งสองแบบ ขนาด 18,000–54,271 BTU สำหรับร้านค้า สำนักงาน และพื้นที่กว้าง",
+   "btu": [
+    18000,
+    24800,
+    30000,
+    36000,
+    42500,
+    48000,
+    54271
+   ],
+   "images": [
+    "/brands/midea/ceiling-floor-inverter-0.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-ceiling-floor",
+   "model": "ME",
+   "type": "ceiling-floor",
+   "nameTh": "ตั้ง/แขวน (Fixed Speed)",
+   "nameEn": "Ceiling-Floor (Fixed Speed)",
+   "inverter": false,
+   "description": "แอร์แขวนใต้ฝ้าหรือตั้งพื้นระบบธรรมดา (Fixed Speed) ขนาด 27,000–61,000 BTU สำหรับร้านค้า โรงงาน และพื้นที่กว้าง",
+   "btu": [
+    27000,
+    31000,
+    35700,
+    36400,
+    40900,
+    49400,
+    61000
+   ],
+   "images": [
+    "/brands/midea/ceiling-floor-0.webp",
+    "/brands/midea/ceiling-floor-1.webp",
+    "/brands/midea/ceiling-floor-2.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-ducted",
+   "model": "MTI",
+   "type": "ceiling-concealed",
+   "nameTh": "ซ่อนในฝ้าต่อท่อลม (Inverter)",
+   "nameEn": "Ceiling Concealed Ducted (Inverter)",
+   "inverter": true,
+   "description": "แอร์ซ่อนในฝ้าแบบต่อท่อลม ระบบอินเวอร์เตอร์ ขนาด 18,300–53,500 BTU ซ่อนตัวเครื่องในฝ้า เหลือเพียงหน้ากากจ่ายลม",
+   "btu": [
+    18300,
+    25200,
+    30800,
+    36000,
+    36600,
+    43000,
+    48900,
+    53500
+   ],
+   "images": [
+    "/brands/midea/ducted-0.webp",
+    "/brands/midea/ducted-1.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  },
+  {
+   "slug": "midea-floor-standing",
+   "model": "MF",
+   "type": "floor-standing",
+   "nameTh": "ตู้ตั้งพื้น (Fixed Speed)",
+   "nameEn": "Floor Standing (Fixed Speed)",
+   "inverter": false,
+   "description": "แอร์ตู้ตั้งพื้นระบบธรรมดา (Fixed Speed) ขนาด 36,800–60,000 BTU สำหรับร้านค้า โถง และพื้นที่ขนาดใหญ่",
+   "btu": [
+    36800,
+    48000,
+    60000
+   ],
+   "images": [
+    "/brands/midea/floor-standing-0.webp",
+    "/brands/midea/floor-standing-1.webp"
+   ],
+   "source": "https://www.midea.com/th/air-conditioner"
+  }
+ ]
+}

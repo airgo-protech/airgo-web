@@ -1,0 +1,353 @@
+{
+ "midea-celest": [
+  {
+   "btu": 9360,
+   "unitModel": "MSCE-10CRFN8-ID",
+   "nominalCoolingBtu": 9360
+  },
+  {
+   "btu": 12000,
+   "unitModel": "MSCE-13CRFN8-ID",
+   "nominalCoolingBtu": 12000
+  },
+  {
+   "btu": 18000,
+   "unitModel": "MSCE-19CRFN8-ID",
+   "nominalCoolingBtu": 18000
+  },
+  {
+   "btu": 24000,
+   "unitModel": "MSCE-25CRFN8-ID",
+   "nominalCoolingBtu": 24000
+  }
+ ],
+ "midea-chione": [
+  {
+   "btu": 9360,
+   "unitModel": "MSCH-10CRFN8-ID",
+   "nominalCoolingBtu": 9360
+  },
+  {
+   "btu": 12000,
+   "unitModel": "MSCH-13CRFN8-ID",
+   "nominalCoolingBtu": 12000
+  },
+  {
+   "btu": 18000,
+   "unitModel": "MSCH-19CRFN8-ID",
+   "nominalCoolingBtu": 18000
+  },
+  {
+   "btu": 24566,
+   "unitModel": "MSCH-25CRFN8-ID",
+   "nominalCoolingBtu": 24566
+  }
+ ],
+ "midea-numen": [
+  {
+   "btu": 9360,
+   "unitModel": "MSNE-10CRFN8-ID / MSNE-10CRFN8-OD",
+   "nominalCoolingBtu": 9360
+  },
+  {
+   "btu": 12000,
+   "unitModel": "MSNE-13CRFN8-ID / MSNE-13CRFN8-OD",
+   "nominalCoolingBtu": 12000
+  },
+  {
+   "btu": 18000,
+   "unitModel": "MSNE-19CRFN8-ID / MSNE-19CRFN8-OD",
+   "nominalCoolingBtu": 18000
+  },
+  {
+   "btu": 22000,
+   "unitModel": "MSNE-22CRFN8-ID / MSNE-22CRFN8-OD",
+   "nominalCoolingBtu": 22000
+  },
+  {
+   "btu": 24566,
+   "unitModel": "MSNE-25CRFN8-ID / MSNE-25CRFN8-OD",
+   "nominalCoolingBtu": 24566
+  }
+ ],
+ "midea-ultimate-comfort-2": [
+  {
+   "btu": 12300,
+   "unitModel": "MSFAAU-12HRFN8-ND2ID",
+   "nominalCoolingBtu": 12300
+  }
+ ],
+ "midea-mpro-easy": [
+  {
+   "btu": 8800,
+   "unitModel": "MSEPB-09CRFN8-QD3W / MOX230-09CFN8-QD3W",
+   "nominalCoolingBtu": 8800
+  },
+  {
+   "btu": 12000,
+   "unitModel": "MSEPB-12CRFN8-QD3W / MOX230-12CFN8-QD3W",
+   "nominalCoolingBtu": 12000
+  },
+  {
+   "btu": 18100,
+   "unitModel": "MSEPB-18CRFN8-QD3W / MOX230-18CFN8-QD3W",
+   "nominalCoolingBtu": 18100
+  },
+  {
+   "btu": 24000,
+   "unitModel": "MSEPB-24CRFN8-QD3W / MOX230-24CFN8-QD3W",
+   "nominalCoolingBtu": 24000
+  }
+ ],
+ "midea-icy-easy": [
+  {
+   "btu": 9000,
+   "unitModel": "MSEPB-09CRF-F1 / MSEPB-09CRF-C1",
+   "nominalCoolingBtu": 9000
+  },
+  {
+   "btu": 12000,
+   "unitModel": "MSEPB-12CRF-F1 / MSEPB-12CRF-C1",
+   "nominalCoolingBtu": 12000
+  },
+  {
+   "btu": 18000,
+   "unitModel": "MSEPC-18CRF-F1 / MSEPC-18CRF-C1",
+   "nominalCoolingBtu": 18000
+  },
+  {
+   "btu": 24000,
+   "unitModel": "MSEPC-24CRFN8-QD3W / MOX430-24CFN8-QD3W",
+   "nominalCoolingBtu": 24000
+  }
+ ],
+ "midea-eco-easy-2": [
+  {
+   "btu": 9040,
+   "unitModel": "MSAF-09CRDN8-IDU / MSAF-09CRDN8-ODU",
+   "nominalCoolingBtu": 9040
+  },
+  {
+   "btu": 12350,
+   "unitModel": "MSAF-12CRDN8-IDU / MSAF-12CRDN8-ODU",
+   "nominalCoolingBtu": 12350
+  },
+  {
+   "btu": 17500,
+   "unitModel": "MSAF-18CRDN8-IDU / MSAF-18CRDN8-ODU",
+   "nominalCoolingBtu": 17500
+  },
+  {
+   "btu": 22000,
+   "unitModel": "MSAF-24CRDN8-IDU / MSAF-24CRDN8-ODU",
+   "nominalCoolingBtu": 22000
+  }
+ ],
+ "midea-tornado-easy": [
+  {
+   "btu": 9300,
+   "unitModel": "MSAG-09CRN8-IDU / MSAG-09CRN8-ODU",
+   "nominalCoolingBtu": 9300
+  },
+  {
+   "btu": 12300,
+   "unitModel": "MSAG-12CRN8-IDU / MSAG-12CRN8-ODU",
+   "nominalCoolingBtu": 12300
+  },
+  {
+   "btu": 18200,
+   "unitModel": "MSAG-18CRN8-IDU / MSAG-18CRN8-ODU",
+   "nominalCoolingBtu": 18200
+  },
+  {
+   "btu": 25000,
+   "unitModel": "MSAG-24CRN8-IDU / MSAG-24CRN8-ODU",
+   "nominalCoolingBtu": 25000
+  }
+ ],
+ "midea-cassette": [
+  {
+   "btu": 19800,
+   "unitModel": "MCD1-18CRDN8-Q / MOX331-18CFN8-Q",
+   "nominalCoolingBtu": 19800
+  },
+  {
+   "btu": 24800,
+   "unitModel": "MCD1-24CRDN8-Q / MOX430-24CFN8-QW",
+   "nominalCoolingBtu": 24800
+  },
+  {
+   "btu": 30300,
+   "unitModel": "MCD1-30CRDN8-Q / MOD30-30CFN8-Q",
+   "nominalCoolingBtu": 30300
+  },
+  {
+   "btu": 36000,
+   "unitModel": "MCD1-36CRDN8-Q / MOD30-36CFN8-Q",
+   "nominalCoolingBtu": 36000
+  },
+  {
+   "btu": 36600,
+   "unitModel": "MCD1-36CRDN8-R / MOD30-36CFN8-RW",
+   "nominalCoolingBtu": 36600
+  },
+  {
+   "btu": 42500,
+   "unitModel": "MCD1-42CRDN8-R / MOD30-42CFN8-RW",
+   "nominalCoolingBtu": 42500
+  },
+  {
+   "btu": 48900,
+   "unitModel": "MCD1-48CRDN8-R / MOD30-48CFN8-RW",
+   "nominalCoolingBtu": 48900
+  },
+  {
+   "btu": 52000,
+   "unitModel": "MCD1-55HRFNX-QRD0W / MOE30U-55HFN8-RRD0W",
+   "nominalCoolingBtu": 52000
+  }
+ ],
+ "midea-ceiling-floor-inverter": [
+  {
+   "btu": 18000,
+   "unitModel": "MUE-18CRDN8-Q / MOX331-18CRFN-Q",
+   "nominalCoolingBtu": 18000
+  },
+  {
+   "btu": 24800,
+   "unitModel": "MUE-24CRDN8-Q / MOX430-24CFN8-QW",
+   "nominalCoolingBtu": 24800
+  },
+  {
+   "btu": 30000,
+   "unitModel": "MUE-30CRDN8-Q / MOD30-30CFN8-Q",
+   "nominalCoolingBtu": 30000
+  },
+  {
+   "btu": 36000,
+   "unitModel": "MUE-36CRDN8-Q / MOD30-36CFN8-Q",
+   "nominalCoolingBtu": 36000
+  },
+  {
+   "btu": 36000,
+   "unitModel": "MUE-36CRDN8-R / MOD30-36CFN8-RW",
+   "nominalCoolingBtu": 36000
+  },
+  {
+   "btu": 42500,
+   "unitModel": "MUE-42CRDN8-R / MOD30-42CFN8-RW",
+   "nominalCoolingBtu": 42500
+  },
+  {
+   "btu": 48000,
+   "unitModel": "MUE-48CRDN8-R / MOD30-48CFN8-RW",
+   "nominalCoolingBtu": 48000
+  },
+  {
+   "btu": 54271,
+   "unitModel": "MUE-55HRFNX-QRD0W / MOE30U-55HFN8-RRD0W",
+   "nominalCoolingBtu": 54271
+  }
+ ],
+ "midea-ceiling-floor": [
+  {
+   "btu": 27000,
+   "unitModel": "ME-24CRN8-PC5 / MD30U-24CN8-PC5",
+   "nominalCoolingBtu": 27000
+  },
+  {
+   "btu": 31000,
+   "unitModel": "ME-30CRN8-PC4 / MD30U-30CN8-PC4-N",
+   "nominalCoolingBtu": 31000
+  },
+  {
+   "btu": 35700,
+   "unitModel": "ME-36CRN8-SC4 / MD30U-36CN8-SC4",
+   "nominalCoolingBtu": 35700
+  },
+  {
+   "btu": 36400,
+   "unitModel": "ME-36CRN8-PC4 / MD30U-36CN8-PC4",
+   "nominalCoolingBtu": 36400
+  },
+  {
+   "btu": 40900,
+   "unitModel": "ME-42CRN8-PC4-N / ME30U-42CN8-SC4-N",
+   "nominalCoolingBtu": 40900
+  },
+  {
+   "btu": 49400,
+   "unitModel": "ME-48CRN8-PB8 / ME31U-48CN8-S",
+   "nominalCoolingBtu": 49400
+  },
+  {
+   "btu": 61000,
+   "unitModel": "ME-60CRN8-PB8 / ME31U-60CN8-S",
+   "nominalCoolingBtu": 61000
+  }
+ ],
+ "midea-ducted": [
+  {
+   "btu": 18300,
+   "unitModel": "MTIU-18HWFNX-QRD0W / MOX330U-18HFN8-QRD0W",
+   "nominalCoolingBtu": 18300
+  },
+  {
+   "btu": 25200,
+   "unitModel": "MTI-24HWFNX-QRD0W / MOX430U-24HFN8-QRD0W",
+   "nominalCoolingBtu": 25200
+  },
+  {
+   "btu": 30800,
+   "unitModel": "MTI-30HWFNX-QRD0W / MOD30U-30HFN8-QRD0W",
+   "nominalCoolingBtu": 30800
+  },
+  {
+   "btu": 36000,
+   "unitModel": "MTI-36HWFNX-RRD0W / MOD30U-36HFN8-RRD0W",
+   "nominalCoolingBtu": 36000
+  },
+  {
+   "btu": 36600,
+   "unitModel": "MTI-36HWFNX-QRD0W / MOD30U-36HFN8-QRD0W",
+   "nominalCoolingBtu": 36600
+  },
+  {
+   "btu": 43000,
+   "unitModel": "MTI-42HWFNX-QRD0W / MOD30U-42HFN8-QRD0W",
+   "nominalCoolingBtu": 43000
+  },
+  {
+   "btu": 43000,
+   "unitModel": "MTI-42HWFNX-RRD0W / MOD30U-42HFN8-RRD0W",
+   "nominalCoolingBtu": 43000
+  },
+  {
+   "btu": 48900,
+   "unitModel": "MTI-48HWFNX-QRD0W / MOE30U-48HFN8-RRD0W",
+   "nominalCoolingBtu": 48900
+  },
+  {
+   "btu": 53500,
+   "unitModel": "MTI-55HWFNX-QRD0W / MOE30U-55HFN8-RRD0W",
+   "nominalCoolingBtu": 53500
+  }
+ ],
+ "midea-floor-standing": [
+  {
+   "btu": 36800,
+   "unitModel": "MFTM-36HRN1-QB8ID / MOTDUL-36HN1-Q0D",
+   "nominalCoolingBtu": 36800
+  },
+  {
+   "btu": 48000,
+   "unitModel": "MFJ-48CRN1-Q / MOD30U-48CN1-RB6",
+   "nominalCoolingBtu": 48000
+  },
+  {
+   "btu": 60000,
+   "unitModel": "MFGA-60CRN1-R",
+   "nominalCoolingBtu": 60000
+  }
+ ]
+}
