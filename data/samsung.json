@@ -244,6 +244,31 @@
    "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar60-d1a-ai-windfree-lite-f-ar60f09d1awn/"
   },
   {
+   "slug": "samsung-ar-aghq",
+   "model": "AR-AGHQ",
+   "type": "wall-mounted",
+   "nameTh": "Fixed Speed (ระบบธรรมดา)",
+   "nameEn": "Fixed Speed",
+   "inverter": false,
+   "description": "แอร์ติดผนัง Samsung ระบบธรรมดา (Fixed Speed) ราคาประหยัด เย็นเร็วด้วยโหมด Fast Cooling คอมเพรสเซอร์โรตารี่ น้ำยา R-32 คอยล์ร้อนเคลือบกันการกัดกร่อน มีขนาด 9,000–24,000 BTU",
+   "btu": [
+    9000,
+    12000,
+    18000,
+    24000
+   ],
+   "images": [
+    "/brands/samsung/ar-aghq-0.webp",
+    "/brands/samsung/ar-aghq-1.webp",
+    "/brands/samsung/ar-aghq-2.webp",
+    "/brands/samsung/ar-aghq-3.webp",
+    "/brands/samsung/ar-aghq-4.webp",
+    "/brands/samsung/ar-aghq-5.webp",
+    "/brands/samsung/ar-aghq-6.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/f-arxxaghqawkn-f-ar09aghqawkn/"
+  },
+  {
    "slug": "samsung-ac5000b-4way",
    "model": "AC5000B 4-Way",
    "type": "4-way-cassette",
