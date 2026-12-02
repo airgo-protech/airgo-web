@@ -2,6 +2,14 @@
 // page, JSON-LD and llms.txt — keep them identical everywhere for local SEO.
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.airgoprotech.com'
 
+// Search engines may index the site only once it is served from SITE_URL's domain.
+// On Vercel, VERCEL_PROJECT_PRODUCTION_URL is the project's production domain: the
+// *.vercel.app name until a custom domain is attached. So the test site stays out
+// of Google (no duplicate of the live Wix site) and opens up on the first deploy
+// after airgoprotech.com is connected. Off Vercel (local) it is always indexable.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
+export const INDEXABLE = !productionHost || new URL(SITE_URL).host === productionHost
+
 export const company = {
   nameTh: 'บริษัท แอร์โก้ โปร-เทค จำกัด',
   nameEn: 'Airgo Pro-Tech Co., Ltd.',

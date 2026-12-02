@@ -9,7 +9,7 @@ import { FloatingContact } from '@/components/FloatingContact'
 import { JsonLd } from '@/components/JsonLd'
 import { AttributionCapture } from '@/components/AttributionCapture'
 import { ThemeSync } from '@/components/ThemeSync'
-import { company, fullAddress, lineHref, SITE_URL } from '@/lib/site'
+import { company, fullAddress, lineHref, SITE_URL, INDEXABLE } from '@/lib/site'
 import { alternates, getDict, hasLocale, locales } from '@/lib/i18n'
 
 // Prompt (Cadson Demak, OFL) self-hosted from app/fonts — no Google Fonts request at runtime.
@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
   const t = getDict(lang)
   return {
     metadataBase: new URL(SITE_URL),
+    ...(!INDEXABLE && { robots: { index: false, follow: false } }),
     title: { default: t.site.title, template: '%s | Airgo Pro-Tech' },
     description: t.site.description,
     openGraph: { type: 'website', locale: t.ogLocale, siteName: company.short },

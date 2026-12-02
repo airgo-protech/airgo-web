@@ -41,14 +41,14 @@ export function ProductForm({ p, locked = false, brands, types, returnTo, brandI
         <label className={`${labelCls} sm:col-span-2`}>คำอธิบาย (English)<textarea name="descriptionEn" rows={4} defaultValue={p?.descriptionEn} className={inputCls} placeholder="เว้นว่างได้ ระบบสร้างข้อความสรุปจากรุ่นและขนาดให้" /></label>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm sm:col-span-2">
           <label className="flex items-center gap-2"><input type="checkbox" name="inverter" defaultChecked={p?.inverter} disabled={locked} className="accent-[var(--brand)]" /> Inverter</label>
-          <label className="flex items-center gap-2"><input type="checkbox" name="featured" defaultChecked={p?.featured} className="accent-[var(--brand)]" /> รุ่นแนะนำ</label>
+          <label className="flex items-center gap-2"><input type="checkbox" name="featured" defaultChecked={p?.featured} className="accent-[var(--brand)]" /> ⭐ สินค้ายอดนิยม (แสดงหน้าแรก)</label>
           <label className="flex items-center gap-2"><input type="checkbox" name="hidden" defaultChecked={p?.hidden} className="accent-[var(--brand)]" /> ซ่อนจากหน้าเว็บ</label>
         </div>
       </section>
 
       <section className="rounded-2xl border border-rule bg-white p-5">
         <h2 className="font-semibold text-heading">ขนาด สเปก และราคา</h2>
-        <p className="mb-3 text-xs text-muted">1 คอลัมน์ = 1 ขนาด · เว้นช่องว่างได้ แถวที่ไม่มีข้อมูลจะไม่แสดงบนเว็บ · ราคาพร้อมติดตั้งเว้นว่าง = &quot;สอบถาม&quot;</p>
+        <p className="mb-3 text-xs text-muted">1 คอลัมน์ = 1 ขนาด · เว้นช่องว่างได้ แถวที่ไม่มีข้อมูลจะไม่แสดงบนเว็บ · ราคาทุกช่องใช้ภายในสำหรับทำใบเสนอราคา ไม่แสดงบนเว็บ</p>
         <SpecEditor specs={p?.specs ?? []} techLocked={locked} />
       </section>
 

@@ -22,8 +22,15 @@ export const getProductSlugs = () => prisma.product.findMany({ where: { hidden: 
 export const getRelated = (typeId: number, excludeId: string) =>
   prisma.product.findMany({ where: { typeId, hidden: false, NOT: { id: excludeId } }, take: 4, orderBy: { sortOrder: 'asc' } })
 
-export const getFeaturedProducts = (take = 8) =>
-  prisma.product.findMany({ where: { hidden: false, brand: { featured: true } }, orderBy: { sortOrder: 'asc' }, take, include: { type: true } })
+const popularOrder = [{ brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }] as const
+
+/** Home page "popular" picks: products starred in admin (any brand). Until anything is
+ *  starred, fall back to the first models of the catalogue so the section is never empty. */
+export async function getPopularProducts(take = 8) {
+  const include = { brand: true, type: true } as const
+  const starred = await prisma.product.findMany({ where: { hidden: false, featured: true }, orderBy: [...popularOrder], take, include })
+  return starred.length ? starred : prisma.product.findMany({ where: { hidden: false }, orderBy: [...popularOrder], take, include })
+}
 
 export const getProjects = () => prisma.project.findMany({ orderBy: { sortOrder: 'asc' } })
 

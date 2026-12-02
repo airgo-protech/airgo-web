@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getBrands, getFeaturedProducts, getProjects } from '@/lib/catalog'
+import { getBrands, getPopularProducts, getProjects } from '@/lib/catalog'
 import { ProductCard } from '@/components/ProductCard'
 import { BrandLogo } from '@/components/BrandLogo'
 import { company } from '@/lib/site'
@@ -14,7 +14,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   if (!hasLocale(lang)) notFound()
   const t = getDict(lang)
   const h = t.home
-  const [products, brands, projects] = await Promise.all([getFeaturedProducts(8), getBrands(), getProjects()])
+  const [products, brands, projects] = await Promise.all([getPopularProducts(8), getBrands(), getProjects()])
   return (
     <>
       <section className="relative overflow-hidden bg-dark text-white">
@@ -26,12 +26,12 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             <p className="mt-5 max-w-xl text-lg text-white/80">{h.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={href(lang, '/contact')} className="btn btn-primary">{h.ctaQuote}</Link>
-              <Link href={href(lang, '/brands/tasaki')} className="btn btn-on-dark">{h.ctaTasaki}</Link>
+              <Link href={href(lang, '/products')} className="btn btn-on-dark">{h.ctaProducts}</Link>
             </div>
           </div>
           <div className="relative mx-auto aspect-square w-full max-w-md">
             <div className="absolute inset-6 rounded-full bg-white/5" />
-            {products[0]?.images[0] && <Image src={products[0].images[0]} alt={`Tasaki ${products[0].model}`} fill preload sizes="(min-width:768px) 40vw, 90vw" className="object-contain drop-shadow-2xl" />}
+            {products[0]?.images[0] && <Image src={products[0].images[0]} alt={`${products[0].brand.name} ${products[0].model}`} fill preload sizes="(min-width:768px) 40vw, 90vw" className="object-contain drop-shadow-2xl" />}
           </div>
         </div>
         <div className="container-x relative grid grid-cols-2 gap-px overflow-hidden rounded-t-2xl bg-white/10 md:grid-cols-4">
@@ -59,15 +59,14 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Image src="/brands/logos/tasaki.png" alt="Tasaki" width={152} height={40} className="theme-light-only h-9 w-auto" />
-              <Image src="/brands/logos/tasaki-white.png" alt="Tasaki" width={152} height={40} className="theme-dark-only h-9 w-auto" />
-              <h2 className="mt-3 text-3xl font-bold text-heading">{h.tasakiTitle}</h2>
-              <p className="mt-1 text-muted">{h.tasakiBody}</p>
+              <p className="eyebrow">{h.popularEyebrow}</p>
+              <h2 className="mt-2 text-3xl font-bold text-heading">{h.popularTitle}</h2>
+              <p className="mt-1 text-muted">{h.popularBody}</p>
             </div>
-            <Link href={href(lang, '/brands/tasaki')} className="btn btn-ghost">{h.allModels}</Link>
+            <Link href={href(lang, '/products')} className="btn btn-ghost">{h.allModels}</Link>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-            {products.map((p) => <ProductCard key={p.id} lang={lang} {...p} brandName="Tasaki" />)}
+            {products.map((p) => <ProductCard key={p.id} lang={lang} {...p} brandName={p.brand.name} />)}
           </div>
         </div>
       </section>

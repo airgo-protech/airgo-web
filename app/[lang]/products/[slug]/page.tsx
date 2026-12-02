@@ -53,9 +53,8 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
   const name = pick(lang, p.nameTh, p.nameEn)
   const typeName = pick(lang, p.type.nameTh, p.type.nameEn)
   const description = describe(lang, p)
-  // Strip internal prices before anything reaches the client component.
-  const publicSpecs: PublicSpec[] = p.specs.map(({ priceUnitOnly: _u, priceWholesale: _w, productId: _p, ...rest }) => rest)
-  const prices = p.specs.map((s) => s.priceInstalled).filter((n): n is number => !!n)
+  // Prices are quote-only: strip them all before anything reaches the client component.
+  const publicSpecs: PublicSpec[] = p.specs.map(({ priceInstalled: _i, priceUnitOnly: _u, priceWholesale: _w, productId: _p, ...rest }) => rest)
   const url = `${SITE_URL}${href(lang, `/products/${p.slug}`)}`
 
   const ld = [
@@ -71,9 +70,6 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
       url,
       inLanguage: lang,
       additionalProperty: p.specs.map((s) => ({ '@type': 'PropertyValue', name: `Cooling capacity ${s.unitModel}`, value: s.nominalCoolingBtu ?? s.btu, unitText: 'BTU/h' })),
-      ...(prices.length && {
-        offers: { '@type': 'AggregateOffer', priceCurrency: 'THB', lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length, seller: { '@id': `${SITE_URL}/#business` } },
-      }),
     },
     {
       '@context': 'https://schema.org',
