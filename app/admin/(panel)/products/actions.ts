@@ -6,7 +6,7 @@ import { audit } from '@/lib/audit'
 import { revalidatePublic } from '@/lib/revalidate'
 import { safeReturn } from '@/lib/safeReturn'
 import { parseSpecValue, SPEC_FIELDS } from '@/lib/specFields'
-import tasakiSpecs from '@/data/tasaki-specs.json'
+import { isFactorySynced } from '@/lib/factorySpecs'
 
 export type ProductState = { error?: string }
 const s = (f: FormData, k: string, max = 300) => String(f.get(k) ?? '').trim().slice(0, max)
@@ -17,7 +17,7 @@ const price = (v: FormDataEntryValue | null) => {
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70)
 
 /** Catalog fields of these products are synced from the factory feed on deploy. (Not exported: every export of a 'use server' file becomes a callable endpoint.) */
-const isSynced = async (slug: string) => slug in (tasakiSpecs as Record<string, unknown>)
+const isSynced = async (slug: string) => isFactorySynced(slug)
 
 export async function saveProduct(id: string | null, _: ProductState, f: FormData): Promise<ProductState> {
   const me = await requireAdmin()

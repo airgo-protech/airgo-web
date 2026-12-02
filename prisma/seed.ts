@@ -1,5 +1,5 @@
 // Runs on every deploy (see package.json "build"). INSERT-ONLY: it adds brands,
-// product types, Tasaki products (data/tasaki.json) and the Wix portfolio when
+// product types, catalogue products (data/tasaki.json, data/daikin.json) and the Wix portfolio when
 // they're missing, and never overwrites existing rows — once the site is live,
 // the admin (/admin) is the source of truth. It also fills two kinds of gaps:
 //   • a brand with no logo, or a project with no photos (public/projects/<slug>-N.jpg)
@@ -11,6 +11,8 @@ import { prisma } from '../lib/db'
 import { hashPassword } from '../lib/password'
 import tasaki from '../data/tasaki.json'
 import tasakiSpecs from '../data/tasaki-specs.json'
+import daikin from '../data/daikin.json'
+import daikinSpecs from '../data/daikin-specs.json'
 import { projects } from '../data/projects'
 import articles from '../data/articles.json'
 
@@ -20,7 +22,11 @@ const brands: { slug: string; name: string; featured?: boolean; sortOrder: numbe
     taglineEn: 'Thai-made, TIS-certified, parts always in stock',
     descriptionEn: 'Tasaki is a Thai air-conditioning brand manufactured in Thailand, covering residential, commercial and project systems: wall mounted, ceiling/floor, cassette, ceiling concealed and floor standing.',
     description: 'Tasaki แอร์แบรนด์ไทยที่ผลิตในประเทศไทย ครบทั้งแอร์บ้าน แอร์พาณิชย์ และระบบสำหรับงานโครงการ ตั้งแต่ติดผนัง ตั้ง/แขวน ฝังฝ้า ซ่อนในฝ้า ไปจนถึงตู้ตั้งพื้น' },
-  { slug: 'daikin', logo: '/brands/logos/daikin.svg', name: 'Daikin', sortOrder: 1, tagline: '', description: '' },
+  { slug: 'daikin', logo: '/brands/logos/daikin.svg', name: 'Daikin', sortOrder: 1,
+    tagline: 'แอร์ญี่ปุ่น ผู้เชี่ยวชาญเครื่องปรับอากาศ ผลิตในประเทศไทย',
+    taglineEn: "Japan's air-conditioning specialist, made in Thailand",
+    description: 'Daikin ผู้เชี่ยวชาญด้านเครื่องปรับอากาศจากญี่ปุ่น ผลิตในประเทศไทย ครบทั้งแอร์บ้านติดผนังอินเวอร์เตอร์ และแอร์พาณิชย์ Sky Air แบบฝังฝ้ากระจายลมรอบทิศทาง แขวนใต้ฝ้า ต่อท่อลม และตู้ตั้งพื้น',
+    descriptionEn: 'Daikin is a Japanese air-conditioning specialist with factories in Thailand, covering inverter wall-mounted room air conditioners and Sky Air commercial units: round flow cassette, ceiling suspended, ducted and floor standing.' },
   { slug: 'samsung', logo: '/brands/logos/samsung.svg', name: 'Samsung', sortOrder: 2, tagline: '', description: '' },
   { slug: 'lg', logo: '/brands/logos/lg.svg', name: 'LG', sortOrder: 3, tagline: '', description: '' },
   { slug: 'midea', logo: '/brands/logos/midea.svg', name: 'Midea', sortOrder: 4, tagline: '', description: '' },
@@ -40,11 +46,12 @@ async function main() {
   for (const b of brands) {
     await prisma.brand.upsert({ where: { slug: b.slug }, update: {}, create: b })
     if (b.logo) await prisma.brand.updateMany({ where: { slug: b.slug, logo: '' }, data: { logo: b.logo } })
+    // brands created empty before their copy was written get it once (never overwrites admin text)
+    if (b.tagline) await prisma.brand.updateMany({ where: { slug: b.slug, tagline: '', description: '' }, data: { tagline: b.tagline, taglineEn: b.taglineEn ?? '', description: b.description, descriptionEn: b.descriptionEn ?? '' } })
   }
-  const brand = await prisma.brand.findUniqueOrThrow({ where: { slug: 'tasaki' } })
 
   const typeIds = new Map<string, number>()
-  for (const [i, t] of tasaki.types.entries()) {
+  for (const [i, t] of [...tasaki.types, ...daikin.types].entries()) {
     const row = await prisma.productType.upsert({
       where: { slug: t.id },
       update: {},
@@ -54,27 +61,25 @@ async function main() {
   }
 
   let newProducts = 0
-  for (const [i, p] of tasaki.products.entries()) {
-    if (await prisma.product.findUnique({ where: { slug: p.slug }, select: { id: true } })) continue
-    await prisma.product.create({
-      data: {
-        slug: p.slug, brandId: brand.id, typeId: typeIds.get(p.type)!, model: p.model, nameTh: p.nameTh, nameEn: p.nameEn,
-        description: p.description, inverter: p.inverter, btu: p.btu, images: p.images, sortOrder: i,
-        specs: {
-          create: p.specs.map((s) => ({
-            btu: s.btu, unitModel: s.unitModel, nominalCoolingBtu: s.nominalCoolingBtu, powerInputW: s.powerInputW,
-            seer: s.seer, energyLabelStars: s.energyLabelStars,
-          })),
+  const catalogues = [{ brand: 'tasaki', products: tasaki.products }, { brand: 'daikin', products: daikin.products }]
+  for (const c of catalogues) {
+    const brand = await prisma.brand.findUniqueOrThrow({ where: { slug: c.brand } })
+    for (const [i, p] of (c.products as { slug: string; type: string; model: string; nameTh: string; nameEn: string; description: string; inverter: boolean; btu: number[]; images: string[] }[]).entries()) {
+      if (await prisma.product.findUnique({ where: { slug: p.slug }, select: { id: true } })) continue
+      await prisma.product.create({
+        data: {
+          slug: p.slug, brandId: brand.id, typeId: typeIds.get(p.type)!, model: p.model, nameTh: p.nameTh, nameEn: p.nameEn,
+          description: p.description, inverter: p.inverter, btu: p.btu, images: p.images, sortOrder: i,
         },
-      },
-    })
-    newProducts++
+      })
+      newProducts++
+    }
   }
 
-  // Full catalog specs (data/tasaki-specs.json, exported from tasaki.co.th).
-  // Technical fields only — this never touches the admin's prices.
+  // Full catalog specs (data/<brand>-specs.json, exported from the maker's site:
+  // tasaki.co.th, daikin.co.th). Technical fields only — never the admin's prices.
   let specRows = 0
-  for (const [slug, rows] of Object.entries(tasakiSpecs as Record<string, Record<string, unknown>[]>)) {
+  for (const [slug, rows] of Object.entries({ ...tasakiSpecs, ...daikinSpecs } as Record<string, Record<string, unknown>[]>)) {
     const product = await prisma.product.findUnique({ where: { slug }, select: { id: true } })
     if (!product) continue
     for (const row of rows) {

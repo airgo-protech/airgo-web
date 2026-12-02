@@ -1,0 +1,742 @@
+{
+ "types": [
+  {
+   "id": "round-flow-cassette",
+   "nameTh": "เครื่องปรับอากาศชนิดฝังฝ้ากระจายลมรอบทิศทาง",
+   "nameEn": "Round Flow Cassette"
+  }
+ ],
+ "products": [
+  {
+   "slug": "daikin-ftkz-yv2s5",
+   "model": "FTKZ-YV2S5",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ สตาร์ KZ ซีรีส์",
+   "nameEn": "Max Inverter Star KZ Series",
+   "inverter": true,
+   "description": "รุ่นท็อปของแอร์ติดผนังไดกิ้น ฉลากประหยัดไฟเบอร์ 5 สูงสุด 5 ดาว (SEER สูงสุด 26.5) ฟอกอากาศสองชั้นด้วย Streamer และ Active Plasma Ion ควบคุมผ่านแอปพร้อมดูค่าไฟด้วย AI Bills On-Demand ควบคุมความชื้นอัตโนมัติ และทำความสะอาดตัวเอง น้ำยา R-32",
+   "btu": [
+    9200,
+    12300,
+    15000,
+    18100,
+    24200
+   ],
+   "images": [
+    "/brands/daikin/ftkz-yv2s5-0.webp",
+    "/brands/daikin/ftkz-yv2s5-1.webp",
+    "/brands/daikin/ftkz-yv2s5-2.webp",
+    "/brands/daikin/ftkz-yv2s5-3.webp",
+    "/brands/daikin/ftkz-yv2s5-4.webp",
+    "/brands/daikin/ftkz-yv2s5-5.webp",
+    "/brands/daikin/ftkz-yv2s5-6.webp",
+    "/brands/daikin/ftkz-yv2s5-7.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKZ-YV2S"
+  },
+  {
+   "slug": "daikin-ftkm-yv2s",
+   "model": "FTKM-YV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ สตาร์ KM ซีรีส์",
+   "nameEn": "Max Inverter Star KM Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ระดับพรีเมียม ฉลากเบอร์ 5 สูงสุด 3 ดาว ฟอกอากาศด้วย Streamer ควบคุมผ่านสมาร์ตโฟน ตาอัจฉริยะลดการใช้ไฟเมื่อไม่มีคนในห้อง Powerful Mode เย็นเร็วใน 1 นาที และ Self-Hygiene Booster ทำความสะอาดเครื่องเอง",
+   "btu": [
+    9200,
+    12300,
+    15000,
+    18100,
+    24200
+   ],
+   "images": [
+    "/brands/daikin/ftkm-yv2s-0.webp",
+    "/brands/daikin/ftkm-yv2s-1.webp",
+    "/brands/daikin/ftkm-yv2s-2.webp",
+    "/brands/daikin/ftkm-yv2s-3.webp",
+    "/brands/daikin/ftkm-yv2s-4.webp",
+    "/brands/daikin/ftkm-yv2s-5.webp",
+    "/brands/daikin/ftkm-yv2s-6.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKM-YV2S"
+  },
+  {
+   "slug": "daikin-ftkc-zv2s",
+   "model": "FTKC-ZV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ สตาร์ KC ซีรีส์ (Wi-Fi)",
+   "nameEn": "Max Inverter Star KC Series (Wi-Fi)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์รุ่นใหม่ ฉลากเบอร์ 5 ระดับ 2 ดาว (SEER สูงสุด 20.6) ฟอกอากาศด้วย Streamer กรองฝุ่น PM2.5 มี Wi-Fi ในตัว ควบคุมและตั้งงบค่าไฟผ่านแอป Daikin Controller ควบคุมความชื้น สวิง 3 มิติ และแผงวงจร Super PCB Pro ทนไฟตกไฟกระชาก",
+   "btu": [
+    9200,
+    12300,
+    15000,
+    18100,
+    24200
+   ],
+   "images": [
+    "/brands/daikin/ftkc-zv2s-0.webp",
+    "/brands/daikin/ftkc-zv2s-1.webp",
+    "/brands/daikin/ftkc-zv2s-2.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKC-ZV2S"
+  },
+  {
+   "slug": "daikin-ftkd-zv2s",
+   "model": "FTKD-ZV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ สตาร์ KD ซีรีส์",
+   "nameEn": "Max Inverter Star KD Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 1 ดาว ฟอกอากาศด้วย Streamer จัดการฝุ่น PM2.5 สารก่อภูมิแพ้และเชื้อโรค พร้อม Humidity Control ปรับความชื้นอัตโนมัติ ช่วยให้หลับสบายตอนกลางคืน น้ำยา R-32",
+   "btu": [
+    9200,
+    12300,
+    15000,
+    18100,
+    20500
+   ],
+   "images": [
+    "/brands/daikin/ftkd-zv2s-0.webp",
+    "/brands/daikin/ftkd-zv2s-1.webp",
+    "/brands/daikin/ftkd-zv2s-2.webp",
+    "/brands/daikin/ftkd-zv2s-3.webp",
+    "/brands/daikin/ftkd-zv2s-4.webp",
+    "/brands/daikin/ftkd-zv2s-5.webp",
+    "/brands/daikin/ftkd-zv2s-6.webp",
+    "/brands/daikin/ftkd-zv2s-7.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKD-ZV2S"
+  },
+  {
+   "slug": "daikin-ftkc-yv2s",
+   "model": "FTKC-YV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ สตาร์ KC ซีรีส์",
+   "nameEn": "Max Inverter Star KC Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 2 ดาว ฟอกอากาศด้วย Streamer ตาอัจฉริยะตรวจจับการเคลื่อนไหว ทำความสะอาดตัวเอง Powerful Mode เย็นเร็วใน 1 นาที และบานสวิงขึ้น-ลง ซ้าย-ขวา",
+   "btu": [
+    9200,
+    12300,
+    15000,
+    18100,
+    24200
+   ],
+   "images": [
+    "/brands/daikin/ftkc-yv2s-0.webp",
+    "/brands/daikin/ftkc-yv2s-1.webp",
+    "/brands/daikin/ftkc-yv2s-2.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKC-YV2S"
+  },
+  {
+   "slug": "daikin-ftkf-yv2s",
+   "model": "FTKF-YV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ สตาร์ KF ซีรีส์",
+   "nameEn": "Max Inverter Star KF Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 2 ดาว (SEER สูงสุด 20.6) ตาอัจฉริยะลดการใช้ไฟเมื่อไม่มีคนในห้อง แผ่นกรองฝุ่น PM2.5 และยับยั้งเชื้อโรค เป่าไล่ความชื้นลดกลิ่นอับ",
+   "btu": [
+    9200,
+    12300,
+    15000,
+    18100,
+    24200
+   ],
+   "images": [
+    "/brands/daikin/ftkf-yv2s-0.webp",
+    "/brands/daikin/ftkf-yv2s-1.webp",
+    "/brands/daikin/ftkf-yv2s-2.webp",
+    "/brands/daikin/ftkf-yv2s-3.webp",
+    "/brands/daikin/ftkf-yv2s-4.webp",
+    "/brands/daikin/ftkf-yv2s-5.webp",
+    "/brands/daikin/ftkf-yv2s-6.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKF-YV2S"
+  },
+  {
+   "slug": "daikin-ftkq-yv2s",
+   "model": "FTKQ-YV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ สตาร์ KQ ซีรีส์",
+   "nameEn": "Max Inverter Star KQ Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 1 ดาว ดีไซน์ Coanda ส่งลมเรี่ยเพดานให้เย็นทั่วห้อง Powerful Mode เย็นเร็วใน 1 นาที แผ่นกรองฝุ่น PM2.5 และทำความสะอาดตัวเอง",
+   "btu": [
+    9200,
+    12300,
+    15000,
+    18100,
+    20500
+   ],
+   "images": [
+    "/brands/daikin/ftkq-yv2s-0.webp",
+    "/brands/daikin/ftkq-yv2s-1.webp",
+    "/brands/daikin/ftkq-yv2s-2.webp",
+    "/brands/daikin/ftkq-yv2s-3.webp",
+    "/brands/daikin/ftkq-yv2s-4.webp",
+    "/brands/daikin/ftkq-yv2s-5.webp",
+    "/brands/daikin/ftkq-yv2s-6.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/MAXINVERTERSTARKQSERIESFTKQ-YV2S"
+  },
+  {
+   "slug": "daikin-ftkb-zv2s",
+   "model": "FTKB-ZV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ สบาย ซีรีส์",
+   "nameEn": "Max Inverter Sabai Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์รุ่นคุ้มค่าของไดกิ้น ราคาเบา ค่าไฟเฉลี่ยราว 2.5 บาทต่อชั่วโมง เสียงเงียบเริ่มที่ 19 เดซิเบล ฉลากประหยัดไฟเบอร์ 5 น้ำยา R-32",
+   "btu": [
+    9200,
+    12300,
+    15000,
+    18100,
+    20500
+   ],
+   "images": [
+    "/brands/daikin/ftkb-zv2s-0.webp",
+    "/brands/daikin/ftkb-zv2s-1.webp",
+    "/brands/daikin/ftkb-zv2s-2.webp",
+    "/brands/daikin/ftkb-zv2s-3.webp",
+    "/brands/daikin/ftkb-zv2s-4.webp",
+    "/brands/daikin/ftkb-zv2s-5.webp",
+    "/brands/daikin/ftkb-zv2s-6.webp",
+    "/brands/daikin/ftkb-zv2s-7.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKB-ZV2S"
+  },
+  {
+   "slug": "daikin-ftke-yv2s",
+   "model": "FTKE-YV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ KE ซีรีส์",
+   "nameEn": "Max Inverter KE Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ ดีไซน์ Coanda ส่งลมไกลเรี่ยเพดาน เย็นทั่วห้องอย่างรวดเร็ว Powerful Mode เย็นเร็วใน 1 นาที ฉลากประหยัดไฟเบอร์ 5",
+   "btu": [
+    9200,
+    12300,
+    18100
+   ],
+   "images": [
+    "/brands/daikin/ftke-yv2s-0.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKE-YV2S"
+  },
+  {
+   "slug": "daikin-ftkz-vv2s",
+   "model": "FTKZ-VV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ KZ ซีรีส์",
+   "nameEn": "Max Inverter KZ Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 3 ดาว (SEER สูงสุด 24.7) ฟอกอากาศด้วย Streamer และ Self-Hygiene Booster ล้างและเป่าแห้งเครื่องอัตโนมัติ ลดกลิ่นอับ",
+   "btu": [
+    8500,
+    11900,
+    14300,
+    17700,
+    24200
+   ],
+   "images": [
+    "/brands/daikin/ftkz-vv2s-0.webp",
+    "/brands/daikin/ftkz-vv2s-1.webp",
+    "/brands/daikin/ftkz-vv2s-2.webp",
+    "/brands/daikin/ftkz-vv2s-3.webp",
+    "/brands/daikin/ftkz-vv2s-4.webp",
+    "/brands/daikin/ftkz-vv2s-5.webp",
+    "/brands/daikin/ftkz-vv2s-6.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKZ-VV2S"
+  },
+  {
+   "slug": "daikin-ftkm-wv2s",
+   "model": "FTKM-WV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ KM ซีรีส์ (Streamer)",
+   "nameEn": "Max Inverter KM Series (Streamer)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 2 ดาว ฟอกอากาศด้วย Streamer ยับยั้งเชื้อโรคในอากาศ และ Self-Hygiene Booster ล้างและเป่าแห้งเครื่องอัตโนมัติ",
+   "btu": [
+    9200,
+    12300,
+    15000,
+    18100,
+    24200
+   ],
+   "images": [
+    "/brands/daikin/ftkm-wv2s-0.webp",
+    "/brands/daikin/ftkm-wv2s-1.webp",
+    "/brands/daikin/ftkm-wv2s-2.webp",
+    "/brands/daikin/ftkm-wv2s-3.webp",
+    "/brands/daikin/ftkm-wv2s-4.webp",
+    "/brands/daikin/ftkm-wv2s-5.webp",
+    "/brands/daikin/ftkm-wv2s-6.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKM-WV2S"
+  },
+  {
+   "slug": "daikin-ftkc-wv2s9",
+   "model": "FTKC-WV2S9",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ KC ซีรีส์",
+   "nameEn": "Max Inverter KC Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 2 ดาว ตาอัจฉริยะตรวจจับการเคลื่อนไหว เร่งความเย็นตามเซนเซอร์ความชื้น แผ่นกรองฝุ่น PM2.5 และเป่าไล่ความชื้น",
+   "btu": [
+    8500,
+    11900,
+    14300,
+    17700,
+    20500,
+    24200
+   ],
+   "images": [
+    "/brands/daikin/ftkc-wv2s9-0.webp",
+    "/brands/daikin/ftkc-wv2s9-1.webp",
+    "/brands/daikin/ftkc-wv2s9-2.webp",
+    "/brands/daikin/ftkc-wv2s9-3.webp",
+    "/brands/daikin/ftkc-wv2s9-4.webp",
+    "/brands/daikin/ftkc-wv2s9-5.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKC-W"
+  },
+  {
+   "slug": "daikin-ftkf-xv2s",
+   "model": "FTKF-XV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ KF ซีรีส์",
+   "nameEn": "Max Inverter KF Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 1 ดาว ตาอัจฉริยะลดการใช้ไฟ ดีไซน์ Coanda ส่งลมเรี่ยเพดาน แผ่นกรองฝุ่น PM2.5 และเป่าไล่ความชื้น",
+   "btu": [
+    12300,
+    15000,
+    18100,
+    20500
+   ],
+   "images": [
+    "/brands/daikin/ftkf-xv2s-0.webp",
+    "/brands/daikin/ftkf-xv2s-1.webp",
+    "/brands/daikin/ftkf-xv2s-2.webp",
+    "/brands/daikin/ftkf-xv2s-3.webp",
+    "/brands/daikin/ftkf-xv2s-4.webp",
+    "/brands/daikin/ftkf-xv2s-5.webp",
+    "/brands/daikin/ftkf-xv2s-6.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKF-X"
+  },
+  {
+   "slug": "daikin-ftkq-xv2s",
+   "model": "FTKQ-XV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ KQ ซีรีส์",
+   "nameEn": "Max Inverter KQ Series",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ ดีไซน์ Coanda ส่งลมเรี่ยเพดาน แผ่นกรองฝุ่น PM2.5 และยับยั้งเชื้อโรค เป่าไล่ความชื้นลดกลิ่นอับ ฉลากประหยัดไฟเบอร์ 5",
+   "btu": [
+    12300,
+    15000,
+    18100,
+    20500
+   ],
+   "images": [
+    "/brands/daikin/ftkq-xv2s-0.webp",
+    "/brands/daikin/ftkq-xv2s-1.webp",
+    "/brands/daikin/ftkq-xv2s-2.webp",
+    "/brands/daikin/ftkq-xv2s-3.webp",
+    "/brands/daikin/ftkq-xv2s-4.webp",
+    "/brands/daikin/ftkq-xv2s-5.webp",
+    "/brands/daikin/ftkq-xv2s-6.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTKQ-X"
+  },
+  {
+   "slug": "daikin-favf-xv2s",
+   "model": "FAVF-XV2S",
+   "type": "wall-mounted",
+   "nameTh": "แมกซ์ อินเวอร์เตอร์ สตาร์ FAVF ซีรีส์ (ติดผนังขนาดใหญ่)",
+   "nameEn": "Max Inverter Star FAVF Series (Large Wall Mounted)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ขนาดใหญ่ 30,000–36,200 BTU สำหรับห้องกว้างและห้องโถงยาว ส่งลมไกลทั่วถึง ตาอัจฉริยะลดการใช้ไฟเมื่อไม่มีคน ฉลากเบอร์ 5 สูงสุด 2 ดาว",
+   "btu": [
+    30000,
+    36200
+   ],
+   "images": [
+    "/brands/daikin/favf-xv2s-0.webp",
+    "/brands/daikin/favf-xv2s-1.webp",
+    "/brands/daikin/favf-xv2s-2.webp",
+    "/brands/daikin/favf-xv2s-3.webp",
+    "/brands/daikin/favf-xv2s-4.webp",
+    "/brands/daikin/favf-xv2s-5.webp",
+    "/brands/daikin/favf-xv2s-6.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FAVF-X"
+  },
+  {
+   "slug": "daikin-ftm-pv2s",
+   "model": "FTM-PV2S",
+   "type": "wall-mounted",
+   "nameTh": "FTM ซีรีส์ (Non-Inverter)",
+   "nameEn": "FTM Series (Fixed Speed)",
+   "inverter": false,
+   "description": "แอร์ติดผนังไดกิ้นระบบธรรมดา (Non-Inverter) เย็นเร็ว ราคาประหยัด น้ำยา R-32 เป็นมิตรต่อสิ่งแวดล้อม ฉลากประหยัดไฟเบอร์ 5",
+   "btu": [
+    9200,
+    13000,
+    14400,
+    18090
+   ],
+   "images": [
+    "/brands/daikin/ftm-pv2s-0.webp",
+    "/brands/daikin/ftm-pv2s-1.webp",
+    "/brands/daikin/ftm-pv2s-2.webp",
+    "/brands/daikin/ftm-pv2s-3.webp",
+    "/brands/daikin/ftm-pv2s-4.webp",
+    "/brands/daikin/ftm-pv2s-5.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FTMSERIESFTM-PV2S"
+  },
+  {
+   "slug": "daikin-fctf-bv2s",
+   "model": "FCTF-BV2S",
+   "type": "round-flow-cassette",
+   "nameTh": "ฝังฝ้ากระจายลมรอบทิศทาง สตรีมเมอร์ (Premium Inverter)",
+   "nameEn": "Round Flow Cassette Streamer (Premium Inverter)",
+   "inverter": true,
+   "description": "แอร์ฝังฝ้ากระจายลม 360 องศา รุ่นพรีเมียมพร้อมระบบฟอกอากาศ Streamer อินเวอร์เตอร์แบบสวิง ฉลากเบอร์ 5 สูงสุด 5 ดาว (SEER สูงสุด 26) เงียบเพียง 27.5 เดซิเบล น้ำยา R-32 มีทั้งไฟ 1 เฟสและ 3 เฟส",
+   "btu": [
+    13880,
+    18090,
+    24230,
+    30090,
+    36230,
+    42000,
+    48000
+   ],
+   "images": [
+    "/brands/daikin/fctf-bv2s-0.webp",
+    "/brands/daikin/fctf-bv2s-1.webp",
+    "/brands/daikin/fctf-bv2s-2.webp",
+    "/brands/daikin/fctf-bv2s-3.webp",
+    "/brands/daikin/fctf-bv2s-4.webp",
+    "/brands/daikin/fctf-bv2s-5.webp",
+    "/brands/daikin/fctf-bv2s-6.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FCTF-BV2S"
+  },
+  {
+   "slug": "daikin-fcf-dv2s",
+   "model": "FCF-DV2S",
+   "type": "round-flow-cassette",
+   "nameTh": "ฝังฝ้ากระจายลมรอบทิศทาง (Premium Inverter)",
+   "nameEn": "Round Flow Cassette (Premium Inverter)",
+   "inverter": true,
+   "description": "แอร์ฝังฝ้ากระจายลม 360 องศา เลือกรูปแบบการจ่ายลมให้เข้ากับห้องได้ อินเวอร์เตอร์แบบสวิง ฉลากเบอร์ 5 สูงสุด 5 ดาว (SEER สูงสุด 26) เงียบเพียง 27.5 เดซิเบล น้ำยา R-32 มีทั้งไฟ 1 เฟสและ 3 เฟส",
+   "btu": [
+    13880,
+    18090,
+    24230,
+    30090,
+    36230,
+    42000,
+    48000
+   ],
+   "images": [
+    "/brands/daikin/fcf-dv2s-0.webp",
+    "/brands/daikin/fcf-dv2s-1.webp",
+    "/brands/daikin/fcf-dv2s-2.webp",
+    "/brands/daikin/fcf-dv2s-3.webp",
+    "/brands/daikin/fcf-dv2s-4.webp",
+    "/brands/daikin/fcf-dv2s-5.webp",
+    "/brands/daikin/fcf-dv2s-6.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/RoundFlowCassetteInverterFCF-DV2S"
+  },
+  {
+   "slug": "daikin-fcfc-ev2s",
+   "model": "FCFC-EV2S",
+   "type": "round-flow-cassette",
+   "nameTh": "ฝังฝ้ากระจายลมรอบทิศทาง (Standard Inverter)",
+   "nameEn": "Round Flow Cassette (Standard Inverter)",
+   "inverter": true,
+   "description": "แอร์ฝังฝ้ากระจายลม 360 องศา รุ่นอินเวอร์เตอร์มาตรฐาน ฉลากประหยัดไฟเบอร์ 5 เลือกรูปแบบการจ่ายลมได้หลากหลาย น้ำยา R-32 มีทั้งไฟ 1 เฟสและ 3 เฟส",
+   "btu": [
+    13600,
+    18000,
+    24000,
+    30000,
+    36000,
+    42000,
+    48000
+   ],
+   "images": [
+    "/brands/daikin/fcfc-ev2s-0.webp",
+    "/brands/daikin/fcfc-ev2s-1.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/RoundFlowCassetteInverterFCFC-EV2S"
+  },
+  {
+   "slug": "daikin-fcc-av1s",
+   "model": "FCC-AV1S",
+   "type": "round-flow-cassette",
+   "nameTh": "ฝังฝ้ากระจายลม 8 ทิศทาง (Non-Inverter)",
+   "nameEn": "8-Way Cassette (Non-Inverter)",
+   "inverter": false,
+   "description": "แอร์ฝังฝ้ากระจายลม 8 ทิศทาง ระบบธรรมดา (Non-Inverter) น้ำยา R-32 เย็นเร็วทั่วถึง มีปั๊มน้ำทิ้งในตัว ยกน้ำได้สูงสุด 70 ซม. ติดตั้งและดูแลง่าย",
+   "btu": [
+    18500,
+    24000,
+    29000,
+    33400,
+    41000,
+    44500
+   ],
+   "images": [
+    "/brands/daikin/fcc-av1s-0.webp",
+    "/brands/daikin/fcc-av1s-1.webp",
+    "/brands/daikin/fcc-av1s-2.webp",
+    "/brands/daikin/fcc-av1s-3.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/NonInverter8-WayCassetteFCC-AV1S"
+  },
+  {
+   "slug": "daikin-fkfp-av1s",
+   "model": "FKFP-AV1S",
+   "type": "1-way-cassette",
+   "nameTh": "ฝังฝ้ากระจายลม 1 ทิศทาง (Inverter)",
+   "nameEn": "1-Way Cassette (Inverter)",
+   "inverter": true,
+   "description": "แอร์ฝังฝ้ากระจายลมทิศทางเดียว ดีไซน์เรียบ ส่งลมได้ไกลสูงสุด 8 เมตร เหมาะกับพื้นที่ที่ต้องการความสวยงาม ระบบอินเวอร์เตอร์ ฉลากเบอร์ 5 น้ำยา R-32",
+   "btu": [
+    12100,
+    15400,
+    18500,
+    24200,
+    30000
+   ],
+   "images": [
+    "/brands/daikin/fkfp-av1s-0.webp",
+    "/brands/daikin/fkfp-av1s-1.webp",
+    "/brands/daikin/fkfp-av1s-2.webp",
+    "/brands/daikin/fkfp-av1s-3.webp",
+    "/brands/daikin/fkfp-av1s-4.webp",
+    "/brands/daikin/fkfp-av1s-5.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FKFP-A"
+  },
+  {
+   "slug": "daikin-fha-dv2s",
+   "model": "FHA-DV2S",
+   "type": "ceiling-floor",
+   "nameTh": "แขวนใต้ฝ้า (Premium Inverter)",
+   "nameEn": "Ceiling Suspended (Premium Inverter)",
+   "inverter": true,
+   "description": "แอร์แขวนใต้ฝ้าอินเวอร์เตอร์แบบสวิง ฉลากเบอร์ 5 สูงสุด 5 ดาว (SEER สูงสุด 24.6) ลมแรง ติดตั้งได้สูงถึง 4.3 เมตร ตัวเครื่องบางเพียง 23.5 ซม. แผ่นกรองยับยั้งแบคทีเรีย น้ำยา R-32 มีทั้งไฟ 1 เฟสและ 3 เฟส",
+   "btu": [
+    13040,
+    18010,
+    24010,
+    30070,
+    36600,
+    42000,
+    48000
+   ],
+   "images": [
+    "/brands/daikin/fha-dv2s-0.webp",
+    "/brands/daikin/fha-dv2s-1.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/CeilingInverterFHA-DV2S"
+  },
+  {
+   "slug": "daikin-fhfc-ev2s",
+   "model": "FHFC-EV2S",
+   "type": "ceiling-floor",
+   "nameTh": "แขวนใต้ฝ้า (Standard Inverter)",
+   "nameEn": "Ceiling Suspended (Standard Inverter)",
+   "inverter": true,
+   "description": "แอร์แขวนใต้ฝ้าอินเวอร์เตอร์รุ่นมาตรฐาน ฉลากประหยัดไฟเบอร์ 5 ติดตั้งในพื้นที่แคบได้โดยเว้นระยะซ้าย-ขวาเพียง 3 ซม. น้ำยา R-32 มีทั้งไฟ 1 เฟสและ 3 เฟส",
+   "btu": [
+    13600,
+    18000,
+    24000,
+    30000,
+    36000,
+    42000,
+    48000
+   ],
+   "images": [
+    "/brands/daikin/fhfc-ev2s-0.webp",
+    "/brands/daikin/fhfc-ev2s-1.webp",
+    "/brands/daikin/fhfc-ev2s-2.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/CeilingInverterFHFC-EV2S"
+  },
+  {
+   "slug": "daikin-fhfq-fv2s",
+   "model": "FHFQ-FV2S",
+   "type": "ceiling-floor",
+   "nameTh": "แขวนใต้ฝ้า FHFQ (Standard Inverter)",
+   "nameEn": "Ceiling Suspended FHFQ (Standard Inverter)",
+   "inverter": true,
+   "description": "แอร์แขวนใต้ฝ้าอินเวอร์เตอร์ขนาดใหญ่ 42,000–48,000 BTU สำหรับพื้นที่พาณิชย์ ติดตั้งในพื้นที่แคบได้ น้ำยา R-32",
+   "btu": [
+    42000,
+    48000
+   ],
+   "images": [
+    "/brands/daikin/fhfq-fv2s-0.webp",
+    "/brands/daikin/fhfq-fv2s-1.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FHFQ-FV2S"
+  },
+  {
+   "slug": "daikin-fhnq-nv2s",
+   "model": "FHNQ-NV2S",
+   "type": "ceiling-floor",
+   "nameTh": "แขวนใต้ฝ้า (Non-Inverter)",
+   "nameEn": "Ceiling Suspended (Non-Inverter)",
+   "inverter": false,
+   "description": "แอร์แขวนใต้ฝ้าระบบธรรมดา (Non-Inverter) ฉลากประหยัดไฟเบอร์ 5 ทุกรุ่น ลมแรง ติดตั้งได้สูงถึง 3.5 เมตร ตัวเครื่องบาง 195 มม. คอยล์ร้อนเคลือบกันการกัดกร่อน น้ำยา R-410A",
+   "btu": [
+    13600,
+    18000,
+    24000,
+    30000,
+    36000
+   ],
+   "images": [
+    "/brands/daikin/fhnq-nv2s-0.webp",
+    "/brands/daikin/fhnq-nv2s-1.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/NonInverterCeilingFHNQ-NV2S"
+  },
+  {
+   "slug": "daikin-fba-cv2s",
+   "model": "FBA-CV2S",
+   "type": "ceiling-concealed",
+   "nameTh": "ต่อท่อลมแรงดันปานกลาง (Premium Inverter)",
+   "nameEn": "Middle Static Duct (Premium Inverter)",
+   "inverter": true,
+   "description": "แอร์ซ่อนในฝ้าต่อท่อลม ปรับแรงดันสถิตได้ 50–150 Pa ส่งลมได้ไกล อินเวอร์เตอร์แบบสวิง ฉลากเบอร์ 5 สูงสุด 3 ดาว ตัวเครื่องบาง 24.5 ซม. ทุกรุ่น น้ำยา R-32 มีทั้งไฟ 1 เฟสและ 3 เฟส",
+   "btu": [
+    13040,
+    18010,
+    24000,
+    30900,
+    36170,
+    42000,
+    48000
+   ],
+   "images": [
+    "/brands/daikin/fba-cv2s-0.webp",
+    "/brands/daikin/fba-cv2s-1.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/MiddleStaticDuctInverterFBA-CV2S"
+  },
+  {
+   "slug": "daikin-fbfc-ev2s",
+   "model": "FBFC-EV2S",
+   "type": "ceiling-concealed",
+   "nameTh": "ต่อท่อลมแรงดันปานกลาง (Standard Inverter)",
+   "nameEn": "Middle Static Duct (Standard Inverter)",
+   "inverter": true,
+   "description": "แอร์ซ่อนในฝ้าต่อท่อลมรุ่นอินเวอร์เตอร์มาตรฐาน ปรับแรงดันสถิตได้ 50–150 Pa ฉลากประหยัดไฟเบอร์ 5 ตัวเครื่องบาง 24.5 ซม. เงียบ 30 เดซิเบล น้ำยา R-32",
+   "btu": [
+    13000,
+    18000,
+    24000,
+    30000,
+    36000,
+    42000,
+    48000
+   ],
+   "images": [
+    "/brands/daikin/fbfc-ev2s-0.webp",
+    "/brands/daikin/fbfc-ev2s-1.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/MiddleStaticDuctInverterFBFC-EV2S"
+  },
+  {
+   "slug": "daikin-fdlf-ev2s",
+   "model": "FDLF-EV2S",
+   "type": "ceiling-concealed",
+   "nameTh": "ต่อท่อลมแรงดันต่ำ FDLF (Inverter)",
+   "nameEn": "Low Static Duct FDLF (Inverter)",
+   "inverter": true,
+   "description": "แอร์ซ่อนในฝ้าต่อท่อลมแรงดันต่ำ บางเพียง 200 มม. ทุกรุ่น เหมาะกับฝ้าที่มีพื้นที่จำกัด อินเวอร์เตอร์แบบสวิง ฉลากเบอร์ 5 เงียบ 30 เดซิเบล น้ำยา R-32",
+   "btu": [
+    13000,
+    18000,
+    24000
+   ],
+   "images": [
+    "/brands/daikin/fdlf-ev2s-0.webp",
+    "/brands/daikin/fdlf-ev2s-1.webp",
+    "/brands/daikin/fdlf-ev2s-2.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FDLF-EV2S"
+  },
+  {
+   "slug": "daikin-fdbf-ev2s",
+   "model": "FDBF-EV2S",
+   "type": "ceiling-concealed",
+   "nameTh": "ต่อท่อลมแรงดันต่ำ FDBF (Inverter)",
+   "nameEn": "Low Static Duct FDBF (Inverter)",
+   "inverter": true,
+   "description": "แอร์ซ่อนในฝ้าต่อท่อลมแรงดันต่ำ เหมาะกับห้องนอน เงียบเพียง 25 เดซิเบล เข้าถึงชุดควบคุมจากด้านล่างได้สะดวก พัดลมกรงกระรอกชิ้นเดียวดูแลง่าย น้ำยา R-32",
+   "btu": [
+    13000,
+    18000,
+    24000
+   ],
+   "images": [
+    "/brands/daikin/fdbf-ev2s-0.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/FDBF-EV2S"
+  },
+  {
+   "slug": "daikin-fdmrn-cxv1s9",
+   "model": "FDMRN-CXV1S9",
+   "type": "ceiling-concealed",
+   "nameTh": "ต่อท่อลมแรงดันปานกลาง (Non-Inverter)",
+   "nameEn": "Middle Static Duct (Non-Inverter)",
+   "inverter": false,
+   "description": "แอร์ซ่อนในฝ้าต่อท่อลมขนาดใหญ่ ระบบธรรมดา (Non-Inverter) ส่งลมได้ไกล เลือกตำแหน่งช่องลมได้อิสระ บาง 305 มม. ติดตั้งได้ในเพดานต่ำ น้ำยา R-410A",
+   "btu": [
+    55000
+   ],
+   "images": [
+    "/brands/daikin/fdmrn-cxv1s9-0.webp",
+    "/brands/daikin/fdmrn-cxv1s9-1.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/NonInverterMiddleStaticDuctFDMRN-CXV1S9"
+  },
+  {
+   "slug": "daikin-fvrn-bxv1s",
+   "model": "FVRN-BXV1S",
+   "type": "floor-standing",
+   "nameTh": "ตู้ตั้งพื้นเป่าลมตรง (Non-Inverter)",
+   "nameEn": "Floor Mounted Direct Air Blow (Non-Inverter)",
+   "inverter": false,
+   "description": "แอร์ตู้ตั้งพื้นขนาดใหญ่ เป่าลมเย็นตรงผ่าน Plenum ติดตั้งชิดกำแพงได้ ไม่เสียพื้นที่ใช้สอย ระบบธรรมดา (Non-Inverter) น้ำยา R-410A สำหรับร้านค้า โรงงาน และพื้นที่ขนาดใหญ่",
+   "btu": [
+    41300,
+    51000
+   ],
+   "images": [
+    "/brands/daikin/fvrn-bxv1s-0.webp",
+    "/brands/daikin/fvrn-bxv1s-1.webp",
+    "/brands/daikin/fvrn-bxv1s-2.webp",
+    "/brands/daikin/fvrn-bxv1s-3.webp"
+   ],
+   "source": "https://www.daikin.co.th/th/product/Non-InverterFloorMountedTypeDirectAirR410AFVRN-BXV1S"
+  }
+ ]
+}

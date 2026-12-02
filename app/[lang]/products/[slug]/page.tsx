@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
   if (!p) notFound()
   const d = getDict(lang)
   const t = d.product
-  const related = await getRelated(p.typeId, p.id)
+  const related = await getRelated(p.typeId, p.id, p.brandId)
   const name = pick(lang, p.nameTh, p.nameEn)
   const typeName = pick(lang, p.type.nameTh, p.type.nameEn)
   const description = describe(lang, p)
@@ -125,7 +125,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
             <h2 className="text-2xl font-bold text-heading">{t.related}</h2>
             <p className="sr-only">{typeName}</p>
             <div className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-              {related.map((r) => <ProductCard key={r.id} lang={lang} {...r} brandName={p.brand.name} />)}
+              {related.map((r) => <ProductCard key={r.id} lang={lang} {...r} brandName={r.brand.name} />)}
             </div>
           </section>
         )}

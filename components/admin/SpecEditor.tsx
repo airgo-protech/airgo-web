@@ -11,7 +11,7 @@ const show = (v: unknown) => (v == null ? '' : String(v))
 /**
  * Spreadsheet-style editor: one column per size, one row per catalog field.
  * Submits spec[<key>][<field>] (key = existing id or new-N), specKeys and deleteSpecs.
- * techLocked: catalog fields come from the factory data feed (Tasaki) — prices stay editable.
+ * techLocked: catalog fields come from the factory data feed (Tasaki, Daikin) — prices stay editable.
  */
 export function SpecEditor({ specs, techLocked }: { specs: EditorSpec[]; techLocked: boolean }) {
   const [cols, setCols] = useState<Col[]>(specs.map((s) => ({ key: s.id, isNew: false, init: s })))
@@ -38,7 +38,7 @@ export function SpecEditor({ specs, techLocked }: { specs: EditorSpec[]; techLoc
     <div>
       {cols.map((c) => <input key={c.key} type="hidden" name="specKeys" value={c.key} />)}
       {deleted.map((id) => <input key={id} type="hidden" name="deleteSpecs" value={id} />)}
-      {techLocked && <p className="mb-3 rounded-lg bg-sky-50 px-3 py-2 text-xs text-sky-800">สเปกของ Tasaki อัปเดตจากแคตตาล็อกโรงงานอัตโนมัติทุกครั้งที่ deploy จึงแก้ได้เฉพาะราคา</p>}
+      {techLocked && <p className="mb-3 rounded-lg bg-sky-50 px-3 py-2 text-xs text-sky-800">สเปกของรุ่นนี้อัปเดตจากแคตตาล็อกของผู้ผลิตอัตโนมัติทุกครั้งที่ deploy จึงแก้ได้เฉพาะราคา</p>}
       <div className="overflow-x-auto rounded-xl border border-rule">
         <table className="text-sm">
           <thead>

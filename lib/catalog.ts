@@ -19,8 +19,15 @@ export const getProduct = (slug: string) =>
 
 export const getProductSlugs = () => prisma.product.findMany({ where: { hidden: false }, select: { slug: true, updatedAt: true } })
 
-export const getRelated = (typeId: number, excludeId: string) =>
-  prisma.product.findMany({ where: { typeId, hidden: false, NOT: { id: excludeId } }, take: 4, orderBy: { sortOrder: 'asc' } })
+/** Other models of the same type: the same brand's first, then other brands. */
+export async function getRelated(typeId: number, excludeId: string, brandId: number) {
+  const where = { typeId, hidden: false, id: { not: excludeId } }
+  const include = { brand: true } as const
+  const same = await prisma.product.findMany({ where: { ...where, brandId }, take: 4, orderBy: { sortOrder: 'asc' }, include })
+  if (same.length >= 4) return same
+  const others = await prisma.product.findMany({ where: { ...where, brandId: { not: brandId } }, take: 4 - same.length, orderBy: [{ brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }], include })
+  return [...same, ...others]
+}
 
 const popularOrder = [{ brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }] as const
 

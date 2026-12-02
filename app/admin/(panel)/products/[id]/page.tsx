@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/db'
 import { requireAdmin } from '@/lib/auth'
-import tasakiSpecs from '@/data/tasaki-specs.json'
+import { isFactorySynced } from '@/lib/factorySpecs'
 import { ProductForm } from '../ProductForm'
 import { safeReturn } from '@/lib/safeReturn'
 
@@ -31,7 +31,7 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
 
   const p = await prisma.product.findUnique({ where: { id }, include: { brand: true, specs: { orderBy: [{ btu: 'asc' }, { unitModel: 'asc' }] } } })
   if (!p) notFound()
-  const locked = p.slug in (tasakiSpecs as Record<string, unknown>)
+  const locked = isFactorySynced(p.slug)
   return (
     <div className="max-w-6xl">
       {back}
