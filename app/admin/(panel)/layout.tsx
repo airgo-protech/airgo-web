@@ -10,6 +10,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     ? [
         { href: '/admin', label: 'ภาพรวม' },
         { href: '/admin/leads', label: 'ลูกค้า (Leads)' },
+        { href: '/admin/analytics', label: 'สถิติเว็บ' },
         { href: '/admin/users', label: 'ผู้ใช้' },
       ]
     : []

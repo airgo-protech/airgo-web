@@ -8,6 +8,7 @@ import { Footer } from '@/components/Footer'
 import { FloatingContact } from '@/components/FloatingContact'
 import { JsonLd } from '@/components/JsonLd'
 import { AttributionCapture } from '@/components/AttributionCapture'
+import { Analytics } from '@/components/Analytics'
 import { ThemeSync } from '@/components/ThemeSync'
 import { company, fullAddress, lineHref, SITE_URL, INDEXABLE, AREA_SERVED_LD } from '@/lib/site'
 import { alternates, getDict, hasLocale, locales } from '@/lib/i18n'
@@ -86,6 +87,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       <body className="site flex min-h-dvh flex-col bg-page text-ink">
         <JsonLd data={org} />
         <AttributionCapture />
+        <Analytics />
         <ThemeSync />
         <Header lang={lang} />
         <main className="flex-1">{children}</main>

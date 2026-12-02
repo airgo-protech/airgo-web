@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from 'next/server'
+import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
+import { detectBot, type BotInfo } from '@/lib/analytics'
 
 const SESSION_COOKIE = 'airgo_admin' // keep in sync with lib/auth.ts
 
@@ -6,8 +7,22 @@ const SESSION_COOKIE = 'airgo_admin' // keep in sync with lib/auth.ts
 // page lives under app/[lang], so root URLs are rewritten to /th/...
 // English keeps its visible /en prefix. /th/... is redirected to the root so
 // each page has exactly one public URL. /admin is its own app (not localized).
-export function proxy(request: NextRequest) {
+// AI / search crawler visits are logged here (they don't run the page's
+// analytics script). The DB write runs after the response via waitUntil, and
+// the DB client is only loaded when a known bot shows up.
+async function logBot(info: BotInfo, request: NextRequest) {
+  try {
+    const { prisma } = await import('@/lib/db')
+    await prisma.botHit.create({ data: { ...info, path: request.nextUrl.pathname.slice(0, 300), country: (request.headers.get('x-vercel-ip-country') ?? '').slice(0, 2) } })
+  } catch {}
+}
+
+export function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl
+  const bot = detectBot(request.headers.get('user-agent'))
+  if (bot) event.waitUntil(logBot(bot, request))
+  // crawler-facing files: matched only so bot visits to them are logged
+  if (pathname === '/robots.txt' || pathname === '/llms.txt' || pathname === '/sitemap.xml') return NextResponse.next()
 
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     // Optimistic check only (no DB here); every admin page and action verifies
@@ -35,7 +50,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals, API routes and any file with an extension
-  // (images, fonts, sitemap.xml, robots.txt, llms.txt).
-  matcher: ['/((?!_next|api|.*\\..*).*)'],
+  // Skip Next internals, API routes and files with an extension (images,
+  // fonts), except the crawler files, whose bot visits are logged.
+  matcher: ['/((?!_next|api|.*\\..*).*)', '/robots.txt', '/llms.txt', '/sitemap.xml'],
 }

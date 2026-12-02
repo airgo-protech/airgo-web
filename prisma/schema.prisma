@@ -12,17 +12,17 @@ datasource db {
 // (Tasaki at launch); brands with no products yet still get a page with a
 // quote form, so ads can link to them before the catalog is filled in.
 model Brand {
-  id          Int       @id @default(autoincrement())
-  slug        String    @unique
-  name        String
-  tagline     String    @default("")
-  taglineEn   String    @default("")
-  description String    @default("")
-  descriptionEn String  @default("")
-  logo        String    @default("")
-  featured    Boolean   @default(false)
-  sortOrder   Int       @default(0)
-  products    Product[]
+  id            Int       @id @default(autoincrement())
+  slug          String    @unique
+  name          String
+  tagline       String    @default("")
+  taglineEn     String    @default("")
+  description   String    @default("")
+  descriptionEn String    @default("")
+  logo          String    @default("")
+  featured      Boolean   @default(false)
+  sortOrder     Int       @default(0)
+  products      Product[]
 }
 
 model ProductType {
@@ -35,26 +35,26 @@ model ProductType {
 }
 
 model Product {
-  id          String        @id @default(cuid())
-  slug        String        @unique
-  brandId     Int
-  brand       Brand         @relation(fields: [brandId], references: [id])
-  typeId      Int
-  type        ProductType   @relation(fields: [typeId], references: [id])
-  model       String
-  nameTh      String
-  nameEn      String        @default("")
-  description String        @default("")
-  descriptionEn String      @default("") // empty → the EN page builds a summary from model/type/BTU
-  inverter    Boolean       @default(false)
-  btu         Int[]
-  images      String[]
-  featured    Boolean       @default(false)
-  hidden      Boolean       @default(false)
-  sortOrder   Int           @default(0)
-  specs       ProductSpec[]
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  brandId       Int
+  brand         Brand         @relation(fields: [brandId], references: [id])
+  typeId        Int
+  type          ProductType   @relation(fields: [typeId], references: [id])
+  model         String
+  nameTh        String
+  nameEn        String        @default("")
+  description   String        @default("")
+  descriptionEn String        @default("") // empty → the EN page builds a summary from model/type/BTU
+  inverter      Boolean       @default(false)
+  btu           Int[]
+  images        String[]
+  featured      Boolean       @default(false)
+  hidden        Boolean       @default(false)
+  sortOrder     Int           @default(0)
+  specs         ProductSpec[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
 
   @@index([brandId])
   @@index([typeId])
@@ -67,15 +67,15 @@ model Product {
 // data/tasaki-specs.json on deploy; prices are admin-only and never synced.
 // Prices: null = "ขอราคา". priceUnitOnly / priceWholesale are never rendered publicly.
 model ProductSpec {
-  id                String   @id @default(cuid())
-  productId         String
-  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
-  btu               Int
-  unitModel         String   @default("")
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  btu       Int
+  unitModel String  @default("")
 
   // ── Overall ──
   nominalAirFlowCfm        Int?
-  powerSourceOverallVPhHz  String  @default("")
+  powerSourceOverallVPhHz  String @default("")
   nominalCoolingBtu        Int?
   powerInputW              Int?
   seer                     Float?
@@ -84,7 +84,7 @@ model ProductSpec {
   cop                      Float?
   iplv                     Float?
   totalRunningAmpA         Float?
-  tisStandardNo            String  @default("")
+  tisStandardNo            String @default("")
 
   // ── Fan coil unit (indoor) ──
   powerSourceVPhHz      String @default("")
@@ -126,9 +126,9 @@ model ProductSpec {
   maxIndoorUnits       Int?
 
   // ── Prices (admin) ──
-  priceInstalled    Int?
-  priceUnitOnly     Int?
-  priceWholesale    Int?
+  priceInstalled Int?
+  priceUnitOnly  Int?
+  priceWholesale Int?
 
   @@unique([productId, btu, unitModel])
 }
@@ -140,28 +140,28 @@ enum Sector {
 }
 
 model Project {
-  id          String   @id @default(cuid())
-  slug        String   @unique
-  title       String
-  titleEn     String   @default("")
-  client      String
-  sector      Sector
-  brandName   String   @default("")
-  unitType    String   @default("")
-  units       Int?
-  summary     String   @default("")
-  summaryEn   String   @default("")
-  images      String[]
-  wixPath     String   @default("") // old airgoprotech.com/post/... path, for 301 redirects
-  sortOrder   Int      @default(0)
-  createdAt   DateTime @default(now())
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  titleEn   String   @default("")
+  client    String
+  sector    Sector
+  brandName String   @default("")
+  unitType  String   @default("")
+  units     Int?
+  summary   String   @default("")
+  summaryEn String   @default("")
+  images    String[]
+  wixPath   String   @default("") // old airgoprotech.com/post/... path, for 301 redirects
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
 }
 
 enum LeadKind {
-  INSTALL    // ซื้อพร้อมติดตั้ง (บ้าน/ร้าน)
-  PROJECT    // งานโครงการ รัฐ/เอกชน
-  WHOLESALE  // ซื้อราคาส่ง ไม่รวมติดตั้ง
-  SERVICE    // ล้าง/ซ่อม/MA
+  INSTALL // ซื้อพร้อมติดตั้ง (บ้าน/ร้าน)
+  PROJECT // งานโครงการ รัฐ/เอกชน
+  WHOLESALE // ซื้อราคาส่ง ไม่รวมติดตั้ง
+  SERVICE // ล้าง/ซ่อม/MA
 }
 
 model Lead {
@@ -186,7 +186,7 @@ model Lead {
   fbclid      String   @default("")
   landingPage String   @default("")
   status      String   @default("new") // new | contacted | quoted | won | lost
-  note        String   @default("")   // internal follow-up note (admin)
+  note        String   @default("") // internal follow-up note (admin)
   updatedAt   DateTime @default(now()) @updatedAt
 
   @@index([createdAt])
@@ -196,7 +196,7 @@ model Lead {
 // ─── Admin ──────────────────────────────────────────────────────────────────
 
 enum AdminRole {
-  ADMIN     // everything: leads, products & prices, brands, projects, users
+  ADMIN // everything: leads, products & prices, brands, projects, users
   ASSISTANT // portfolio (projects) only
 }
 
@@ -204,7 +204,7 @@ model AdminUser {
   id           String         @id @default(cuid())
   email        String         @unique
   name         String
-  passwordHash String         // scrypt, see lib/auth.ts
+  passwordHash String // scrypt, see lib/auth.ts
   role         AdminRole      @default(ASSISTANT)
   active       Boolean        @default(true)
   createdAt    DateTime       @default(now())
@@ -251,4 +251,50 @@ model Article {
   updatedAt   DateTime @updatedAt
 
   @@index([publishedAt])
+}
+
+// ── Web analytics (first-party; no IPs or personal data, ids are random) ──
+// One row per human action: pageview, click, engage (time + scroll on a page
+// when it is left) and lead (quote form sent, linked to the session's journey).
+// channel/source describe how the session arrived (lib/analytics.ts).
+model AnalyticsEvent {
+  id          BigInt   @id @default(autoincrement())
+  createdAt   DateTime @default(now())
+  type        String // pageview | click | engage | lead
+  visitorId   String // random id kept in the browser (returning visitors)
+  sessionId   String // new after 30 min idle or a new ad/campaign click
+  path        String
+  target      String   @default("") // click: data-track / label; lead: lead kind
+  href        String   @default("") // click: link target; lead: "lead:<id>"
+  channel     String   @default("") // ai | ads | search | social | referral | direct
+  source      String   @default("") // chatgpt, perplexity, google, facebook, …
+  referrer    String   @default("") // referring host of the session
+  utmSource   String   @default("")
+  utmMedium   String   @default("")
+  utmCampaign String   @default("")
+  landing     String   @default("") // first page of the session
+  device      String   @default("") // mobile | desktop
+  country     String   @default("")
+  seconds     Int? // engage: visible seconds on the page
+  scroll      Int? // engage: deepest scroll, %
+
+  @@index([createdAt])
+  @@index([type, createdAt])
+  @@index([sessionId])
+  @@index([channel, createdAt])
+}
+
+// One row per request from a known AI / search crawler (logged in proxy.ts,
+// so it covers robots.txt, llms.txt and sitemap.xml too).
+model BotHit {
+  id        BigInt   @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  bot       String // GPTBot, ChatGPT-User, ClaudeBot, …
+  company   String // OpenAI, Anthropic, Google, …
+  purpose   String // training | search | user (a person asked the AI right now)
+  path      String
+  country   String   @default("")
+
+  @@index([createdAt])
+  @@index([bot, createdAt])
 }

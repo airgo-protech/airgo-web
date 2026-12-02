@@ -2,6 +2,7 @@
 import { useActionState } from 'react'
 import { createLead, type LeadState } from '@/app/actions'
 import { readAttribution } from './AttributionCapture'
+import { analyticsIds } from './Analytics'
 import type { Dict, Locale } from '@/lib/i18n'
 
 type Props = { lang: Locale; t: Dict['form']; defaultKind?: string; productSlug?: string; productLabel?: string; btuOptions?: number[] }
@@ -12,6 +13,8 @@ const KINDS = ['INSTALL', 'PROJECT', 'WHOLESALE', 'SERVICE'] as const
 export function QuoteForm({ lang, t, defaultKind = 'INSTALL', productSlug = '', productLabel, btuOptions }: Props) {
   const [state, action, pending] = useActionState<LeadState, FormData>(async (prev, fd) => {
     for (const [k, v] of Object.entries(readAttribution())) fd.set(k, v)
+    // link the lead to this visitor's analytics journey
+    const ids = analyticsIds(); fd.set('sid', ids.sid); fd.set('vid', ids.vid); fd.set('path', location.pathname)
     return createLead(prev, fd)
   }, { ok: false })
 
