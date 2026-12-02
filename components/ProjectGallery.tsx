@@ -32,7 +32,7 @@ export function ProjectGallery({ images, title, labels }: { images: string[]; ti
       <button type="button" onClick={() => setOpen(0)} className="group relative block aspect-[4/3] w-full overflow-hidden bg-surface" aria-label={`${labels.viewAll}: ${title}`}>
         <Image src={images[0]} alt={title} fill sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" className="object-cover object-right-top transition duration-500 group-hover:scale-[1.03]" />
         {images.length > 1 && (
-          <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+          <span className="absolute bottom-3 right-3 flex items-center gap-1.5 slant bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-5-5L5 21" /></svg>
             {images.length} {labels.photos}
           </span>

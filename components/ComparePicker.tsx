@@ -93,7 +93,7 @@ export function ComparePicker({ catalog, brands, selected, t }: { catalog: Catal
                   const on = k.btu === s.btu && k.variant === s.variant
                   return (
                     <button key={`${s.btu}:${s.variant}`} type="button" onClick={() => set(i, { slug: e.slug, btu: s.btu, variant: s.variant })} aria-pressed={on}
-                      className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-rule text-ink hover:border-brand hover:text-brand'}`}>
+                      className={`border px-2.5 py-1 text-xs font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-rule text-ink hover:border-brand hover:text-brand'}`}>
                       {s.label.replace(' BTU', '')}
                     </button>
                   )
@@ -123,7 +123,7 @@ export function ComparePicker({ catalog, brands, selected, t }: { catalog: Catal
                 <button key={b.name} type="button" disabled={!b.count} onClick={() => { setBrand(b.name); setType('') }} aria-pressed={on}
                   className={`logo-tile relative grid h-16 place-items-center rounded-xl border px-3 transition disabled:cursor-not-allowed ${on ? 'border-brand ring-2 ring-brand/30' : 'border-rule hover:border-brand'} ${b.count ? '' : 'opacity-40 grayscale'}`}>
                   <BrandLogo name={b.name} logo={b.logo} slug={b.slug} className="h-7 w-full" />
-                  {!b.count && <span className="absolute -bottom-2 rounded-full bg-surface px-2 text-[10px] font-medium text-muted ring-1 ring-rule">{t.noModels}</span>}
+                  {!b.count && <span className="absolute -bottom-2 slant bg-surface px-2 text-[10px] font-medium text-muted ring-1 ring-rule">{t.noModels}</span>}
                 </button>
               )
             })}
@@ -134,7 +134,7 @@ export function ComparePicker({ catalog, brands, selected, t }: { catalog: Catal
             <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
               {['', ...types].map((ty) => (
                 <button key={ty || 'all'} type="button" onClick={() => setType(ty)} aria-pressed={type === ty}
-                  className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition ${type === ty ? 'border-heading bg-heading text-page' : 'border-rule text-ink hover:border-brand'}`}>
+                  className={`shrink-0 border px-3 py-1.5 text-xs font-medium transition ${type === ty ? 'border-heading bg-heading text-page' : 'border-rule text-ink hover:border-brand'}`}>
                   {ty || t.allTypes}
                 </button>
               ))}
@@ -150,8 +150,8 @@ export function ComparePicker({ catalog, brands, selected, t }: { catalog: Catal
                   className={`flex flex-col rounded-xl border p-2 text-left transition hover:-translate-y-0.5 hover:shadow-md ${current ? 'border-brand ring-2 ring-brand/30' : 'border-rule hover:border-brand'}`}>
                   <span className="relative block aspect-[4/3] rounded-lg stage">
                     {m.image && <Image src={m.image} alt="" fill sizes="180px" className="object-contain p-2" />}
-                    {m.inverter && <span className="absolute left-1.5 top-1.5 rounded-full bg-tasaki px-1.5 py-0.5 text-[9px] font-semibold text-white">Inverter</span>}
-                    {taken && <span className="absolute right-1.5 top-1.5 rounded-full bg-heading px-1.5 py-0.5 text-[9px] font-semibold text-page">✓</span>}
+                    {m.inverter && <span className="absolute left-1.5 top-1.5 slant bg-tasaki px-1.5 py-0.5 text-[9px] font-semibold text-white">Inverter</span>}
+                    {taken && <span className="absolute right-1.5 top-1.5 slant bg-heading px-1.5 py-0.5 text-[9px] font-semibold text-page">✓</span>}
                   </span>
                   <span className="mt-1.5 text-sm font-bold leading-tight text-heading">{m.model}</span>
                   <span className="line-clamp-1 text-[11px] text-muted">{m.type}</span>

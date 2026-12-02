@@ -19,6 +19,7 @@ const thai = localFont({
     { path: '../fonts/Prompt-Medium.woff2', weight: '500', style: 'normal' },
     { path: '../fonts/Prompt-SemiBold.woff2', weight: '600', style: 'normal' },
     { path: '../fonts/Prompt-Bold.woff2', weight: '700', style: 'normal' },
+    { path: '../fonts/Prompt-ExtraBoldItalic.woff2', weight: '800', style: 'italic' },
   ],
   variable: '--font-thai',
   display: 'swap',
@@ -82,7 +83,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       <head>
         <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
       </head>
-      <body className="flex min-h-dvh flex-col bg-page text-ink">
+      <body className="site flex min-h-dvh flex-col bg-page text-ink">
         <JsonLd data={org} />
         <AttributionCapture />
         <ThemeSync />

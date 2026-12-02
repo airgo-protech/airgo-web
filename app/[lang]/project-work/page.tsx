@@ -30,7 +30,7 @@ export default async function ProjectWorkPage({ params }: PageProps<'/[lang]/pro
           ))}
         </ol>
         <h2 className="mt-14 text-2xl font-bold text-heading">{t.systemsTitle}</h2>
-        <ul className="mt-5 flex flex-wrap gap-2">{t.systems.map((s) => <li key={s} className="rounded-full bg-surface px-4 py-2 text-sm font-medium text-ink">{s}</li>)}</ul>
+        <ul className="mt-5 flex flex-wrap gap-2">{t.systems.map((s) => <li key={s} className="slant bg-surface px-4 py-2 text-sm font-medium text-ink">{s}</li>)}</ul>
       </section>
       <CtaQuote lang={lang} kind="PROJECT" title={t.quoteTitle} body={t.quoteBody} />
     </>

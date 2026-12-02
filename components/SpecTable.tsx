@@ -56,7 +56,7 @@ export function SpecTable({ specs, lang, title, note }: { specs: PublicSpec[]; l
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={en ? 'Sizes' : 'ขนาด'}>
         {sizes.map((b) => (
           <button key={b} type="button" onClick={() => pick(b)} aria-pressed={selected === b}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${selected === b ? 'border-brand bg-brand text-white shadow-md' : 'border-rule bg-card text-ink hover:border-brand hover:text-brand'}`}>
+            className={`border px-4 py-2 text-sm font-semibold transition ${selected === b ? 'border-brand bg-brand text-white shadow-md' : 'border-rule bg-card text-ink hover:border-brand hover:text-brand'}`}>
             {nf(b)} BTU
           </button>
         ))}

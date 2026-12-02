@@ -92,12 +92,12 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
         <div className="mt-6 grid gap-10 md:grid-cols-2">
           <Gallery images={p.images} alt={`${p.brand.name} ${p.model}`} photoLabel={t.photo(0).replace(/\s*0$/, '')} />
           <div>
-            <p className="eyebrow !text-tasaki">{p.brand.name} · {p.type.nameEn}</p>
+            <p className="eyebrow eyebrow-blue">{p.brand.name} · {p.type.nameEn}</p>
             <h1 className="mt-2 text-3xl font-bold text-heading md:text-4xl">{p.model}</h1>
             <p className="mt-1 text-lg text-muted">{name}</p>
             <div className="mt-4 flex flex-wrap gap-2 text-sm">
-              <span className="rounded-full bg-surface px-3 py-1 font-medium text-ink">{btuRange(p.btu)}</span>
-              {p.inverter && <span className="rounded-full bg-tasaki px-3 py-1 font-semibold text-white">Inverter</span>}
+              <span className="slant bg-surface px-3 py-1 font-medium text-ink">{btuRange(p.btu)}</span>
+              {p.inverter && <span className="slant bg-tasaki px-3 py-1 font-semibold text-white">Inverter</span>}
             </div>
             {description && <div className="prose-th mt-6 text-ink/85"><p>{description}</p></div>}
             <div className="mt-8 flex flex-wrap gap-3">

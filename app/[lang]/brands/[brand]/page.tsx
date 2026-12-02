@@ -45,7 +45,7 @@ export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[b
       {types.length > 0 && (
         <nav aria-label={d.products.categoriesLabel} className="sticky top-16 z-30 border-b border-rule bg-page/95 backdrop-blur">
           <div className="container-x flex gap-2 overflow-x-auto py-3 text-sm">
-            {types.map((ty) => <a key={ty.slug} href={`#${ty.slug}`} className="shrink-0 rounded-full border border-rule px-3 py-1.5 text-ink hover:border-brand hover:text-brand">{shortType(lang, ty.nameTh, ty.nameEn)}</a>)}
+            {types.map((ty) => <a key={ty.slug} href={`#${ty.slug}`} className="shrink-0 border border-rule px-3 py-1.5 text-ink hover:border-brand hover:text-brand">{shortType(lang, ty.nameTh, ty.nameEn)}</a>)}
           </div>
         </nav>
       )}

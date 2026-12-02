@@ -44,7 +44,7 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projec
                 <li key={p.id} id={p.slug} className="relative flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-rule bg-card transition hover:shadow-lg">
                   <StaffOnly>
                     <Link href={`/admin/projects/${p.id}?return=${encodeURIComponent(`${href(lang, '/projects')}#${p.slug}`)}`}
-                      className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-heading/85 px-3 py-1.5 text-xs font-semibold text-page shadow-lg backdrop-blur hover:bg-brand hover:text-white">
+                      className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 slant bg-heading/85 px-3 py-1.5 text-xs font-semibold text-page shadow-lg backdrop-blur hover:bg-brand hover:text-white">
                       ✎ {lang === 'en' ? 'Edit' : 'แก้ไข'}
                     </Link>
                   </StaffOnly>
@@ -53,9 +53,9 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projec
                   <p className="text-lg font-semibold text-heading">{pick(lang, p.title, p.titleEn)}</p>
                   <p className="mt-1 line-clamp-2 text-sm text-muted">{pick(lang, p.summary, p.summaryEn)}</p>
                   <dl className="mt-auto flex flex-wrap gap-2 pt-4 text-xs text-ink">
-                    {p.brandName && <div className="rounded-full bg-surface px-2.5 py-1"><dt className="sr-only">{t.brand}</dt><dd>{p.brandName}</dd></div>}
-                    {p.unitType && <div className="rounded-full bg-surface px-2.5 py-1"><dt className="sr-only">{t.type}</dt><dd>{p.unitType}</dd></div>}
-                    {p.units && <div className="rounded-full bg-brand-soft px-2.5 py-1 font-semibold text-heading"><dt className="sr-only">{t.qty}</dt><dd>{d.units(p.units)}</dd></div>}
+                    {p.brandName && <div className="slant bg-surface px-2.5 py-1"><dt className="sr-only">{t.brand}</dt><dd>{p.brandName}</dd></div>}
+                    {p.unitType && <div className="slant bg-surface px-2.5 py-1"><dt className="sr-only">{t.type}</dt><dd>{p.unitType}</dd></div>}
+                    {p.units && <div className="slant bg-brand-soft px-2.5 py-1 font-semibold text-heading"><dt className="sr-only">{t.qty}</dt><dd>{d.units(p.units)}</dd></div>}
                   </dl>
                   </div>
                 </li>
