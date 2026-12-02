@@ -30,7 +30,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             </div>
           </div>
           <div className="relative mx-auto aspect-[5/4] w-full max-w-lg">
-            <div className="absolute inset-x-0 inset-y-[6%] bg-white [clip-path:polygon(20%_0,100%_0,80%_100%,0_100%)]" />
+            <div className="slab absolute inset-x-0 inset-y-[6%] [clip-path:polygon(20%_0,100%_0,80%_100%,0_100%)]" />
             {products[0]?.images[0] && <Image src={products[0].images[0]} alt={`${products[0].brand.name} ${products[0].model}`} fill preload sizes="(min-width:768px) 40vw, 90vw" className="object-contain p-[12%] drop-shadow-xl" />}
           </div>
         </div>
@@ -46,7 +46,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <h2 className="mt-3 text-3xl font-bold text-heading">{h.servicesTitle}</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {h.paths.map((p) => (
-            <Link key={p.path} href={href(lang, p.path)} className="cut group relative border border-rule bg-card p-6 transition hover:border-brand after:absolute after:inset-x-0 after:bottom-0 after:h-1.5 after:origin-left after:scale-x-0 after:bg-brand after:transition hover:after:scale-x-100">
+            <Link key={p.path} href={href(lang, p.path)} className="cut group relative border border-rule bg-card p-6 transition hover:border-brand after:absolute after:inset-x-0 after:bottom-0 after:h-1.5 after:origin-left after:scale-x-0 after:bg-brand-fill after:transition hover:after:scale-x-100">
               <h3 className="text-xl font-bold text-heading">{p.title}</h3>
               <p className="mt-2 text-muted">{p.body}</p>
               <p className="mt-5 font-semibold text-brand">{p.cta} →</p>

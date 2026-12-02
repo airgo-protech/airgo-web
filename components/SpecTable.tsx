@@ -56,7 +56,7 @@ export function SpecTable({ specs, lang, title, note }: { specs: PublicSpec[]; l
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={en ? 'Sizes' : 'ขนาด'}>
         {sizes.map((b) => (
           <button key={b} type="button" onClick={() => pick(b)} aria-pressed={selected === b}
-            className={`border px-4 py-2 text-sm font-semibold transition ${selected === b ? 'border-brand bg-brand text-white shadow-md' : 'border-rule bg-card text-ink hover:border-brand hover:text-brand'}`}>
+            className={`border px-4 py-2 text-sm font-semibold transition ${selected === b ? 'border-brand bg-brand-fill text-white shadow-md' : 'border-rule bg-card text-ink hover:border-brand hover:text-brand'}`}>
             {nf(b)} BTU
           </button>
         ))}
@@ -69,7 +69,7 @@ export function SpecTable({ specs, lang, title, note }: { specs: PublicSpec[]; l
               <th scope="col" className="sticky left-0 z-20 w-[124px] min-w-[124px] bg-surface px-3 py-3 text-left text-xs font-semibold text-muted md:w-auto md:min-w-[230px] md:px-4 md:text-sm">{en ? 'Size' : 'ขนาด'}</th>
               {specs.map((s) => (
                 <th key={s.id} scope="col" data-btu={s.btu}
-                  className={`min-w-[150px] px-3 py-3 text-center font-bold transition-colors ${on(s) ? 'bg-brand text-white' : 'bg-surface text-heading'}`}>
+                  className={`min-w-[150px] px-3 py-3 text-center font-bold transition-colors ${on(s) ? 'bg-brand-fill text-white' : 'bg-surface text-heading'}`}>
                   <button type="button" onClick={() => pick(s.btu)} className="w-full">
                     {nf(s.btu)} BTU
                     {phase(s) && <span className={`mt-0.5 block text-[11px] font-medium ${on(s) ? 'text-white/85' : 'text-muted'}`}>{phase(s)}</span>}

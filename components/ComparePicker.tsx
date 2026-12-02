@@ -93,7 +93,7 @@ export function ComparePicker({ catalog, brands, selected, t }: { catalog: Catal
                   const on = k.btu === s.btu && k.variant === s.variant
                   return (
                     <button key={`${s.btu}:${s.variant}`} type="button" onClick={() => set(i, { slug: e.slug, btu: s.btu, variant: s.variant })} aria-pressed={on}
-                      className={`border px-2.5 py-1 text-xs font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-rule text-ink hover:border-brand hover:text-brand'}`}>
+                      className={`border px-2.5 py-1 text-xs font-semibold transition ${on ? 'border-brand bg-brand-fill text-white' : 'border-rule text-ink hover:border-brand hover:text-brand'}`}>
                       {s.label.replace(' BTU', '')}
                     </button>
                   )

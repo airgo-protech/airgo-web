@@ -15,11 +15,14 @@
   --brand: #c0262c;
   --brand-hover: #a31f25;
   --brand-soft: #fdeeee;
+  --brand-fill: #c0262c;  /* red surfaces with white text (buttons, badges, bars) */
+  --band: #c0262c;        /* hero / page-header band */
+  --band-shade: #8e1a1f;  /* darker slanted panel on the band's right */
   --dark: #17191e;      /* hero / footer bands: dark in both themes */
   --dark-2: #23262d;
-  --gold: #ecc96f;      /* brand gold, solid (small text/icons) */
+  --gold: #f3dc9a;      /* brand gold, solid (small text/icons) */
   /* metallic gold sweep: pale highlight → deep gold → highlight (big text, logo, gold surfaces) */
-  --gold-grad: linear-gradient(115deg, #fff4c8 0%, #f1d27e 25%, #dcae4c 50%, #f7e09a 72%, #e4bb5c 100%);
+  --gold-grad: linear-gradient(115deg, #fffaf0 0%, #f7e6b0 25%, #ecce86 50%, #fdf1cc 72%, #f1d999 100%);
   --brand-deep: #a51f24;
   --tasaki: #0074a2;
   --line: #06c755;
@@ -33,7 +36,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --page: #0f1115; --surface: #161920; --card: #1a1d24; --ink: #e6e8ec; --heading: #f4f5f7;
-    --muted: #9aa1ad; --rule: #2a2e37; --brand: #e5434a; --brand-hover: #f05a60; --brand-soft: #2b1719;
+    --muted: #9aa1ad; --rule: #2a2e37; --brand: #e5434a; --brand-hover: #f05a60; --brand-soft: #2b1719; --brand-fill: #c8282f; --band: #8f1a20; --band-shade: #4a0a0e;
     --dark: #0a0b0e; --dark-2: #15171c; --tasaki: #4fb6e3; --img: #e4e8ee;
     --logo-mark: url(#airgo-gold); --logo-badge: #ffffff; --logo-badge-text: #a51f24;
     color-scheme: dark;
@@ -41,7 +44,7 @@
 }
 :root[data-theme="dark"] {
   --page: #0f1115; --surface: #161920; --card: #1a1d24; --ink: #e6e8ec; --heading: #f4f5f7;
-  --muted: #9aa1ad; --rule: #2a2e37; --brand: #e5434a; --brand-hover: #f05a60; --brand-soft: #2b1719;
+  --muted: #9aa1ad; --rule: #2a2e37; --brand: #e5434a; --brand-hover: #f05a60; --brand-soft: #2b1719; --brand-fill: #c8282f; --band: #8f1a20; --band-shade: #4a0a0e;
   --dark: #0a0b0e; --dark-2: #15171c; --tasaki: #4fb6e3; --img: #e4e8ee;
   --logo-mark: url(#airgo-gold); --logo-badge: #ffffff; --logo-badge-text: #a51f24;
   color-scheme: dark;
@@ -61,6 +64,7 @@
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-brand-soft: var(--brand-soft);
+  --color-brand-fill: var(--brand-fill);
   --color-dark: var(--dark);
   --color-dark-2: var(--dark-2);
   --color-gold: var(--gold);
@@ -87,7 +91,7 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
      on top, because clip-path would cut a normal border off the slanted sides. */
   .btn { --slant: 12px; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1.7rem; font-weight: 600; clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); transition: background-color .15s, color .15s, transform .15s; }
   .btn:hover { transform: translateX(2px); }
-  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary { background: var(--brand-fill); color: #fff; }
   .btn-primary:hover { background: var(--brand-hover); }
   .btn-line { background: var(--line); color: #fff; }
   .btn-line:hover { background: #05a948; }
@@ -102,7 +106,7 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
   .btn-dark:hover { background: #000; }
 
   /* Section labels: a slanted badge, like PRO-TECH. */
-  .eyebrow { --slant: 8px; display: inline-block; padding: .3rem 1.15rem; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; background: var(--brand); color: #fff; clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+  .eyebrow { --slant: 8px; display: inline-block; padding: .3rem 1.15rem; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; background: var(--brand-fill); color: #fff; clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
   .eyebrow-light { background: #fff; color: var(--brand-deep); }
   .eyebrow-gold { background: var(--gold-grad); color: #17191e; }
   /* metallic gold text; a little end padding keeps the italic overhang inside the clip */
@@ -121,9 +125,11 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
     background: linear-gradient(to top right, transparent calc(50% - 1px), var(--cut-line) calc(50% - 1px) calc(50% + .5px), transparent calc(50% + .5px)) top right / var(--cut) var(--cut) no-repeat,
                 linear-gradient(to top right, transparent calc(50% - .5px), var(--cut-line) calc(50% - .5px) calc(50% + 1px), transparent calc(50% + 1px)) bottom left / var(--cut) var(--cut) no-repeat; }
   /* Red brand band with a slanted bottom edge (home hero, page headers). */
-  .band-red { position: relative; overflow: hidden; background: var(--brand); color: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--band-cut, 48px)), 0 100%); }
-  .band-red::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 38%; background: #8e1a1f; opacity: .5; clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); pointer-events: none; }
+  .band-red { position: relative; overflow: hidden; background: var(--band); color: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--band-cut, 48px)), 0 100%); }
+  .band-red::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 38%; background: var(--band-shade); opacity: .5; clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); pointer-events: none; }
   @media (max-width: 767px) { .band-red { --band-cut: 28px; } .band-red::after { width: 55%; } }
+  .slab { background: #fff; }
+  .slab::before { content: none; }
   .prose-th p { line-height: 1.85; }
 }
 
@@ -158,3 +164,13 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
   :root:not([data-theme="light"]) .logo-tile { background: radial-gradient(120% 120% at 50% 0%, #262b33 0%, #1a1d24 70%); }
 }
 :root[data-theme="dark"] .logo-tile { background: radial-gradient(120% 120% at 50% 0%, #262b33 0%, #1a1d24 70%); }
+
+/* Dark theme, design D at night: deep crimson band, graphite product slab framed in gold. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .slab { background: var(--gold-grad); }
+  :root:not([data-theme="light"]) .slab::before { content: ""; position: absolute; inset: 2px; clip-path: inherit; background: radial-gradient(80% 70% at 50% 55%, #3c424d 0%, #262a32 50%, #1a1d23 100%); }
+  :root:not([data-theme="light"]) .band-red { background: linear-gradient(115deg, #a01d23 0%, var(--band) 55%, #6f1418 100%); }
+}
+:root[data-theme="dark"] .slab { background: var(--gold-grad); }
+:root[data-theme="dark"] .slab::before { content: ""; position: absolute; inset: 2px; clip-path: inherit; background: radial-gradient(80% 70% at 50% 55%, #3c424d 0%, #262a32 50%, #1a1d23 100%); }
+:root[data-theme="dark"] .band-red { background: linear-gradient(115deg, #a01d23 0%, var(--band) 55%, #6f1418 100%); }

@@ -56,7 +56,7 @@ export function CompareTable({ items, lang, t }: { items: CompareItem[]; lang: '
                   return (
                     <tr key={sec.title + row.label} className={bg}>
                       <th scope="row" className={`sticky left-0 z-10 border-r border-rule px-3 py-2.5 text-left text-xs font-medium md:px-4 md:text-sm ${diff ? 'text-heading' : 'text-muted'} ${bg}`}>
-                        {diff && <span className="mr-1.5 inline-block size-1.5 rounded-full bg-brand align-middle" aria-hidden />}{row.label}
+                        {diff && <span className="mr-1.5 inline-block size-1.5 rounded-full bg-brand-fill align-middle" aria-hidden />}{row.label}
                       </th>
                       {specs.map((s, n) => (
                         <td key={n} className={`px-3 py-2.5 text-center text-[13px] ${diff ? 'font-semibold text-heading' : 'text-ink'}`}>{row.render(s)}</td>

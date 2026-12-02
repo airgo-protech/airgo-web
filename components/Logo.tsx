@@ -36,8 +36,8 @@ export function Logo({ className = '', title = 'Airgo Pro-Tech' }: { className?:
       {/* metallic gold for --logo-mark: url(#airgo-gold) on dark/red backgrounds (globals.css) */}
       <defs>
         <linearGradient id="airgo-gold" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="790" y2="270">
-          <stop offset="0" stopColor="#fff4c8" /><stop offset=".25" stopColor="#f1d27e" /><stop offset=".5" stopColor="#dcae4c" />
-          <stop offset=".72" stopColor="#f7e09a" /><stop offset="1" stopColor="#e4bb5c" />
+          <stop offset="0" stopColor="#fffaf0" /><stop offset=".25" stopColor="#f7e6b0" /><stop offset=".5" stopColor="#ecce86" />
+          <stop offset=".72" stopColor="#fdf1cc" /><stop offset="1" stopColor="#f1d999" />
         </linearGradient>
       </defs>
       <title>{title}</title>

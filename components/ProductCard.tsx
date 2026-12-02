@@ -26,7 +26,7 @@ export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu
         <p className="text-sm text-muted">{name}</p>
         <p className="mt-auto pt-2 text-sm font-medium text-ink">{btuRange(btu)}</p>
       </div>
-      <span aria-hidden className="absolute bottom-0 left-0 h-1.5 w-[calc(100%-18px)] bg-brand [clip-path:polygon(0_0,100%_0,calc(100%-6px)_100%,0_100%)]" />
+      <span aria-hidden className="absolute bottom-0 left-0 h-1.5 w-[calc(100%-18px)] bg-brand-fill [clip-path:polygon(0_0,100%_0,calc(100%-6px)_100%,0_100%)]" />
     </Link>
     </div>
   )
