@@ -82,8 +82,8 @@ export default async function ArticlePage({ params }: PageProps<'/[lang]/article
           <ul className="mt-4 grid gap-4 sm:grid-cols-3">
             {more.map((m) => (
               <li key={m.slug}>
-                <Link href={href(lang, `/articles/${m.slug}`)} className="group block overflow-hidden rounded-2xl border border-rule bg-card hover:shadow-md">
-                  {m.cover ? <CoverImage src={m.cover} alt="" sizes="240px" className="aspect-[4/3]" /> : <div className="aspect-[4/3] bg-surface" />}
+                <Link href={href(lang, `/articles/${m.slug}`)} className="cut group block overflow-hidden border border-rule bg-card hover:border-brand">
+                  {m.cover ? <CoverImage src={m.cover} alt="" sizes="240px" /> : <div className="aspect-square bg-surface" />}
                   <p className="line-clamp-2 p-3 text-sm font-semibold text-heading group-hover:text-brand">{m.title}</p>
                 </Link>
               </li>

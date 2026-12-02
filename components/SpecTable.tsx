@@ -94,7 +94,7 @@ export function SpecTable({ specs, lang, title, note }: { specs: PublicSpec[]; l
                       <th scope="row" className={`sticky left-0 z-10 border-r border-rule px-3 py-2.5 text-left text-xs font-medium text-muted md:px-4 md:text-sm ${bg}`}>{row.label}</th>
                       {specs.map((s) => (
                         <td key={s.id} data-btu={s.btu}
-                          className={`max-w-[200px] px-3 py-2.5 text-center text-[13px] transition-colors ${on(s) ? 'bg-brand-soft font-semibold text-heading' : 'text-ink'}`}>
+                          className={`max-w-[200px] px-3 py-2.5 text-center text-[13px] transition-colors ${on(s) ? 'bg-brand-soft font-semibold text-heading shadow-[inset_2px_0_0_var(--brand-fill),inset_-2px_0_0_var(--brand-fill)]' : 'text-ink'}`}>
                           {row.render(s)}
                         </td>
                       ))}
