@@ -1,0 +1,177 @@
+{
+ "types": [],
+ "products": [
+  {
+   "slug": "lg-saq",
+   "model": "SAQ",
+   "type": "wall-mounted",
+   "nameTh": "DUALCOOL AI Air SAQ",
+   "nameEn": "DUALCOOL AI Air SAQ",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ LG DUALCOOL รุ่นประหยัดไฟสูง ฉลากเบอร์ 5 สูงสุด 5 ดาว ระบบ AI Air ปรับความเย็นอัตโนมัติ Soft Air ลมนุ่ม บานสวิงคู่ Jet Mode เย็นเร็ว ไอออนไนเซอร์ ควบคุมความชื้น และควบคุมผ่านแอป ThinQ",
+   "btu": [
+    9200,
+    12000,
+    18084,
+    24225
+   ],
+   "images": [
+    "/brands/lg/saq-0.webp",
+    "/brands/lg/saq-1.webp",
+    "/brands/lg/saq-2.webp"
+   ],
+   "source": "https://www.lg.com/th/ (รุ่น SAQ11A, SAQ13A, SAQ18B, SAQ24B)"
+  },
+  {
+   "slug": "lg-seq",
+   "model": "SEQ",
+   "type": "wall-mounted",
+   "nameTh": "DUALCOOL AI Air SEQ",
+   "nameEn": "DUALCOOL AI Air SEQ",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ LG DUALCOOL ระบบ AI Air ปรับความเย็นอัตโนมัติ Soft Air ลมนุ่ม ไอออนไนเซอร์ เซ็นเซอร์และควบคุมความชื้น ดูการใช้พลังงานและควบคุมผ่านแอป ThinQ ฉลากประหยัดไฟเบอร์ 5",
+   "btu": [
+    9212,
+    12283,
+    18084,
+    22178
+   ],
+   "images": [
+    "/brands/lg/seq-0.webp",
+    "/brands/lg/seq-1.webp",
+    "/brands/lg/seq-2.webp",
+    "/brands/lg/seq-3.webp",
+    "/brands/lg/seq-4.webp"
+   ],
+   "source": "https://www.lg.com/th/ (รุ่น SEQ11B, SEQ13B, SEQ18B, SEQ24B)"
+  },
+  {
+   "slug": "lg-siq",
+   "model": "SIQ",
+   "type": "wall-mounted",
+   "nameTh": "DUALCOOL AI Air SIQ",
+   "nameEn": "DUALCOOL AI Air SIQ",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ LG DUALCOOL ระบบ AI Air และ Soft Air ไอออนไนเซอร์ช่วยฟอกอากาศ โหมดหลับลึก ควบคุมความชื้น และควบคุมผ่านแอป ThinQ ฉลากประหยัดไฟเบอร์ 5",
+   "btu": [
+    9212,
+    18084
+   ],
+   "images": [
+    "/brands/lg/siq-0.webp",
+    "/brands/lg/siq-1.webp",
+    "/brands/lg/siq-2.webp",
+    "/brands/lg/siq-3.webp",
+    "/brands/lg/siq-4.webp",
+    "/brands/lg/siq-5.webp",
+    "/brands/lg/siq-6.webp",
+    "/brands/lg/siq-7.webp"
+   ],
+   "source": "https://www.lg.com/th/ (รุ่น SIQ11B, SIQ18B)"
+  },
+  {
+   "slug": "lg-scq",
+   "model": "SCQ",
+   "type": "wall-mounted",
+   "nameTh": "DUALCOOL AI Air SCQ",
+   "nameEn": "DUALCOOL AI Air SCQ",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ LG DUALCOOL ฉลากเบอร์ 5 สูงสุด 3 ดาว ระบบ AI Air Soft Air Jet Mode เย็นเร็ว ไอออนไนเซอร์ ควบคุมความชื้น สั่งงานผ่านแอป ThinQ และผู้ช่วยเสียง",
+   "btu": [
+    9200,
+    12000,
+    22000
+   ],
+   "images": [
+    "/brands/lg/scq-0.webp",
+    "/brands/lg/scq-1.webp",
+    "/brands/lg/scq-2.webp",
+    "/brands/lg/scq-3.webp"
+   ],
+   "source": "https://www.lg.com/th/ (รุ่น SCQ11A, SCQ13A, SCQ24A)"
+  },
+  {
+   "slug": "lg-art",
+   "model": "ARTCOOL",
+   "type": "wall-mounted",
+   "nameTh": "ARTCOOL (สีดำ)",
+   "nameEn": "ARTCOOL (Black)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ LG ARTCOOL ดีไซน์สีดำ ฉลากเบอร์ 5 ระดับ 3 ดาว ระบบ AI Air Soft Air บานสวิงคู่ ไอออนไนเซอร์ โหมดหลับลึก ควบคุมความชื้น และควบคุมผ่านแอป ThinQ",
+   "btu": [
+    12000,
+    18000
+   ],
+   "images": [
+    "/brands/lg/art-0.webp",
+    "/brands/lg/art-1.webp",
+    "/brands/lg/art-2.webp",
+    "/brands/lg/art-3.webp",
+    "/brands/lg/art-4.webp"
+   ],
+   "source": "https://www.lg.com/th/ (รุ่น ART13A, ART18A)"
+  },
+  {
+   "slug": "lg-ixy",
+   "model": "IXY",
+   "type": "wall-mounted",
+   "nameTh": "DUALCOOL IXY",
+   "nameEn": "DUALCOOL IXY",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ LG DUALCOOL Jet Mode เย็นเร็ว ไอออนไนเซอร์ แผ่นกรองฝุ่นละเอียด ควบคุมผ่านแอป ThinQ และผู้ช่วยเสียง ดูการใช้พลังงานได้ในแอป",
+   "btu": [
+    9212,
+    12283,
+    18084,
+    21154
+   ],
+   "images": [
+    "/brands/lg/ixy-0.webp"
+   ],
+   "source": "https://www.lg.com/th/ (รุ่น IXY11A, IXY13A, IXY18A, IXY24A)"
+  },
+  {
+   "slug": "lg-ivy",
+   "model": "IVY",
+   "type": "wall-mounted",
+   "nameTh": "DUALCOOL IVY",
+   "nameEn": "DUALCOOL IVY",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ LG DUALCOOL รุ่นคุ้มค่า ลมนุ่ม Comfort Air แผ่นกรองฝุ่นละเอียด ไล่ความชื้นในคอยล์เย็นอัตโนมัติ และควบคุมพลังงานอัจฉริยะ",
+   "btu": [
+    9212,
+    12283,
+    18084,
+    21154
+   ],
+   "images": [
+    "/brands/lg/ivy-0.webp"
+   ],
+   "source": "https://www.lg.com/th/ (รุ่น IVY11A, IVY13A, IVY18A, IVY24A)"
+  },
+  {
+   "slug": "lg-s3q-sj",
+   "model": "S3-Q SJ",
+   "type": "wall-mounted",
+   "nameTh": "อินเวอร์เตอร์ S3-Q SJ",
+   "nameEn": "Inverter S3-Q SJ",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ LG รุ่นเริ่มต้นปี 2026 ลมนุ่ม Comfort Air ไล่ความชื้นในคอยล์เย็นอัตโนมัติ ควบคุมพลังงานอัจฉริยะ เริ่มทำงานต่ออัตโนมัติหลังไฟดับ",
+   "btu": [
+    8871,
+    11942,
+    18084,
+    23885
+   ],
+   "images": [
+    "/brands/lg/s3q-sj-0.webp",
+    "/brands/lg/s3q-sj-1.webp",
+    "/brands/lg/s3q-sj-2.webp",
+    "/brands/lg/s3q-sj-3.webp",
+    "/brands/lg/s3q-sj-4.webp",
+    "/brands/lg/s3q-sj-5.webp"
+   ],
+   "source": "https://www.lg.com/th/ (รุ่น S3-Q09SJ310, S3-Q12SJ310, S3-Q18SJ510, S3-Q24SJ610)"
+  }
+ ]
+}
