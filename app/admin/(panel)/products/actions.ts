@@ -2,6 +2,7 @@
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/db'
 import { requireAdmin } from '@/lib/auth'
+import { audit } from '@/lib/audit'
 import { revalidatePublic } from '@/lib/revalidate'
 import { safeReturn } from '@/lib/safeReturn'
 import { parseSpecValue, SPEC_FIELDS } from '@/lib/specFields'
@@ -19,7 +20,7 @@ const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
 const isSynced = async (slug: string) => slug in (tasakiSpecs as Record<string, unknown>)
 
 export async function saveProduct(id: string | null, _: ProductState, f: FormData): Promise<ProductState> {
-  await requireAdmin()
+  const me = await requireAdmin()
   const nameTh = s(f, 'nameTh', 200)
   const model = s(f, 'model', 80)
   if (!nameTh) return { error: 'กรุณากรอกชื่อสินค้า' }
@@ -83,5 +84,6 @@ export async function saveProduct(id: string | null, _: ProductState, f: FormDat
   ])
   revalidatePublic()
   const saved = await prisma.product.findUnique({ where: { id: productId! }, select: { slug: true } })
+  await audit(me, id ? 'update' : 'create', 'product', productId!, `${nameTh}${model ? ` (${model})` : ''}`)
   redirect(safeReturn(f.get('return')) ?? `/products/${saved?.slug ?? ''}`)
 }

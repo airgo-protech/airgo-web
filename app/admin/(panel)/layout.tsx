@@ -12,8 +12,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         { href: '/admin/leads', label: 'ลูกค้า (Leads)' },
         { href: '/admin/analytics', label: 'สถิติเว็บ' },
         { href: '/admin/users', label: 'ผู้ใช้' },
+        { href: '/admin/audit', label: 'ประวัติการแก้ไข' },
       ]
-    : []
+    : [{ href: '/projects', label: 'ผลงาน (แก้บนหน้าเว็บ)' }] // assistants edit projects from the public page
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[230px_1fr]">
       <aside className="border-b border-rule bg-white md:sticky md:top-0 md:h-dvh md:border-b-0 md:border-r">

@@ -28,12 +28,36 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
   const only = typeof sp.ch === 'string' && sp.ch in CHANNEL_LABELS ? sp.ch : ''
   const since = new Date(Date.now() - d * 86400_000)
   const W = Prisma.sql`"createdAt" >= ${since}`
-
-  const [kpi, daily, channels, aiSources, aiPages, pages, clicks, campaigns, sessions, bots, botDaily, botPages, leads] = await Promise.all([
-    prisma.$queryRaw<Row[]>`SELECT COUNT(DISTINCT "visitorId") FILTER (WHERE type='pageview') visitors, COUNT(DISTINCT "sessionId") sessions,
+  const prevSince = new Date(since.getTime() - d * 86400_000)
+  const kpiSql = (where: Prisma.Sql) => prisma.$queryRaw<Row[]>`SELECT COUNT(DISTINCT "visitorId") FILTER (WHERE type='pageview') visitors, COUNT(DISTINCT "sessionId") sessions,
       COUNT(*) FILTER (WHERE type='pageview') pageviews, COUNT(*) FILTER (WHERE type='click' AND target ~* '^line') line, COUNT(*) FILTER (WHERE type='click' AND target ~* '^call') calls,
       COUNT(*) FILTER (WHERE type='lead') leads, COUNT(DISTINCT "sessionId") FILTER (WHERE ${CONTACT}) contacted, COUNT(DISTINCT "sessionId") FILTER (WHERE channel='ai') ai
-      FROM "AnalyticsEvent" WHERE ${W}`,
+      FROM "AnalyticsEvent" WHERE ${where}`
+
+  const [prevKpi, funnel, productRows, monthly] = await Promise.all([
+    kpiSql(Prisma.sql`"createdAt" >= ${prevSince} AND "createdAt" < ${since}`),
+    // sales funnel per channel, from the leads themselves (status set by the team in Leads)
+    prisma.$queryRaw<Row[]>`SELECT channel, COUNT(*) leads, COUNT(*) FILTER (WHERE status <> 'new') worked, COUNT(*) FILTER (WHERE status IN ('quoted','won')) quoted,
+      COUNT(*) FILTER (WHERE status = 'won') won, COALESCE(SUM("dealValue") FILTER (WHERE status = 'won'), 0) revenue
+      FROM "Lead" WHERE ${W} GROUP BY 1 ORDER BY 2 DESC`,
+    // products: page views, times added to a comparison, quote requests
+    prisma.$queryRaw<Row[]>`WITH v AS (SELECT regexp_replace(path, '^(/en)?/products/', '') slug, COUNT(*) pv, COUNT(DISTINCT "visitorId") visitors
+        FROM "AnalyticsEvent" WHERE ${W} AND type='pageview' AND path ~ '^(/en)?/products/[^/]+$' GROUP BY 1),
+      c AS (SELECT target slug, COUNT(*) compares FROM "AnalyticsEvent" WHERE ${W} AND type='compare' GROUP BY 1),
+      l AS (SELECT "productSlug" slug, COUNT(*) leads FROM "Lead" WHERE ${W} AND "productSlug" <> '' GROUP BY 1)
+      SELECT slug, p."nameTh" name, p.model, COALESCE(v.pv, 0) pv, COALESCE(v.visitors, 0) visitors, COALESCE(c.compares, 0) compares, COALESCE(l.leads, 0) leads
+      FROM v FULL JOIN c USING (slug) FULL JOIN l USING (slug) LEFT JOIN "Product" p USING (slug)
+      ORDER BY 4 DESC, 6 DESC, 7 DESC LIMIT 20`,
+    // long-term trend from the daily rollup (kept after raw events are deleted) + won deals
+    prisma.$queryRaw<Row[]>`WITH a AS (SELECT date_trunc('month', date)::date m, SUM(sessions) sessions, SUM(pageviews) pv, SUM(contacts) contacts, SUM(leads) leads
+        FROM "AnalyticsDaily" WHERE date >= (date_trunc('month', now()) - interval '11 months') GROUP BY 1),
+      w AS (SELECT date_trunc('month', ("wonAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Bangkok')::date m, COUNT(*) won, COALESCE(SUM("dealValue"), 0) revenue
+        FROM "Lead" WHERE status = 'won' AND "wonAt" >= (date_trunc('month', now()) - interval '11 months') GROUP BY 1)
+      SELECT m, a.sessions, a.pv, a.contacts, a.leads, w.won, w.revenue FROM a FULL JOIN w USING (m) ORDER BY m DESC`,
+  ])
+
+  const [kpi, daily, channels, aiSources, aiPages, pages, clicks, campaigns, sessions, bots, botDaily, botPages, leads] = await Promise.all([
+    kpiSql(W),
     prisma.$queryRaw<Row[]>`SELECT ${DAY} d, COUNT(DISTINCT "visitorId") FILTER (WHERE channel='ai') ai, COUNT(DISTINCT "visitorId") FILTER (WHERE channel<>'ai') other
       FROM "AnalyticsEvent" WHERE ${W} AND type='pageview' GROUP BY 1 ORDER BY 1`,
     prisma.$queryRaw<Row[]>`SELECT channel, COUNT(DISTINCT "sessionId") sessions, COUNT(*) FILTER (WHERE type='pageview') pv,
@@ -63,8 +87,15 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
       FROM "AnalyticsEvent" e LEFT JOIN "Lead" l ON e.href = 'lead:' || l.id WHERE e."createdAt" >= ${since} AND e.type='lead' ORDER BY e.id DESC LIMIT 15`,
   ])
 
-  const k = kpi[0] ?? {}
+  const k = kpi[0] ?? {}, pk = prevKpi[0] ?? {}
   const sessionsTotal = num(k.sessions)
+  /** change vs the previous period of the same length */
+  const delta = (cur: number, prev: number) => {
+    if (!prev) return cur ? { text: 'ใหม่', up: true } : null
+    const ch = ((cur - prev) / prev) * 100
+    return { text: `${ch >= 0 ? '▲' : '▼'} ${Math.abs(ch).toFixed(0)}%`, up: ch >= 0 }
+  }
+  const rate = (a: unknown, b: unknown) => (num(b) ? num(a) / num(b) : 0)
   // daily series with empty days filled in (Bangkok dates)
   const byDay = new Map(daily.map((r) => [new Date(r.d as Date).toISOString().slice(0, 10), r]))
   const days = Array.from({ length: d }, (_, i) => {
@@ -100,18 +131,20 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
 
       {/* KPI tiles */}
       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-        {[
-          ['ผู้เข้าชม', fmt(num(k.visitors)), `${fmt(sessionsTotal)} ครั้งที่เข้า`],
-          ['หน้าที่เปิด', fmt(num(k.pageviews)), sessionsTotal ? `${(num(k.pageviews) / sessionsTotal).toFixed(1)} หน้า/ครั้ง` : ''],
-          ['มาจาก AI search', fmt(num(k.ai)), `${pct(num(k.ai), sessionsTotal)} ของการเข้าชม`],
-          ['กด LINE / โทร', `${fmt(num(k.line))} / ${fmt(num(k.calls))}`, 'ครั้ง'],
-          ['ส่งฟอร์มขอราคา', fmt(num(k.leads)), 'leads'],
-          ['อัตราการติดต่อ', pct(num(k.contacted), sessionsTotal), `${fmt(num(k.contacted))} ครั้งที่เข้า มีการติดต่อ`],
-        ].map(([label, value, sub]) => (
+        {([
+          ['ผู้เข้าชม', fmt(num(k.visitors)), `${fmt(sessionsTotal)} ครั้งที่เข้า`, delta(num(k.visitors), num(pk.visitors))],
+          ['หน้าที่เปิด', fmt(num(k.pageviews)), sessionsTotal ? `${(num(k.pageviews) / sessionsTotal).toFixed(1)} หน้า/ครั้ง` : '', delta(num(k.pageviews), num(pk.pageviews))],
+          ['มาจาก AI search', fmt(num(k.ai)), `${pct(num(k.ai), sessionsTotal)} ของการเข้าชม`, delta(num(k.ai), num(pk.ai))],
+          ['กด LINE / โทร', `${fmt(num(k.line))} / ${fmt(num(k.calls))}`, 'ครั้ง', delta(num(k.line) + num(k.calls), num(pk.line) + num(pk.calls))],
+          ['ส่งฟอร์มขอราคา', fmt(num(k.leads)), 'leads', delta(num(k.leads), num(pk.leads))],
+          ['อัตราการติดต่อ', pct(num(k.contacted), sessionsTotal), `${fmt(num(k.contacted))} ครั้งที่เข้า มีการติดต่อ`,
+            num(pk.sessions) ? delta(rate(k.contacted, k.sessions), rate(pk.contacted, pk.sessions)) : null],
+        ] as const).map(([label, value, sub, dl]) => (
           <div key={label} className={card}>
             <p className="text-xs text-muted">{label}</p>
             <p className="mt-1 text-2xl font-bold text-heading tabular-nums">{value}</p>
             {sub && <p className="mt-0.5 text-xs text-muted">{sub}</p>}
+            {dl && <p className={`mt-1 text-xs font-semibold ${dl.up ? 'text-emerald-700' : 'text-brand'}`} title={`เทียบกับ ${d} วันก่อนหน้า`}>{dl.text} <span className="font-normal text-muted">vs {d} วันก่อน</span></p>}
           </div>
         ))}
       </div>
@@ -120,6 +153,48 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
       <section className={`${card} mt-4`}>
         <h2 className="font-semibold text-heading">ผู้เข้าชมรายวัน</h2>
         <DailyChart days={days} />
+      </section>
+
+      <section className={`${card} mt-4`}>
+        <h2 className="font-semibold text-heading">จากฟอร์มถึงยอดขาย แยกตามช่องทาง</h2>
+        <p className="mt-1 text-xs text-muted">นับ leads ที่เข้ามาในช่วงนี้ ตามสถานะที่ทีมขายอัปเดตในหน้า Leads · มูลค่าจากช่อง "มูลค่าดีล"</p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[640px] text-sm">
+            <thead><tr className="border-b border-rule"><th className={th}>ช่องทาง</th><th className={`${th} text-right`}>ฟอร์ม</th><th className={`${th} text-right`}>ติดต่อแล้ว</th><th className={`${th} text-right`}>ส่งใบเสนอราคา</th><th className={`${th} text-right`}>ปิดการขาย</th><th className={`${th} text-right`}>ยอดขาย (บาท)</th></tr></thead>
+            <tbody>
+              {funnel.length === 0 && <tr><td colSpan={6} className="py-4 text-muted">ยังไม่มีฟอร์มในช่วงนี้</td></tr>}
+              {funnel.map((r) => (
+                <tr key={String(r.channel)} className="border-b border-rule/60">
+                  <td className={`${td} font-medium text-heading`}>{r.channel ? ch(String(r.channel)) : 'ไม่ทราบ'}</td>
+                  <td className={tdn}>{fmt(num(r.leads))}</td>
+                  <td className={tdn}>{fmt(num(r.worked))} <span className="text-xs text-muted">({pct(num(r.worked), num(r.leads))})</span></td>
+                  <td className={tdn}>{fmt(num(r.quoted))} <span className="text-xs text-muted">({pct(num(r.quoted), num(r.leads))})</span></td>
+                  <td className={`${tdn} font-semibold text-heading`}>{fmt(num(r.won))} <span className="text-xs font-normal text-muted">({pct(num(r.won), num(r.leads))})</span></td>
+                  <td className={tdn}>{num(r.revenue) ? fmt(num(r.revenue)) : '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className={`${card} mt-4`}>
+        <h2 className="font-semibold text-heading">สินค้าที่คนสนใจ</h2>
+        <p className="mt-1 text-xs text-muted">เปิดดูหน้าสินค้า · ถูกเลือกเข้าหน้าเปรียบเทียบ · ส่งฟอร์มขอราคารุ่นนั้น</p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-sm">
+            <thead><tr className="border-b border-rule"><th className={th}>รุ่น</th><th className={`${th} text-right`}>เปิดดู</th><th className={`${th} text-right`}>คน</th><th className={`${th} text-right`}>เปรียบเทียบ</th><th className={`${th} text-right`}>ขอราคา</th></tr></thead>
+            <tbody>
+              {productRows.length === 0 && <tr><td colSpan={5} className="py-4 text-muted">ยังไม่มีข้อมูล</td></tr>}
+              {productRows.map((r) => (
+                <tr key={String(r.slug)} className="border-b border-rule/60">
+                  <td className={td}><Link href={`/products/${r.slug}`} target="_blank" className="font-medium text-heading hover:text-brand">{r.name ? String(r.name) : String(r.slug)}</Link>{r.model ? <span className="ml-1 text-xs text-muted">{String(r.model)}</span> : null}</td>
+                  <td className={tdn}>{fmt(num(r.pv))}</td><td className={tdn}>{fmt(num(r.visitors))}</td><td className={tdn}>{fmt(num(r.compares))}</td><td className={tdn}>{fmt(num(r.leads))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
@@ -281,6 +356,26 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className={`${card} mt-4`}>
+        <h2 className="font-semibold text-heading">รายเดือน (12 เดือนล่าสุด)</h2>
+        <p className="mt-1 text-xs text-muted">สรุปทุกคืนจากข้อมูลดิบ จึงยังดูย้อนหลังได้หลังข้อมูลดิบเก่ากว่า 180 วันถูกลบ · เดือนปัจจุบันนับถึงเมื่อวาน</p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-sm">
+            <thead><tr className="border-b border-rule"><th className={th}>เดือน</th><th className={`${th} text-right`}>ครั้งที่เข้า</th><th className={`${th} text-right`}>หน้า</th><th className={`${th} text-right`}>ติดต่อ</th><th className={`${th} text-right`}>ฟอร์ม</th><th className={`${th} text-right`}>ปิดการขาย</th><th className={`${th} text-right`}>ยอดขาย (บาท)</th></tr></thead>
+            <tbody>
+              {monthly.length === 0 && <tr><td colSpan={7} className="py-4 text-muted">ยังไม่มีข้อมูลสรุป (เริ่มสรุปคืนแรกหลังตั้ง CRON_SECRET)</td></tr>}
+              {monthly.map((r) => (
+                <tr key={String(r.m)} className="border-b border-rule/60">
+                  <td className={`${td} font-medium text-heading`}>{new Date(r.m as Date).toLocaleDateString('th-TH', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</td>
+                  <td className={tdn}>{fmt(num(r.sessions))}</td><td className={tdn}>{fmt(num(r.pv))}</td><td className={tdn}>{fmt(num(r.contacts))}</td><td className={tdn}>{fmt(num(r.leads))}</td>
+                  <td className={tdn}>{fmt(num(r.won))}</td><td className={tdn}>{num(r.revenue) ? fmt(num(r.revenue)) : '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="sessions" className={`${card} mt-4`}>

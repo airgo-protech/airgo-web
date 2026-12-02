@@ -45,6 +45,9 @@ export function analyticsIds(): { sid: string; vid: string } {
   try { return { sid: JSON.parse(store.get(SES) ?? '{}').id ?? '', vid: store.get(VID) ?? '' } } catch { return { sid: '', vid: '' } }
 }
 
+/** Send a custom event (e.g. 'compare') from a client component. */
+export const track = (type: string, data: Record<string, unknown> = {}) => send(type, data)
+
 function send(type: string, data: Record<string, unknown> = {}) {
   const s = session()
   const body = JSON.stringify({ type, vid: visitor(), sid: s.id, attr: s.attr, path: location.pathname, ...data })

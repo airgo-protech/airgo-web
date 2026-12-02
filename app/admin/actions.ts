@@ -1,6 +1,7 @@
 'use server'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/db'
+import { audit } from '@/lib/audit'
 import { clearFailedLogins, clientIp, createSession, destroySession, homeFor, isLockedOut, recordFailedLogin, verifyPassword } from '@/lib/auth'
 
 export type FormState = { error?: string; ok?: string }
@@ -24,6 +25,7 @@ export async function login(_: FormState, form: FormData): Promise<FormState> {
   await clearFailedLogins(email)
   await prisma.adminUser.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } })
   await createSession(user.id)
+  await audit(user, 'login', 'account', user.id, ip)
   redirect(homeFor(user.role))
 }
 

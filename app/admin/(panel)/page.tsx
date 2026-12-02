@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { prisma } from '@/lib/db'
 import { requireAdmin } from '@/lib/auth'
-import { LEAD_KINDS, LEAD_STATUSES, leadSource, statusColor } from '@/lib/leads'
+import { endOfBkkToday, LEAD_KINDS, LEAD_STATUSES, leadOrigin, OPEN_STATUSES, statusColor } from '@/lib/leads'
 
 export const metadata = { title: 'ภาพรวม' }
 
@@ -9,16 +9,17 @@ export default async function Dashboard() {
   await requireAdmin()
   const now = Date.now()
   const d7 = new Date(now - 7 * 86400_000), d30 = new Date(now - 30 * 86400_000)
-  const [newCount, week, month, byKind, recent, products, projects] = await Promise.all([
+  const [newCount, due, week, month, byKind, recent, products, projects] = await Promise.all([
     prisma.lead.count({ where: { status: 'new' } }),
+    prisma.lead.count({ where: { followUpAt: { lt: endOfBkkToday() }, status: { in: [...OPEN_STATUSES] } } }),
     prisma.lead.count({ where: { createdAt: { gte: d7 } } }),
-    prisma.lead.findMany({ where: { createdAt: { gte: d30 } }, select: { gclid: true, fbclid: true, utmSource: true, utmMedium: true } }),
+    prisma.lead.findMany({ where: { createdAt: { gte: d30 } }, select: { channel: true, source: true, gclid: true, fbclid: true, utmSource: true, utmMedium: true } }),
     prisma.lead.groupBy({ by: ['kind'], where: { createdAt: { gte: d30 } }, _count: true }),
     prisma.lead.findMany({ orderBy: { createdAt: 'desc' }, take: 6 }),
     prisma.product.count({ where: { hidden: false } }),
     prisma.project.count(),
   ])
-  const bySource = Object.entries(month.reduce<Record<string, number>>((a, l) => { const s = leadSource(l); a[s] = (a[s] ?? 0) + 1; return a }, {})).sort((a, b) => b[1] - a[1])
+  const bySource = Object.entries(month.reduce<Record<string, number>>((a, l) => { const s = leadOrigin(l); a[s] = (a[s] ?? 0) + 1; return a }, {})).sort((a, b) => b[1] - a[1])
   const card = 'rounded-2xl border border-rule bg-white p-5'
   return (
     <div className="max-w-6xl">
@@ -29,8 +30,9 @@ export default async function Dashboard() {
           <Link key={h} href={h} className="rounded-full bg-white px-3 py-1 font-semibold text-brand ring-1 ring-brand/30 hover:bg-brand hover:text-white">{l} →</Link>
         ))}
       </div>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <Link href="/admin/leads?status=new" className={`${card} hover:border-brand`}><p className="text-sm text-muted">ลูกค้าใหม่รอติดต่อ</p><p className="mt-1 text-3xl font-bold text-brand">{newCount}</p></Link>
+        <Link href="/admin/leads?due=1" className={`${card} hover:border-brand`}><p className="text-sm text-muted">ต้องติดตามวันนี้</p><p className={`mt-1 text-3xl font-bold ${due ? 'text-brand' : 'text-heading'}`}>{due}</p></Link>
         <div className={card}><p className="text-sm text-muted">Leads 7 วันล่าสุด</p><p className="mt-1 text-3xl font-bold text-heading">{week}</p></div>
         <div className={card}><p className="text-sm text-muted">Leads 30 วันล่าสุด</p><p className="mt-1 text-3xl font-bold text-heading">{month.length}</p></div>
         <div className={card}><p className="text-sm text-muted">สินค้า / ผลงานบนเว็บ</p><p className="mt-1 text-3xl font-bold text-heading">{products} / {projects}</p></div>

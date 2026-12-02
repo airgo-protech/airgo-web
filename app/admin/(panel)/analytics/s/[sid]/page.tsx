@@ -42,7 +42,7 @@ export default async function SessionPage({ params }: PageProps<'/admin/analytic
       {leads.map((l) => (
         <div key={l.id} className="mt-4 rounded-2xl border-2 border-brand bg-brand-soft p-4 text-sm">
           <b className="text-brand">ส่งฟอร์มขอราคา</b> · {l.name} · {l.phone} · {LEAD_KINDS[l.kind as keyof typeof LEAD_KINDS] ?? l.kind}
-          <Link href="/admin/leads" className="ml-2 font-semibold text-brand">ดูใน Leads →</Link>
+          <Link href={`/admin/leads?q=${encodeURIComponent(l.phone)}`} className="ml-2 font-semibold text-brand">ดูใน Leads →</Link>
         </div>
       ))}
 

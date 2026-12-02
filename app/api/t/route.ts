@@ -1,15 +1,19 @@
 import { prisma } from '@/lib/db'
 import { classify, looksAutomated, type Attribution } from '@/lib/analytics'
+import { ipOf, rateLimited } from '@/lib/rateLimit'
 
 // Collector for components/Analytics.tsx beacons. Drops bots (they're logged
 // separately in proxy.ts) and signed-in staff (admin cookie), clips every field.
-const TYPES = new Set(['pageview', 'click', 'engage'])
+const TYPES = new Set(['pageview', 'click', 'engage', 'compare'])
 const s = (v: unknown, max = 300) => (typeof v === 'string' ? v.slice(0, max) : '')
 const n = (v: unknown, max: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(max, Math.round(v))) : null)
 
 export async function POST(req: Request) {
   const ua = req.headers.get('user-agent')
   if (looksAutomated(ua) || /(^|;\s*)airgo_admin=/.test(req.headers.get('cookie') ?? '')) return new Response(null, { status: 204 })
+  // flood guard: a real visitor sends a few events a minute; drop anything far beyond that
+  const ip = ipOf(req.headers)
+  if (ip && rateLimited(`t:${ip}`, 120, 60_000)) return new Response(null, { status: 429 })
   const text = await req.text()
   if (text.length > 4000) return new Response(null, { status: 413 })
   let b: Record<string, unknown>

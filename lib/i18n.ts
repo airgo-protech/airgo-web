@@ -147,7 +147,7 @@ const th = {
     messagePh: 'เช่น ขนาดห้อง จำนวนห้อง วันที่ต้องการติดตั้ง เลข TOR/โครงการ',
     submit: 'ส่งขอใบเสนอราคา', sending: 'กำลังส่ง…', privacy: 'ข้อมูลของคุณใช้เพื่อติดต่อกลับเรื่องใบเสนอราคาเท่านั้น',
     doneTitle: 'ได้รับข้อมูลแล้ว ขอบคุณครับ', doneBody: 'ทีมขายจะติดต่อกลับภายในวันทำการ',
-    errors: { kind: 'กรุณาเลือกประเภทงาน', name: 'กรุณากรอกชื่อ', phone: 'กรุณากรอกเบอร์โทรให้ถูกต้อง' },
+    errors: { kind: 'กรุณาเลือกประเภทงาน', name: 'กรุณากรอกชื่อ', phone: 'กรุณากรอกเบอร์โทรให้ถูกต้อง', busy: 'ส่งข้อมูลบ่อยเกินไป กรุณารอสักครู่ หรือโทร/LINE หาเราโดยตรง' },
   },
   compare: {
     metaTitle: 'เปรียบเทียบแอร์ สเปก ค่าไฟ SEER ราคา',
@@ -291,7 +291,7 @@ const en: Dict = {
     messagePh: 'e.g. room size, number of rooms, preferred installation date, TOR/project number',
     submit: 'Request a quote', sending: 'Sending…', privacy: 'Your details are only used to reply to your quotation request.',
     doneTitle: 'Thank you, we have your request', doneBody: 'Our sales team will contact you within one business day.',
-    errors: { kind: 'Please choose a request type', name: 'Please enter your name', phone: 'Please enter a valid phone number' },
+    errors: { kind: 'Please choose a request type', name: 'Please enter your name', phone: 'Please enter a valid phone number', busy: 'Too many requests. Please wait a moment, or call / LINE us directly.' },
   },
   compare: {
     metaTitle: 'Compare Air Conditioners: Specs, SEER, Power, Price',

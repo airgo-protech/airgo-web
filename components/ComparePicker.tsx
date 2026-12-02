@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { BrandLogo } from './BrandLogo'
+import { track } from './Analytics'
 import { formatKey, MAX_COMPARE, type CompareKey } from '@/lib/compare'
 
 export type CatalogEntry = {
@@ -40,6 +41,7 @@ export function ComparePicker({ catalog, brands, selected, t }: { catalog: Catal
   }
   const set = (i: number, k: CompareKey | null) => {
     const n = [...slots]; n[i] = k
+    if (k) track('compare', { target: k.slug })
     setLocal({ key: n.map((x) => (x ? formatKey(x) : '')).join('|'), value: n })
     go(n)
   }

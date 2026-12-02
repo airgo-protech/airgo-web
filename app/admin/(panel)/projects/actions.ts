@@ -2,6 +2,7 @@
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/db'
 import { requireAdmin } from '@/lib/auth'
+import { audit } from '@/lib/audit'
 import { revalidatePublic } from '@/lib/revalidate'
 import { safeReturn } from '@/lib/safeReturn'
 import type { Sector } from '@/generated/prisma/enums'
@@ -20,7 +21,7 @@ async function uniqueSlug(base: string, exceptId?: string) {
 }
 
 export async function saveProject(id: string | null, _: ProjectState, f: FormData): Promise<ProjectState> {
-  await requireAdmin(['ADMIN', 'ASSISTANT'])
+  const me = await requireAdmin(['ADMIN', 'ASSISTANT'])
   const title = s(f, 'title', 200)
   if (!title) return { error: 'กรุณากรอกชื่อผลงาน' }
   const sector = s(f, 'sector') as Sector
@@ -36,18 +37,21 @@ export async function saveProject(id: string | null, _: ProjectState, f: FormDat
   let slug: string
   if (id) {
     slug = (await prisma.project.update({ where: { id }, data, select: { slug: true } })).slug
+    await audit(me, 'update', 'project', id, title)
   } else {
     slug = await uniqueSlug(slugify(data.titleEn || ''))
     const first = await prisma.project.findFirst({ orderBy: { sortOrder: 'asc' }, select: { sortOrder: true } })
-    await prisma.project.create({ data: { ...data, slug, sortOrder: (first?.sortOrder ?? 0) - 1 } }) // newest first
+    const created = await prisma.project.create({ data: { ...data, slug, sortOrder: (first?.sortOrder ?? 0) - 1 } }) // newest first
+    await audit(me, 'create', 'project', created.id, title)
   }
   revalidatePublic()
   redirect(safeReturn(f.get('return')) ?? `/projects#${slug}`)
 }
 
 export async function deleteProject(id: string, returnTo?: string) {
-  await requireAdmin(['ADMIN', 'ASSISTANT'])
-  await prisma.project.delete({ where: { id } })
+  const me = await requireAdmin(['ADMIN', 'ASSISTANT'])
+  const gone = await prisma.project.delete({ where: { id } })
+  await audit(me, 'delete', 'project', id, gone.title)
   revalidatePublic()
   redirect(safeReturn(returnTo?.split('#')[0]) ?? '/projects')
 }

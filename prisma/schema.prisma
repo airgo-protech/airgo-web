@@ -165,32 +165,60 @@ enum LeadKind {
 }
 
 model Lead {
-  id          String   @id @default(cuid())
-  createdAt   DateTime @default(now())
-  kind        LeadKind
-  name        String
-  phone       String
-  lineId      String   @default("")
-  email       String   @default("")
-  company     String   @default("")
-  province    String   @default("")
-  message     String   @default("")
-  productSlug String   @default("")
-  btu         Int?
-  quantity    Int?
+  id           String         @id @default(cuid())
+  createdAt    DateTime       @default(now())
+  kind         LeadKind
+  name         String
+  phone        String
+  lineId       String         @default("")
+  email        String         @default("")
+  company      String         @default("")
+  province     String         @default("")
+  message      String         @default("")
+  productSlug  String         @default("")
+  btu          Int?
+  quantity     Int?
   // ad attribution, captured from the landing URL
-  utmSource   String   @default("")
-  utmMedium   String   @default("")
-  utmCampaign String   @default("")
-  gclid       String   @default("")
-  fbclid      String   @default("")
-  landingPage String   @default("")
-  status      String   @default("new") // new | contacted | quoted | won | lost
-  note        String   @default("") // internal follow-up note (admin)
-  updatedAt   DateTime @default(now()) @updatedAt
+  utmSource    String         @default("")
+  utmMedium    String         @default("")
+  utmCampaign  String         @default("")
+  gclid        String         @default("")
+  fbclid       String         @default("")
+  landingPage  String         @default("")
+  status       String         @default("new") // new | contacted | quoted | won | lost
+  note         String         @default("") // legacy single note; new notes go to LeadActivity
+  updatedAt    DateTime       @default(now()) @updatedAt
+  // the visit that sent the form (AnalyticsEvent.sessionId) and its channel,
+  // copied onto the lead so reports survive analytics retention
+  sessionId    String         @default("")
+  channel      String         @default("")
+  source       String         @default("")
+  // sales follow-up
+  assignedToId String?
+  assignedTo   AdminUser?     @relation(fields: [assignedToId], references: [id], onDelete: SetNull)
+  followUpAt   DateTime?
+  dealValue    Int? // baht
+  wonAt        DateTime?
+  activities   LeadActivity[]
 
   @@index([createdAt])
   @@index([kind])
+  @@index([status])
+  @@index([followUpAt])
+  @@index([phone, createdAt])
+}
+
+// History of a lead: status changes, notes, assignment, follow-up dates.
+model LeadActivity {
+  id        String   @id @default(cuid())
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  userName  String   @default("") // who did it (kept as text if the user is deleted)
+  kind      String // status | note | assign | followup | value
+  text      String
+
+  @@index([leadId, createdAt])
 }
 
 // ─── Admin ──────────────────────────────────────────────────────────────────
@@ -210,6 +238,7 @@ model AdminUser {
   createdAt    DateTime       @default(now())
   lastLoginAt  DateTime?
   sessions     AdminSession[]
+  leads        Lead[]
 }
 
 // Server-side sessions: the cookie holds a random token, the DB stores only its
@@ -297,4 +326,35 @@ model BotHit {
 
   @@index([createdAt])
   @@index([bot, createdAt])
+}
+
+// Who changed what in the back office (products, brands, projects, articles,
+// users, sign-ins). Names are kept as text so the log outlives deleted rows.
+model AuditLog {
+  id        BigInt   @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  userId    String   @default("")
+  userName  String   @default("")
+  action    String // create | update | delete | login
+  entity    String // product | brand | project | article | user | account
+  entityId  String   @default("")
+  label     String   @default("") // human-readable name of the thing changed
+
+  @@index([createdAt])
+  @@index([entity, entityId])
+}
+
+// Daily rollup of AnalyticsEvent (filled by /api/cron/daily) so long-term
+// trends survive after raw events are deleted.
+model AnalyticsDaily {
+  date      DateTime @db.Date // Bangkok date
+  channel   String
+  source    String
+  visitors  Int
+  sessions  Int
+  pageviews Int
+  contacts  Int // sessions with a LINE / call click or a form
+  leads     Int
+
+  @@id([date, channel, source])
 }
