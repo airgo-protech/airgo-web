@@ -1,0 +1,379 @@
+{
+ "types": [],
+ "products": [
+  {
+   "slug": "samsung-ar80h",
+   "model": "AR80H",
+   "type": "wall-mounted",
+   "nameTh": "AI WindFree Pro (รุ่นปี 2026)",
+   "nameEn": "AI WindFree Pro (2026)",
+   "inverter": true,
+   "description": "แอร์ติดผนังรุ่นท็อปปี 2026 ฉลากประหยัดไฟเบอร์ 5 ระดับ 5 ดาว (SEER สูงสุด 25.3) เย็นแบบไร้ลมปะทะ WindFree ระบบ AI ปรับความเย็นอัตโนมัติ แผ่นกรอง 4-in-1 และแผ่นกรองทองแดงยับยั้งแบคทีเรีย Freeze Wash ล้างคอยล์ด้วยน้ำแข็ง ควบคุมผ่าน SmartThings",
+   "btu": [
+    10000,
+    12000,
+    18000,
+    21500
+   ],
+   "images": [
+    "/brands/samsung/ar80h-0.webp",
+    "/brands/samsung/ar80h-1.webp",
+    "/brands/samsung/ar80h-2.webp",
+    "/brands/samsung/ar80h-3.webp",
+    "/brands/samsung/ar80h-4.webp",
+    "/brands/samsung/ar80h-5.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar80h-ai-windfree-pro-f-ar70h09d1dwn/"
+  },
+  {
+   "slug": "samsung-ar60h",
+   "model": "AR60H",
+   "type": "wall-mounted",
+   "nameTh": "AI WindFree Eco (รุ่นปี 2026)",
+   "nameEn": "AI WindFree Eco (2026)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ปี 2026 ฉลากเบอร์ 5 ระดับ 1 ดาว ระบบ AI Auto Cooling และ AI Energy Mode ช่วยคุมค่าไฟ แผ่นกรองทองแดงยับยั้งแบคทีเรีย Freeze Wash และควบคุมผ่าน SmartThings",
+   "btu": [
+    9000,
+    12000,
+    18000,
+    21500
+   ],
+   "images": [
+    "/brands/samsung/ar60h-0.webp",
+    "/brands/samsung/ar60h-1.webp",
+    "/brands/samsung/ar60h-2.webp",
+    "/brands/samsung/ar60h-3.webp",
+    "/brands/samsung/ar60h-4.webp",
+    "/brands/samsung/ar60h-5.webp",
+    "/brands/samsung/ar60h-6.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar60h-ai-windfree-eco-f-ar60h09d1dwn/"
+  },
+  {
+   "slug": "samsung-ar50h",
+   "model": "AR50H",
+   "type": "wall-mounted",
+   "nameTh": "AI Inverter (รุ่นปี 2026)",
+   "nameEn": "AI Inverter (2026)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์ปี 2026 ฉลากเบอร์ 5 ระดับ 1 ดาว ระบบ AI ปรับความเย็นและโหมดประหยัดพลังงาน แผ่นกรองทองแดงยับยั้งแบคทีเรีย ควบคุมผ่าน SmartThings มีขนาดให้เลือก 5 ขนาด",
+   "btu": [
+    9000,
+    12000,
+    14500,
+    18000,
+    21500
+   ],
+   "images": [
+    "/brands/samsung/ar50h-0.webp",
+    "/brands/samsung/ar50h-1.webp",
+    "/brands/samsung/ar50h-2.webp",
+    "/brands/samsung/ar50h-3.webp",
+    "/brands/samsung/ar50h-4.webp",
+    "/brands/samsung/ar50h-5.webp",
+    "/brands/samsung/ar50h-6.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar50h-ai-inverter-f-ar50h09d1chn/"
+  },
+  {
+   "slug": "samsung-ar40h",
+   "model": "AR40H",
+   "type": "wall-mounted",
+   "nameTh": "Essential Inverter (รุ่นปี 2026)",
+   "nameEn": "Essential Inverter (2026)",
+   "inverter": true,
+   "description": "แอร์ติดผนังอินเวอร์เตอร์รุ่นคุ้มค่าปี 2026 เย็นเร็ว หมุนเวียนลมทั่วห้อง ฟังก์ชันพื้นฐานครบ ตั้งเวลา 24 ชั่วโมง และเริ่มทำงานต่ออัตโนมัติหลังไฟดับ",
+   "btu": [
+    8500,
+    11000,
+    17000,
+    22500
+   ],
+   "images": [
+    "/brands/samsung/ar40h-0.webp",
+    "/brands/samsung/ar40h-1.webp",
+    "/brands/samsung/ar40h-2.webp",
+    "/brands/samsung/ar40h-3.webp",
+    "/brands/samsung/ar40h-4.webp",
+    "/brands/samsung/ar40h-5.webp",
+    "/brands/samsung/ar40h-6.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar40h-essential-inverter-f-ar40h09d0amn/"
+  },
+  {
+   "slug": "samsung-ar80f",
+   "model": "AR80F",
+   "type": "wall-mounted",
+   "nameTh": "AI WindFree Premium Plus (รุ่นปี 2025)",
+   "nameEn": "AI WindFree Premium Plus (2025)",
+   "inverter": true,
+   "description": "แอร์ติดผนังพรีเมียมปี 2025 ฉลากเบอร์ 5 ระดับ 3 ดาว เย็นแบบไร้ลมปะทะ WindFree แผ่นกรอง PM1.0 เซนเซอร์จับความเคลื่อนไหว ระบบ AI ปรับความเย็น ทำความสะอาดตัวเอง และ Freeze Wash",
+   "btu": [
+    9000,
+    12000,
+    18000,
+    21500
+   ],
+   "images": [
+    "/brands/samsung/ar80f-0.webp",
+    "/brands/samsung/ar80f-1.webp",
+    "/brands/samsung/ar80f-2.webp",
+    "/brands/samsung/ar80f-3.webp",
+    "/brands/samsung/ar80f-4.webp",
+    "/brands/samsung/ar80f-5.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar80-daa-ai-windfree-premium-plus-f-ar80f09daawn/"
+  },
+  {
+   "slug": "samsung-ar70f-a",
+   "model": "AR70F-A",
+   "type": "wall-mounted",
+   "nameTh": "AI WindFree Premium Energy (รุ่นปี 2025)",
+   "nameEn": "AI WindFree Premium Energy (2025)",
+   "inverter": true,
+   "description": "แอร์ติดผนังปี 2025 เน้นประหยัดไฟสูงสุด ฉลากเบอร์ 5 ระดับ 5 ดาว (SEER 25.3) เย็นแบบ WindFree แผ่นกรอง 4-in-1 และทองแดง ระบบ AI ปรับความเย็น ทำความสะอาดตัวเอง และ Freeze Wash",
+   "btu": [
+    9000,
+    12000
+   ],
+   "images": [
+    "/brands/samsung/ar70f-a-0.webp",
+    "/brands/samsung/ar70f-a-1.webp",
+    "/brands/samsung/ar70f-a-2.webp",
+    "/brands/samsung/ar70f-a-3.webp",
+    "/brands/samsung/ar70f-a-4.webp",
+    "/brands/samsung/ar70f-a-5.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar70-d1a-ai-windfree-premium-energy-f-ar70f09d1awn/"
+  },
+  {
+   "slug": "samsung-ar70f-b",
+   "model": "AR70F-B",
+   "type": "wall-mounted",
+   "nameTh": "AI WindFree Energy (รุ่นปี 2025)",
+   "nameEn": "AI WindFree Energy (2025)",
+   "inverter": true,
+   "description": "แอร์ติดผนังปี 2025 ฉลากเบอร์ 5 ระดับ 3 ดาว (SEER 22) เย็นแบบ WindFree แผ่นกรอง 4-in-1 และทองแดง ระบบ AI ปรับความเย็น ทำความสะอาดตัวเอง Freeze Wash และควบคุมผ่าน SmartThings",
+   "btu": [
+    9000,
+    12000,
+    18000,
+    21500
+   ],
+   "images": [
+    "/brands/samsung/ar70f-b-0.webp",
+    "/brands/samsung/ar70f-b-1.webp",
+    "/brands/samsung/ar70f-b-2.webp",
+    "/brands/samsung/ar70f-b-3.webp",
+    "/brands/samsung/ar70f-b-4.webp",
+    "/brands/samsung/ar70f-b-5.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar70-d1b-ai-windfree-energy-f-ar70f09d1bwn/"
+  },
+  {
+   "slug": "samsung-ar70f-c",
+   "model": "AR70F-C",
+   "type": "wall-mounted",
+   "nameTh": "AI WindFree Copper (รุ่นปี 2025)",
+   "nameEn": "AI WindFree Copper (2025)",
+   "inverter": true,
+   "description": "แอร์ติดผนังปี 2025 เย็นแบบ WindFree แผ่นกรอง 4-in-1 และแผ่นกรองทองแดงยับยั้งแบคทีเรีย ระบบ AI ปรับความเย็น ทำความสะอาดตัวเอง และ Freeze Wash ฉลากประหยัดไฟเบอร์ 5",
+   "btu": [
+    9000,
+    12000,
+    18000,
+    21500
+   ],
+   "images": [
+    "/brands/samsung/ar70f-c-0.webp",
+    "/brands/samsung/ar70f-c-1.webp",
+    "/brands/samsung/ar70f-c-2.webp",
+    "/brands/samsung/ar70f-c-3.webp",
+    "/brands/samsung/ar70f-c-4.webp",
+    "/brands/samsung/ar70f-c-5.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar70-d1c-ai-windfree-copper-f-ar70f09d1cwn/"
+  },
+  {
+   "slug": "samsung-ar70f-d",
+   "model": "AR70F-D",
+   "type": "wall-mounted",
+   "nameTh": "AI WindFree (รุ่นปี 2025)",
+   "nameEn": "AI WindFree (2025)",
+   "inverter": true,
+   "description": "แอร์ติดผนังปี 2025 ฉลากเบอร์ 5 ระดับ 1 ดาว เย็นแบบ WindFree แผ่นกรอง 4-in-1 และทองแดง ระบบ AI ปรับความเย็น ทำความสะอาดตัวเอง Freeze Wash และควบคุมผ่าน SmartThings",
+   "btu": [
+    9000,
+    12000,
+    18000,
+    21500
+   ],
+   "images": [
+    "/brands/samsung/ar70f-d-0.webp",
+    "/brands/samsung/ar70f-d-1.webp",
+    "/brands/samsung/ar70f-d-2.webp",
+    "/brands/samsung/ar70f-d-3.webp",
+    "/brands/samsung/ar70f-d-4.webp",
+    "/brands/samsung/ar70f-d-5.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar70-d1d-ai-windfree-f-ar70f09d1dwn/"
+  },
+  {
+   "slug": "samsung-ar60f",
+   "model": "AR60F",
+   "type": "wall-mounted",
+   "nameTh": "AI WindFree Lite (รุ่นปี 2025)",
+   "nameEn": "AI WindFree Lite (2025)",
+   "inverter": true,
+   "description": "แอร์ติดผนัง WindFree รุ่นเริ่มต้นปี 2025 เย็นแบบไร้ลมปะทะ แผ่นกรองทองแดงยับยั้งแบคทีเรีย ระบบ AI ปรับความเย็น ทำความสะอาดตัวเอง และ Freeze Wash ฉลากประหยัดไฟเบอร์ 5",
+   "btu": [
+    9000,
+    12000,
+    18000,
+    21500
+   ],
+   "images": [
+    "/brands/samsung/ar60f-0.webp",
+    "/brands/samsung/ar60f-1.webp",
+    "/brands/samsung/ar60f-2.webp",
+    "/brands/samsung/ar60f-3.webp",
+    "/brands/samsung/ar60f-4.webp",
+    "/brands/samsung/ar60f-5.webp"
+   ],
+   "source": "https://www.samsung.com/th/air-conditioners/wall-mount/ar60-d1a-ai-windfree-lite-f-ar60f09d1awn/"
+  },
+  {
+   "slug": "samsung-ac5000b-4way",
+   "model": "AC5000B 4-Way",
+   "type": "4-way-cassette",
+   "nameTh": "ฝังฝ้า 4 ทิศทาง WindFree (AC5000B)",
+   "nameEn": "WindFree 4-Way Cassette (AC5000B)",
+   "inverter": true,
+   "description": "แอร์ฝังฝ้า 4 ทิศทางสำหรับพื้นที่พาณิชย์ เย็นแบบไร้ลมปะทะ WindFree คอมเพรสเซอร์ BLDC อินเวอร์เตอร์ น้ำยา R-32 ควบคุมน้ำยาด้วยวาล์ว EEV ปั๊มน้ำทิ้งในตัว ยกน้ำได้ 750 มม. เลือกหน้ากากแบบมาตรฐานหรือแบบกรองฝุ่น PM1.0",
+   "btu": [
+    18000,
+    24500,
+    36200,
+    41300,
+    48000,
+    58000
+   ],
+   "images": [
+    "/brands/samsung/ac5000b-4way-0.webp",
+    "/brands/samsung/ac5000b-4way-1.webp",
+    "/brands/samsung/ac5000b-4way-2.webp",
+    "/brands/samsung/ac5000b-4way-3.webp",
+    "/brands/samsung/ac5000b-4way-4.webp",
+    "/brands/samsung/ac5000b-4way-5.webp",
+    "/brands/samsung/ac5000b-4way-6.webp"
+   ],
+   "source": "https://www.samsung.com/th/system-air-conditioners/ceiling-air-conditioner/ac5000b-ac140nn4dkh-f-ac052-4w1std/"
+  },
+  {
+   "slug": "samsung-ac5000b-360",
+   "model": "AC5000B 360",
+   "type": "4-way-cassette",
+   "nameTh": "ฝังฝ้ากระจายลม 360 องศา (AC5000B 360 Cassette)",
+   "nameEn": "360 Cassette (AC5000B)",
+   "inverter": true,
+   "description": "แอร์ฝังฝ้ากระจายลมรอบทิศทาง 360 องศา ดีไซน์ไร้ใบปรับลม ลมเย็นทั่วห้องไม่มีจุดอับ คอมเพรสเซอร์ BLDC อินเวอร์เตอร์ น้ำยา R-32 ปั๊มน้ำทิ้งในตัว เลือกหน้ากากทรงกลมหรือทรงเหลี่ยม สีขาวหรือสีดำ และแบบกรองฝุ่น PM1.0",
+   "btu": [
+    18200,
+    24500,
+    36700,
+    41300,
+    46100
+   ],
+   "images": [
+    "/brands/samsung/ac5000b-360-0.webp",
+    "/brands/samsung/ac5000b-360-1.webp",
+    "/brands/samsung/ac5000b-360-2.webp",
+    "/brands/samsung/ac5000b-360-3.webp",
+    "/brands/samsung/ac5000b-360-4.webp",
+    "/brands/samsung/ac5000b-360-5.webp",
+    "/brands/samsung/ac5000b-360-6.webp"
+   ],
+   "source": "https://www.samsung.com/th/system-air-conditioners/ceiling-air-conditioner/360-cassette-f-ac052-rw1std/"
+  },
+  {
+   "slug": "samsung-ac5000b-1way",
+   "model": "AC5000B 1-Way",
+   "type": "1-way-cassette",
+   "nameTh": "ฝังฝ้า 1 ทิศทาง WindFree (AC5000B)",
+   "nameEn": "WindFree 1-Way Cassette (AC5000B)",
+   "inverter": true,
+   "description": "แอร์ฝังฝ้าทิศทางเดียว ตัวเครื่องบาง เหมาะกับห้องยาวหรือแนวริมหน้าต่าง เย็นแบบ WindFree อินเวอร์เตอร์ น้ำยา R-32 ปั๊มน้ำทิ้งในตัว เลือกหน้ากากแบบมาตรฐานหรือแบบกรองฝุ่น PM1.0",
+   "btu": [
+    9000,
+    11300,
+    18000,
+    22100
+   ],
+   "images": [
+    "/brands/samsung/ac5000b-1way-0.webp",
+    "/brands/samsung/ac5000b-1way-1.webp",
+    "/brands/samsung/ac5000b-1way-2.webp",
+    "/brands/samsung/ac5000b-1way-3.webp",
+    "/brands/samsung/ac5000b-1way-4.webp",
+    "/brands/samsung/ac5000b-1way-5.webp",
+    "/brands/samsung/ac5000b-1way-6.webp"
+   ],
+   "source": "https://www.samsung.com/th/system-air-conditioners/ceiling-air-conditioner/ac5000b-f-ac035-1w1std/"
+  },
+  {
+   "slug": "samsung-ac5000b-ceiling",
+   "model": "AC5000B Ceiling",
+   "type": "ceiling-floor",
+   "nameTh": "แขวนใต้ฝ้า Big Ceiling (AC5000B)",
+   "nameEn": "Big Ceiling (AC5000B)",
+   "inverter": true,
+   "description": "แอร์แขวนใต้ฝ้าขนาดใหญ่ ส่งลมได้ไกล เหมาะกับร้านค้า สำนักงาน และโถงกว้าง คอมเพรสเซอร์ BLDC อินเวอร์เตอร์ น้ำยา R-32 ฉลากประหยัดไฟเบอร์ 5",
+   "btu": [
+    17100,
+    25000,
+    37000,
+    41300,
+    46100,
+    58000
+   ],
+   "images": [
+    "/brands/samsung/ac5000b-ceiling-0.webp",
+    "/brands/samsung/ac5000b-ceiling-1.webp",
+    "/brands/samsung/ac5000b-ceiling-2.webp",
+    "/brands/samsung/ac5000b-ceiling-3.webp",
+    "/brands/samsung/ac5000b-ceiling-4.webp",
+    "/brands/samsung/ac5000b-ceiling-5.webp",
+    "/brands/samsung/ac5000b-ceiling-6.webp"
+   ],
+   "source": "https://www.samsung.com/th/system-air-conditioners/ceiling-air-conditioner/cac-big-ceiling-f-ac160-ce3std/"
+  },
+  {
+   "slug": "samsung-ac5000b-duct",
+   "model": "AC5000B Duct S",
+   "type": "ceiling-concealed",
+   "nameTh": "ต่อท่อลม Duct S (AC5000B)",
+   "nameEn": "Duct S (AC5000B)",
+   "inverter": true,
+   "description": "แอร์ซ่อนในฝ้าต่อท่อลม ตัวเครื่องเล็กและเบา ปรับแรงดันลม (ESP) อัตโนมัติ ติดตั้งและปรับจูนง่าย คอมเพรสเซอร์ BLDC อินเวอร์เตอร์ น้ำยา R-32 ฉลากประหยัดไฟเบอร์ 5",
+   "btu": [
+    18300,
+    24600,
+    36200,
+    41300,
+    46900,
+    60000
+   ],
+   "images": [
+    "/brands/samsung/ac5000b-duct-0.webp",
+    "/brands/samsung/ac5000b-duct-1.webp",
+    "/brands/samsung/ac5000b-duct-2.webp",
+    "/brands/samsung/ac5000b-duct-3.webp",
+    "/brands/samsung/ac5000b-duct-4.webp",
+    "/brands/samsung/ac5000b-duct-5.webp",
+    "/brands/samsung/ac5000b-duct-6.webp"
+   ],
+   "source": "https://www.samsung.com/th/system-air-conditioners/ceiling-air-conditioner/duct-s-f-ac160-cd3std/"
+  }
+ ]
+}

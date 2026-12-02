@@ -13,6 +13,8 @@ import tasaki from '../data/tasaki.json'
 import tasakiSpecs from '../data/tasaki-specs.json'
 import daikin from '../data/daikin.json'
 import daikinSpecs from '../data/daikin-specs.json'
+import samsung from '../data/samsung.json'
+import samsungSpecs from '../data/samsung-specs.json'
 import { projects } from '../data/projects'
 import articles from '../data/articles.json'
 
@@ -27,7 +29,11 @@ const brands: { slug: string; name: string; featured?: boolean; sortOrder: numbe
     taglineEn: "Japan's air-conditioning specialist, made in Thailand",
     description: 'Daikin ผู้เชี่ยวชาญด้านเครื่องปรับอากาศจากญี่ปุ่น ผลิตในประเทศไทย ครบทั้งแอร์บ้านติดผนังอินเวอร์เตอร์ และแอร์พาณิชย์ Sky Air แบบฝังฝ้ากระจายลมรอบทิศทาง แขวนใต้ฝ้า ต่อท่อลม และตู้ตั้งพื้น',
     descriptionEn: 'Daikin is a Japanese air-conditioning specialist with factories in Thailand, covering inverter wall-mounted room air conditioners and Sky Air commercial units: round flow cassette, ceiling suspended, ducted and floor standing.' },
-  { slug: 'samsung', logo: '/brands/logos/samsung.svg', name: 'Samsung', sortOrder: 2, tagline: '', description: '' },
+  { slug: 'samsung', logo: '/brands/logos/samsung.svg', name: 'Samsung', sortOrder: 2,
+    tagline: 'แอร์ WindFree เย็นสบายไม่มีลมปะทะ พร้อมระบบ AI',
+    taglineEn: 'WindFree cooling without the draught, with AI control',
+    description: 'Samsung แอร์ติดผนัง WindFree และ AI Inverter รุ่นปี 2025–2026 ควบคุมผ่าน SmartThings และแอร์พาณิชย์ AC5000B แบบฝังฝ้า 4 ทิศทาง ฝังฝ้า 360 องศา ฝังฝ้า 1 ทิศทาง แขวนใต้ฝ้า และต่อท่อลม',
+    descriptionEn: 'Samsung WindFree and AI Inverter wall-mounted air conditioners (2025–2026 models) with SmartThings control, plus AC5000B commercial units: 4-way, 360 and 1-way cassettes, big ceiling and ducted.' },
   { slug: 'lg', logo: '/brands/logos/lg.svg', name: 'LG', sortOrder: 3, tagline: '', description: '' },
   { slug: 'midea', logo: '/brands/logos/midea.svg', name: 'Midea', sortOrder: 4, tagline: '', description: '' },
   { slug: 'trane', logo: '/brands/logos/trane.svg', name: 'Trane', sortOrder: 5, tagline: '', description: '' },
@@ -61,7 +67,7 @@ async function main() {
   }
 
   let newProducts = 0
-  const catalogues = [{ brand: 'tasaki', products: tasaki.products }, { brand: 'daikin', products: daikin.products }]
+  const catalogues = [{ brand: 'tasaki', products: tasaki.products }, { brand: 'daikin', products: daikin.products }, { brand: 'samsung', products: samsung.products }]
   for (const c of catalogues) {
     const brand = await prisma.brand.findUniqueOrThrow({ where: { slug: c.brand } })
     for (const [i, p] of (c.products as { slug: string; type: string; model: string; nameTh: string; nameEn: string; description: string; inverter: boolean; btu: number[]; images: string[] }[]).entries()) {
@@ -77,9 +83,9 @@ async function main() {
   }
 
   // Full catalog specs (data/<brand>-specs.json, exported from the maker's site:
-  // tasaki.co.th, daikin.co.th). Technical fields only — never the admin's prices.
+  // tasaki.co.th, daikin.co.th, samsung.com/th). Technical fields only — never the admin's prices.
   let specRows = 0
-  for (const [slug, rows] of Object.entries({ ...tasakiSpecs, ...daikinSpecs } as Record<string, Record<string, unknown>[]>)) {
+  for (const [slug, rows] of Object.entries({ ...tasakiSpecs, ...daikinSpecs, ...samsungSpecs } as Record<string, Record<string, unknown>[]>)) {
     const product = await prisma.product.findUnique({ where: { slug }, select: { id: true } })
     if (!product) continue
     for (const row of rows) {
