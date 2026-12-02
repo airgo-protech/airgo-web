@@ -74,6 +74,7 @@ const th = {
       ['เอกสารครบ จัดส่งทั่วประเทศ', 'ออกใบกำกับภาษีเต็มรูป รับประกันจากผู้ผลิต รับเองหรือส่งถึงหน้างาน'],
     ],
     categoriesLabel: 'หมวดสินค้า',
+    filter: { brand: 'แบรนด์', system: 'ระบบ', all: 'ทั้งหมด', inverter: 'Inverter', fixed: 'ธรรมดา (Fixed Speed)', count: 'แสดง {n} รุ่น', none: 'ไม่มีรุ่นที่ตรงกับตัวกรองนี้' },
     quoteTitle: 'ขอราคาแอร์ไม่รวมติดตั้ง', quoteBody: 'แจ้งแบรนด์ รุ่น ขนาด BTU และจำนวนเครื่อง เราจะส่งราคากลับภายในวันทำการ',
   },
   brands: {
@@ -218,6 +219,7 @@ const en: Dict = {
       ['Full paperwork, nationwide delivery', 'Full tax invoice and manufacturer warranty; pick up or delivered to site.'],
     ],
     categoriesLabel: 'Categories',
+    filter: { brand: 'Brand', system: 'System', all: 'All', inverter: 'Inverter', fixed: 'Fixed speed', count: 'Showing {n} models', none: 'No models match this filter' },
     quoteTitle: 'Request unit-only pricing', quoteBody: 'Tell us the brand, model, BTU size and quantity and we will send pricing within one business day.',
   },
   brands: {

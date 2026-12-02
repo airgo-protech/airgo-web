@@ -1,11 +1,5 @@
 {
- "types": [
-  {
-   "id": "round-flow-cassette",
-   "nameTh": "เครื่องปรับอากาศชนิดฝังฝ้ากระจายลมรอบทิศทาง",
-   "nameEn": "Round Flow Cassette"
-  }
- ],
+ "types": [],
  "products": [
   {
    "slug": "daikin-ftkz-yv2s5",
@@ -110,28 +104,6 @@
    "source": "https://www.daikin.co.th/th/product/FTKD-ZV2S"
   },
   {
-   "slug": "daikin-ftkc-yv2s",
-   "model": "FTKC-YV2S",
-   "type": "wall-mounted",
-   "nameTh": "แมกซ์ อินเวอร์เตอร์ สตาร์ KC ซีรีส์",
-   "nameEn": "Max Inverter Star KC Series",
-   "inverter": true,
-   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 2 ดาว ฟอกอากาศด้วย Streamer ตาอัจฉริยะตรวจจับการเคลื่อนไหว ทำความสะอาดตัวเอง Powerful Mode เย็นเร็วใน 1 นาที และบานสวิงขึ้น-ลง ซ้าย-ขวา",
-   "btu": [
-    9200,
-    12300,
-    15000,
-    18100,
-    24200
-   ],
-   "images": [
-    "/brands/daikin/ftkc-yv2s-0.webp",
-    "/brands/daikin/ftkc-yv2s-1.webp",
-    "/brands/daikin/ftkc-yv2s-2.webp"
-   ],
-   "source": "https://www.daikin.co.th/th/product/FTKC-YV2S"
-  },
-  {
    "slug": "daikin-ftkf-yv2s",
    "model": "FTKF-YV2S",
    "type": "wall-mounted",
@@ -229,134 +201,6 @@
    "source": "https://www.daikin.co.th/th/product/FTKE-YV2S"
   },
   {
-   "slug": "daikin-ftkz-vv2s",
-   "model": "FTKZ-VV2S",
-   "type": "wall-mounted",
-   "nameTh": "แมกซ์ อินเวอร์เตอร์ KZ ซีรีส์",
-   "nameEn": "Max Inverter KZ Series",
-   "inverter": true,
-   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 3 ดาว (SEER สูงสุด 24.7) ฟอกอากาศด้วย Streamer และ Self-Hygiene Booster ล้างและเป่าแห้งเครื่องอัตโนมัติ ลดกลิ่นอับ",
-   "btu": [
-    8500,
-    11900,
-    14300,
-    17700,
-    24200
-   ],
-   "images": [
-    "/brands/daikin/ftkz-vv2s-0.webp",
-    "/brands/daikin/ftkz-vv2s-1.webp",
-    "/brands/daikin/ftkz-vv2s-2.webp",
-    "/brands/daikin/ftkz-vv2s-3.webp",
-    "/brands/daikin/ftkz-vv2s-4.webp",
-    "/brands/daikin/ftkz-vv2s-5.webp",
-    "/brands/daikin/ftkz-vv2s-6.webp"
-   ],
-   "source": "https://www.daikin.co.th/th/product/FTKZ-VV2S"
-  },
-  {
-   "slug": "daikin-ftkm-wv2s",
-   "model": "FTKM-WV2S",
-   "type": "wall-mounted",
-   "nameTh": "แมกซ์ อินเวอร์เตอร์ KM ซีรีส์ (Streamer)",
-   "nameEn": "Max Inverter KM Series (Streamer)",
-   "inverter": true,
-   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 2 ดาว ฟอกอากาศด้วย Streamer ยับยั้งเชื้อโรคในอากาศ และ Self-Hygiene Booster ล้างและเป่าแห้งเครื่องอัตโนมัติ",
-   "btu": [
-    9200,
-    12300,
-    15000,
-    18100,
-    24200
-   ],
-   "images": [
-    "/brands/daikin/ftkm-wv2s-0.webp",
-    "/brands/daikin/ftkm-wv2s-1.webp",
-    "/brands/daikin/ftkm-wv2s-2.webp",
-    "/brands/daikin/ftkm-wv2s-3.webp",
-    "/brands/daikin/ftkm-wv2s-4.webp",
-    "/brands/daikin/ftkm-wv2s-5.webp",
-    "/brands/daikin/ftkm-wv2s-6.webp"
-   ],
-   "source": "https://www.daikin.co.th/th/product/FTKM-WV2S"
-  },
-  {
-   "slug": "daikin-ftkc-wv2s9",
-   "model": "FTKC-WV2S9",
-   "type": "wall-mounted",
-   "nameTh": "แมกซ์ อินเวอร์เตอร์ KC ซีรีส์",
-   "nameEn": "Max Inverter KC Series",
-   "inverter": true,
-   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 2 ดาว ตาอัจฉริยะตรวจจับการเคลื่อนไหว เร่งความเย็นตามเซนเซอร์ความชื้น แผ่นกรองฝุ่น PM2.5 และเป่าไล่ความชื้น",
-   "btu": [
-    8500,
-    11900,
-    14300,
-    17700,
-    20500,
-    24200
-   ],
-   "images": [
-    "/brands/daikin/ftkc-wv2s9-0.webp",
-    "/brands/daikin/ftkc-wv2s9-1.webp",
-    "/brands/daikin/ftkc-wv2s9-2.webp",
-    "/brands/daikin/ftkc-wv2s9-3.webp",
-    "/brands/daikin/ftkc-wv2s9-4.webp",
-    "/brands/daikin/ftkc-wv2s9-5.webp"
-   ],
-   "source": "https://www.daikin.co.th/th/product/FTKC-W"
-  },
-  {
-   "slug": "daikin-ftkf-xv2s",
-   "model": "FTKF-XV2S",
-   "type": "wall-mounted",
-   "nameTh": "แมกซ์ อินเวอร์เตอร์ KF ซีรีส์",
-   "nameEn": "Max Inverter KF Series",
-   "inverter": true,
-   "description": "แอร์ติดผนังอินเวอร์เตอร์ ฉลากเบอร์ 5 ระดับ 1 ดาว ตาอัจฉริยะลดการใช้ไฟ ดีไซน์ Coanda ส่งลมเรี่ยเพดาน แผ่นกรองฝุ่น PM2.5 และเป่าไล่ความชื้น",
-   "btu": [
-    12300,
-    15000,
-    18100,
-    20500
-   ],
-   "images": [
-    "/brands/daikin/ftkf-xv2s-0.webp",
-    "/brands/daikin/ftkf-xv2s-1.webp",
-    "/brands/daikin/ftkf-xv2s-2.webp",
-    "/brands/daikin/ftkf-xv2s-3.webp",
-    "/brands/daikin/ftkf-xv2s-4.webp",
-    "/brands/daikin/ftkf-xv2s-5.webp",
-    "/brands/daikin/ftkf-xv2s-6.webp"
-   ],
-   "source": "https://www.daikin.co.th/th/product/FTKF-X"
-  },
-  {
-   "slug": "daikin-ftkq-xv2s",
-   "model": "FTKQ-XV2S",
-   "type": "wall-mounted",
-   "nameTh": "แมกซ์ อินเวอร์เตอร์ KQ ซีรีส์",
-   "nameEn": "Max Inverter KQ Series",
-   "inverter": true,
-   "description": "แอร์ติดผนังอินเวอร์เตอร์ ดีไซน์ Coanda ส่งลมเรี่ยเพดาน แผ่นกรองฝุ่น PM2.5 และยับยั้งเชื้อโรค เป่าไล่ความชื้นลดกลิ่นอับ ฉลากประหยัดไฟเบอร์ 5",
-   "btu": [
-    12300,
-    15000,
-    18100,
-    20500
-   ],
-   "images": [
-    "/brands/daikin/ftkq-xv2s-0.webp",
-    "/brands/daikin/ftkq-xv2s-1.webp",
-    "/brands/daikin/ftkq-xv2s-2.webp",
-    "/brands/daikin/ftkq-xv2s-3.webp",
-    "/brands/daikin/ftkq-xv2s-4.webp",
-    "/brands/daikin/ftkq-xv2s-5.webp",
-    "/brands/daikin/ftkq-xv2s-6.webp"
-   ],
-   "source": "https://www.daikin.co.th/th/product/FTKQ-X"
-  },
-  {
    "slug": "daikin-favf-xv2s",
    "model": "FAVF-XV2S",
    "type": "wall-mounted",
@@ -406,7 +250,7 @@
   {
    "slug": "daikin-fctf-bv2s",
    "model": "FCTF-BV2S",
-   "type": "round-flow-cassette",
+   "type": "4-way-cassette",
    "nameTh": "ฝังฝ้ากระจายลมรอบทิศทาง สตรีมเมอร์ (Premium Inverter)",
    "nameEn": "Round Flow Cassette Streamer (Premium Inverter)",
    "inverter": true,
@@ -434,7 +278,7 @@
   {
    "slug": "daikin-fcf-dv2s",
    "model": "FCF-DV2S",
-   "type": "round-flow-cassette",
+   "type": "4-way-cassette",
    "nameTh": "ฝังฝ้ากระจายลมรอบทิศทาง (Premium Inverter)",
    "nameEn": "Round Flow Cassette (Premium Inverter)",
    "inverter": true,
@@ -462,7 +306,7 @@
   {
    "slug": "daikin-fcfc-ev2s",
    "model": "FCFC-EV2S",
-   "type": "round-flow-cassette",
+   "type": "4-way-cassette",
    "nameTh": "ฝังฝ้ากระจายลมรอบทิศทาง (Standard Inverter)",
    "nameEn": "Round Flow Cassette (Standard Inverter)",
    "inverter": true,
@@ -485,7 +329,7 @@
   {
    "slug": "daikin-fcc-av1s",
    "model": "FCC-AV1S",
-   "type": "round-flow-cassette",
+   "type": "4-way-cassette",
    "nameTh": "ฝังฝ้ากระจายลม 8 ทิศทาง (Non-Inverter)",
    "nameEn": "8-Way Cassette (Non-Inverter)",
    "inverter": false,
