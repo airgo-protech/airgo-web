@@ -40,14 +40,14 @@ const th = {
   signIn: 'ลงชื่อเข้าใช้ (ผู้ดูแล)',
   site: {
     title: 'แอร์โก้ โปร-เทค | รับเหมาติดตั้งระบบปรับอากาศ งานโครงการภาครัฐและเอกชน',
-    description: 'บริษัท แอร์โก้ โปร-เทค จำกัด รับเหมาออกแบบและติดตั้งระบบปรับอากาศงานโครงการ หน่วยงานราชการ รัฐวิสาหกิจ อาคารสำนักงาน และโรงงาน ทั่วประเทศไทย พร้อมบำรุงรักษาและจัดหาแอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane ประสบการณ์กว่า 15 ปี',
+    description: 'บริษัท แอร์โก้ โปร-เทค จำกัด รับเหมาออกแบบและติดตั้งระบบปรับอากาศงานโครงการ หน่วยงานราชการ รัฐวิสาหกิจ อาคารสำนักงาน โรงงาน และบ้านพักอาศัย ทั่วประเทศไทย พร้อมบำรุงรักษาและจัดหาแอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane ประสบการณ์กว่า 15 ปี',
     orgDescription: 'ผู้รับเหมาออกแบบและติดตั้งระบบปรับอากาศงานโครงการภาครัฐและเอกชน พร้อมบำรุงรักษาและจัดหาเครื่องปรับอากาศ',
   },
   footer: { about: (y: number) => `ออกแบบ ติดตั้ง และดูแลระบบปรับอากาศ งานโครงการภาครัฐและเอกชน ให้บริการทั่วประเทศไทย ตั้งแต่ปี ${y + 543}`, contact: 'ติดต่อ', menu: 'เมนู', tel: 'โทร', fax: 'แฟกซ์', mobile: 'มือถือ', email: 'อีเมล', hours: 'เวลาทำการ' },
   home: {
     eyebrow: (y: number) => `ผู้รับเหมาระบบปรับอากาศ ทั่วประเทศไทย ตั้งแต่ปี ${y + 543}`,
     h1a: 'ระบบปรับอากาศ', h1b: 'สำหรับงานโครงการ',
-    intro: 'สำรวจ ออกแบบ จัดหา ติดตั้ง และดูแลหลังส่งมอบ ครบในทีมเดียว สำหรับหน่วยงานราชการ รัฐวิสาหกิจ อาคารสำนักงาน และโรงงาน',
+    intro: 'สำรวจ ออกแบบ จัดหา ติดตั้ง และดูแลหลังส่งมอบ ครบในทีมเดียว สำหรับหน่วยงานราชการ รัฐวิสาหกิจ อาคารสำนักงาน โรงงาน และบ้านพักอาศัย',
     ctaProject: 'ปรึกษาโครงการ', ctaPortfolio: 'ดูผลงานของเรา', heroAlt: 'ภาพวาดสำนักงานแอร์โก้ โปร-เทค และรถทีมช่าง',
     stats: [['15+', 'ปีประสบการณ์'], ['50+', 'พันธมิตรธุรกิจ'], ['5,000+', 'เครื่องที่ติดตั้ง'], ['ISO 9001:2015', 'มาตรฐานการทำงาน']],
     clientsTitle: 'หน่วยงานราชการและรัฐวิสาหกิจที่เราเคยดูแล',
@@ -185,14 +185,14 @@ const en: Dict = {
   signIn: 'Staff sign-in',
   site: {
     title: 'Airgo Pro-Tech | Air-Conditioning Contractor for Projects in Thailand',
-    description: 'Airgo Pro-Tech Co., Ltd. designs and installs air-conditioning systems for government agencies, state enterprises, offices and factories nationwide across Thailand, with maintenance and supply of Tasaki, Daikin, Samsung, LG, Midea and Trane units. Over 15 years of experience.',
+    description: 'Airgo Pro-Tech Co., Ltd. designs and installs air-conditioning systems for government agencies, state enterprises, offices, factories and homes nationwide across Thailand, with maintenance and supply of Tasaki, Daikin, Samsung, LG, Midea and Trane units. Over 15 years of experience.',
     orgDescription: 'Contractor designing and installing air-conditioning systems for government and private projects, with maintenance and equipment supply.',
   },
   footer: { about: (y: number) => `Air-conditioning design, installation and maintenance for government and private projects, nationwide across Thailand, since ${y}.`, contact: 'Contact', menu: 'Menu', tel: 'Tel', fax: 'Fax', mobile: 'Mobile', email: 'Email', hours: 'Hours' },
   home: {
     eyebrow: (y: number) => `Air-conditioning contractor across Thailand since ${y}`,
     h1a: 'Air-conditioning', h1b: 'for project work',
-    intro: 'One team to survey, design, supply, install and maintain, for government agencies, state enterprises, office buildings and factories.',
+    intro: 'One team to survey, design, supply, install and maintain, for government agencies, state enterprises, office buildings, factories and homes.',
     ctaProject: 'Discuss your project', ctaPortfolio: 'View our work', heroAlt: 'Illustration of the Airgo Pro-Tech office and service trucks',
     stats: [['15+', 'Years of experience'], ['50+', 'Business partners'], ['5,000+', 'Units installed'], ['ISO 9001:2015', 'Quality management']],
     clientsTitle: 'Government agencies and state enterprises we have worked for',
