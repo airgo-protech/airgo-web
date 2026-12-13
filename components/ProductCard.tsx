@@ -18,15 +18,15 @@ export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu
           {inverter && <span className="tag bg-tasaki text-white">Inverter</span>}
         </div>
       </div>
-      {/* popular (starred in admin): gold corner flag, cut on the card's angle */}
-      {featured && <span aria-label={lang === 'en' ? 'Popular' : 'ยอดนิยม'} className="absolute right-0 top-0 grid h-14 w-14 place-items-start justify-items-end bg-gold bg-gold-grad p-1.5 pr-2 text-sm font-bold text-[#17191e] [clip-path:polygon(0_0,calc(100%-18px)_0,100%_18px,100%_100%)]">★</span>}
+      {/* popular (starred in admin): red corner flag, cut on the card's angle */}
+      {featured && <span aria-label={lang === 'en' ? 'Popular' : 'ยอดนิยม'} className="absolute right-0 top-0 grid h-14 w-14 place-items-start justify-items-end bg-brand-fill p-1.5 pr-2 text-sm font-bold text-white [clip-path:polygon(0_0,calc(100%-18px)_0,100%_18px,100%_100%)]">★</span>}
       <div className="flex flex-1 flex-col gap-1 p-3 pb-4 md:p-4 md:pb-5">
         {brandName && <p className="text-xs font-semibold uppercase tracking-wide text-tasaki">{brandName}</p>}
-        <p className="break-words text-lg font-extrabold italic leading-tight text-heading">{model}</p>
+        <p className="break-words text-lg font-semibold leading-tight text-heading">{model}</p>
         <p className="text-sm text-muted">{name}</p>
         <p className="mt-auto pt-2 text-sm font-medium text-ink">{btuRange(btu)}</p>
       </div>
-      <span aria-hidden className="absolute bottom-0 left-0 h-1.5 w-[calc(100%-18px)] bg-brand-fill [clip-path:polygon(0_0,100%_0,calc(100%-6px)_100%,0_100%)]" />
+      <span aria-hidden className="absolute bottom-0 left-0 h-1 w-[calc(100%-18px)] origin-left scale-x-0 bg-brand-fill transition group-hover:scale-x-100 [clip-path:polygon(0_0,100%_0,calc(100%-6px)_100%,0_100%)]" />
     </Link>
     </div>
   )

@@ -1,10 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getBrands, getPopularProducts, getProjects } from '@/lib/catalog'
-import { ProductCard } from '@/components/ProductCard'
+import { getBrands, getProjects } from '@/lib/catalog'
+import { CtaQuote } from '@/components/CtaQuote'
 import { BrandLogo } from '@/components/BrandLogo'
 import { company } from '@/lib/site'
+import { governmentClients } from '@/data/clients'
 import { getDict, hasLocale, href, pick } from '@/lib/i18n'
 
 export const revalidate = 3600
@@ -14,97 +15,128 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   if (!hasLocale(lang)) notFound()
   const t = getDict(lang)
   const h = t.home
-  const [products, brands, projects] = await Promise.all([getPopularProducts(8), getBrands(), getProjects()])
+  const p = t.projectWork
+  const [brands, projects] = await Promise.all([getBrands(), getProjects()])
+  const featured = projects.filter((x) => x.images.length).slice(0, 6)
   return (
     <>
-      {/* Design D: red poster band like the logo artwork, slanted bottom edge */}
-      <section className="band-red pb-16 md:pb-24">
-        <div className="container-x relative z-[1] grid items-center gap-10 pt-12 md:grid-cols-[1.15fr_1fr] md:pt-20">
-          <div>
+      {/* Velvet-red hero: the office illustration sits behind a slanted edge (the logo's angle), the main action is white */}
+      <section className="band pb-12 md:pb-14">
+        <div className="relative lg:flex lg:min-h-[600px] lg:items-center 2xl:min-h-[680px]">
+        <div className="container-x relative z-[1] pt-14 lg:py-16">
+          <div className="lg:max-w-[46%]">
             <p className="eyebrow eyebrow-light">{h.eyebrow(company.founded)}</p>
-            <h1 className="mt-5 text-[2.6rem] leading-[1.08] md:text-6xl"><span className="gold-text">{h.h1a}</span><br />{h.h1b}</h1>
-            <p className="mt-5 max-w-xl text-lg text-white/85">{h.intro}</p>
+            <h1 className="mt-6 text-[2.5rem] leading-[1.2] md:text-5xl xl:text-6xl xl:leading-[1.15]"><span className="gold-text">{h.h1a}</span><br />{h.h1b}</h1>
+            <p className="mt-5 max-w-xl text-lg lg:max-w-[25rem] xl:max-w-[28rem] leading-relaxed text-white/85">{h.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={href(lang, '/contact')} className="btn btn-white">{h.ctaQuote}</Link>
-              <Link href={href(lang, '/products')} className="btn btn-dark">{h.ctaProducts}</Link>
+              <Link href="#quote" className="btn btn-white">{h.ctaProject}</Link>
+              <Link href={href(lang, '/projects')} className="btn btn-on-dark">{h.ctaPortfolio}</Link>
             </div>
           </div>
-          <div className="relative mx-auto aspect-[5/4] w-full max-w-lg">
-            <div className="slab absolute inset-x-0 inset-y-[6%] [clip-path:polygon(20%_0,100%_0,80%_100%,0_100%)]" />
-            {products[0]?.images[0] && <Image src={products[0].images[0]} alt={`${products[0].brand.name} ${products[0].model}`} fill preload sizes="(min-width:768px) 40vw, 90vw" className="object-contain p-[12%] drop-shadow-xl" />}
+        </div>
+        <div className="hero-photo relative mt-10 aspect-[3/2] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[56%]">
+          {/* object-cover scales this 3:2 picture to the hero's height (600/680px), so it is drawn at least 900/1020px wide */}
+          <Image src="/brand/office-illustration-hd.webp" alt={h.heroAlt} fill preload quality={90} sizes="(min-width:1536px) max(56vw, 1020px), (min-width:1024px) max(56vw, 900px), 100vw" className="object-cover object-[84%_80%]" />
+        </div>
+        </div>
+        <div className="container-x relative z-[1] mt-8 md:mt-10">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">
+            {h.stats.map(([n, label]) => (
+              <div key={n}><dt className="gold-text text-2xl font-semibold md:text-3xl">{n}</dt><dd className="text-sm text-white/80">{label}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Agency emblems glide past in one line and grow at the centre (.logo-flow in globals.css).
+          They keep their official colours, so this strip stays light in dark theme too. */}
+      <section className="logo-flow py-12 md:py-16" style={{ '--n': governmentClients.length } as React.CSSProperties}>
+        <h2 className="container-x text-center text-lg font-semibold text-[#15171c] md:text-2xl">{h.clientsTitle}</h2>
+        <ul className="mt-6 md:mt-8">
+          {governmentClients.map((c, i) => (
+            <li key={c.slug} style={{ '--i': i } as React.CSSProperties}>
+              <Link href={`${href(lang, '/projects')}#${c.project}`} title={pick(lang, c.name, c.nameEn)}>
+                <Image src={`/clients/${c.slug}.webp`} alt={pick(lang, c.name, c.nameEn)} fill sizes="200px" loading="eager" className="object-contain" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="container-x py-20 md:py-28">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">{h.projectsEyebrow}</p>
+            <h2 className="mt-3 text-3xl font-bold text-heading md:text-4xl">{h.projectsTitle}</h2>
           </div>
+          <Link href={href(lang, '/projects')} className="btn btn-ghost">{h.allProjects}</Link>
         </div>
-        <dl className="container-x relative z-[1] mt-10 grid grid-cols-2 gap-x-6 gap-y-5 md:mt-12 md:grid-cols-4">
-          {h.stats.map(([n, label]) => (
-            <div key={n}><dt className="gold-text text-3xl font-extrabold italic">{n}</dt><dd className="text-sm text-white/75">{label}</dd></div>
+        <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((x) => (
+            <li key={x.id}>
+              <Link href={`${href(lang, '/projects')}#${x.slug}`} className="group block">
+                {/* cropped from the top-right, so the AIRGO band on the photo always stays */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+                  <Image src={x.images[0]} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover object-right-top transition duration-500 group-hover:scale-[1.03]" />
+                </div>
+                <h3 className="mt-4 text-lg font-semibold leading-snug text-heading group-hover:text-brand">{pick(lang, x.title, x.titleEn)}</h3>
+                <p className="mt-1 text-sm text-muted">{[x.brandName, x.unitType, x.units && t.units(x.units)].filter(Boolean).join(' · ')}</p>
+              </Link>
+            </li>
           ))}
-        </dl>
+        </ul>
       </section>
 
-      <section className="container-x py-16">
-        <p className="eyebrow">{h.servicesEyebrow}</p>
-        <h2 className="mt-3 text-3xl font-bold text-heading">{h.servicesTitle}</h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {h.paths.map((p) => (
-            <Link key={p.path} href={href(lang, p.path)} className="cut group relative border border-rule bg-card p-6 transition hover:border-brand after:absolute after:inset-x-0 after:bottom-0 after:h-1.5 after:origin-left after:scale-x-0 after:bg-brand-fill after:transition hover:after:scale-x-100">
-              <h3 className="text-xl font-bold text-heading">{p.title}</h3>
-              <p className="mt-2 text-muted">{p.body}</p>
-              <p className="mt-5 font-semibold text-brand">{p.cta} →</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-surface py-16">
+      <section className="bg-dark py-20 text-white md:py-28">
         <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">{h.popularEyebrow}</p>
-              <h2 className="mt-3 text-3xl font-bold text-heading">{h.popularTitle}</h2>
-              <p className="mt-1 text-muted">{h.popularBody}</p>
-            </div>
-            <Link href={href(lang, '/products')} className="btn btn-ghost">{h.allModels}</Link>
-          </div>
-          <div className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-            {products.map((p) => <ProductCard key={p.id} lang={lang} {...p} brandName={p.brand.name} />)}
-          </div>
-        </div>
-      </section>
-
-      <section className="container-x py-16">
-        <p className="eyebrow">{h.brandsEyebrow}</p>
-        <h2 className="mt-3 text-3xl font-bold text-heading">{h.brandsTitle}</h2>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {brands.map((b) => (
-            <Link key={b.slug} href={href(lang, `/brands/${b.slug}`)} aria-label={b.name} title={b.name}
-              className={`cut logo-tile group grid h-24 place-items-center border px-5 transition hover:-translate-y-0.5 hover:shadow-lg ${b.featured ? 'border-tasaki ring-2 ring-tasaki/30' : 'border-rule hover:border-brand'}`}>
-              <BrandLogo name={b.name} logo={b.logo} slug={b.slug} className="h-10 w-full max-w-[140px] transition group-hover:scale-105" />
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-dark py-16 text-white">
-        <div className="container-x">
-          <p className="eyebrow eyebrow-gold">{h.projectsEyebrow}</p>
-          <h2 className="mt-3 text-3xl font-bold">{h.projectsTitle}</h2>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.slice(0, 6).map((p) => (
-              <li key={p.id} className="cut bg-white/5 p-5 ring-1 ring-white/10">
-                <p className="font-semibold">{pick(lang, p.title, p.titleEn)}</p>
-                <p className="mt-1 text-sm text-white/70">{[p.brandName, p.unitType, p.units && t.units(p.units)].filter(Boolean).join(' · ')}</p>
+          <p className="eyebrow eyebrow-gold">{h.processEyebrow}</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">{h.processTitle}</h2>
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+            {p.steps.map(([title, body], i) => (
+              <li key={title} className="border-t border-white/20 pt-5">
+                <p className="gold-text inline-block text-2xl font-semibold">{i + 1}</p>
+                <h3 className="mt-2 font-semibold">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">{body}</p>
               </li>
             ))}
+          </ol>
+          <h3 className="mt-14 text-lg font-semibold">{p.systemsTitle}</h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {p.systems.map((x) => <li key={x} className="border border-white/20 px-3.5 py-1.5 text-sm text-white/85">{x}</li>)}
           </ul>
-          <Link href={href(lang, '/projects')} className="btn btn-on-dark mt-8">{h.allProjects}</Link>
         </div>
       </section>
 
-      <section className="container-x py-16 text-center">
-        <h2 className="text-3xl font-bold text-heading">{h.finalTitle}</h2>
-        <p className="mt-2 text-muted">{h.finalBody}</p>
-        <Link href={href(lang, '/contact')} className="btn btn-primary mt-6">{t.quoteCta}</Link>
+      <section className="container-x py-20 md:py-28">
+        <p className="eyebrow">{h.servicesEyebrow}</p>
+        <h2 className="mt-3 text-3xl font-bold text-heading md:text-4xl">{h.servicesTitle}</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {h.paths.map((x) => (
+            <Link key={x.path} href={href(lang, x.path)} className="cut group relative flex flex-col border border-rule bg-card p-6 transition hover:border-brand">
+              <h3 className="text-xl font-bold text-heading">{x.title}</h3>
+              <p className="mt-2 text-muted">{x.body}</p>
+              <p className="mt-auto pt-5 font-semibold text-brand">{x.cta} →</p>
+            </Link>
+          ))}
+        </div>
       </section>
+
+      <section className="bg-surface py-20">
+        <div className="container-x">
+          <p className="eyebrow">{h.brandsEyebrow}</p>
+          <h2 className="mt-3 text-3xl font-bold text-heading">{h.brandsTitle}</h2>
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {brands.map((b) => (
+              <Link key={b.slug} href={href(lang, `/brands/${b.slug}`)} aria-label={b.name} title={b.name}
+                className="cut logo-tile group grid h-24 place-items-center border border-rule px-5 transition hover:border-brand">
+                <BrandLogo name={b.name} logo={b.logo} slug={b.slug} className="h-10 w-full max-w-[140px]" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="pt-10 md:pt-16"><CtaQuote lang={lang} kind="PROJECT" title={p.quoteTitle} body={p.quoteBody} /></div>
     </>
   )
 }

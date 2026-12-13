@@ -8,7 +8,7 @@ import type { Dict, Locale } from '@/lib/i18n'
 type Props = { lang: Locale; t: Dict['form']; defaultKind?: string; productSlug?: string; productLabel?: string; btuOptions?: number[] }
 
 const field = 'w-full rounded-xl border border-rule bg-card px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20'
-const KINDS = ['INSTALL', 'PROJECT', 'WHOLESALE', 'SERVICE'] as const
+const KINDS = ['PROJECT', 'INSTALL', 'WHOLESALE', 'SERVICE'] as const
 
 export function QuoteForm({ lang, t, defaultKind = 'INSTALL', productSlug = '', productLabel, btuOptions }: Props) {
   const [state, action, pending] = useActionState<LeadState, FormData>(async (prev, fd) => {

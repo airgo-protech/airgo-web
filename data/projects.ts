@@ -7,6 +7,7 @@ import type { Sector } from '../generated/prisma/enums'
 type P = {
   slug: string; title: string; titleEn: string; client: string; sector: Sector; brandName: string
   unitType: string; units: number | null; summary: string; summaryEn: string; images: string[]; wixPath: string
+  sortOrder?: number // default: position in this list; negative = before the Wix projects
 }
 
 const photos = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `/projects/${prefix}-${i + 1}.webp`)
@@ -95,5 +96,77 @@ export const projects: P[] = [
     summary: 'ออกแบบและติดตั้งระบบ Daikin VRV ให้เข้ากับดีไซน์บ้าน ร่วมกับทรงยุทธการโยธา (ผู้รับเหมา) และ Keen Design (ผู้ออกแบบ)',
     summaryEn: 'Designed and installed a Daikin VRV system to suit the house, with builder Songyut Kanyotha and Keen Design.',
     images: photos('nak-niwat-14-residence', 6), wixPath: '/post/บ้านนาคนิวาส-14',
+  },
+  // Added 2026-12-13 from the company's LINE albums (photos banded with scripts/brand-photos.ts).
+  // Brand and unit type come from the album names and photos; unknown unit counts stay null.
+  {
+    slug: 'mwa-181-units', title: 'การประปานครหลวง (181 ชุด)', titleEn: 'Metropolitan Waterworks Authority (181 units)',
+    client: 'การประปานครหลวง', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: 'แบบแขวน', units: 181,
+    summary: 'ติดตั้งแอร์ Tasaki แบบแขวน จำนวน 181 ชุด',
+    summaryEn: '181 Tasaki ceiling-suspended units.',
+    images: photos('mwa-181-units', 3), wixPath: '', sortOrder: -3,
+  },
+  {
+    slug: 'chonburi-hospital', title: 'โรงพยาบาลชลบุรี', titleEn: 'Chonburi Hospital',
+    client: 'โรงพยาบาลชลบุรี', sector: 'GOVERNMENT', brandName: 'Midea', unitType: 'แบบแขวนและฝังฝ้า', units: 93,
+    summary: 'ติดตั้งแอร์ Midea แบบแขวนและฝังฝ้า จำนวน 93 เครื่อง',
+    summaryEn: '93 Midea ceiling-suspended and cassette units.',
+    images: photos('chonburi-hospital', 4), wixPath: '', sortOrder: -2,
+  },
+  {
+    slug: 'princess-galyani-music-institute', title: 'สถาบันดนตรีกัลยาณิวัฒนา', titleEn: 'Princess Galyani Vadhana Institute of Music',
+    client: 'สถาบันดนตรีกัลยาณิวัฒนา', sector: 'GOVERNMENT', brandName: 'Daikin', unitType: 'AHU', units: null,
+    summary: 'ติดตั้งระบบปรับอากาศ Daikin พร้อมเครื่องส่งลมเย็น (AHU)',
+    summaryEn: 'A Daikin air-conditioning system with an air handling unit (AHU).',
+    images: photos('princess-galyani-music-institute', 6), wixPath: '', sortOrder: -1,
+  },
+  {
+    slug: 'dairy-farming-promotion-organization', title: 'องค์การส่งเสริมกิจการโคนมแห่งประเทศไทย (อ.ส.ค.)', titleEn: 'Dairy Farming Promotion Organization of Thailand',
+    client: 'องค์การส่งเสริมกิจการโคนมแห่งประเทศไทย', sector: 'GOVERNMENT', brandName: 'Daikin', unitType: 'แบบฝังฝ้า', units: null,
+    summary: 'ติดตั้งแอร์ Daikin แบบฝังฝ้า สำหรับห้องประชุมและพื้นที่สำนักงาน',
+    summaryEn: 'Daikin cassette units for meeting rooms and office areas.',
+    images: photos('dairy-farming-promotion-organization', 7), wixPath: '',
+  },
+  {
+    slug: 'police-logistics-club', title: 'ห้องสโมสร สกบ. สำนักงานตำรวจแห่งชาติ', titleEn: 'Clubhouse, Royal Thai Police Logistics',
+    client: 'สำนักงานส่งกำลังบำรุง สำนักงานตำรวจแห่งชาติ', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: 'ซ่อนในฝ้า (Duct) 30,000 BTU', units: 16,
+    summary: 'ติดตั้งแอร์ Tasaki แบบซ่อนในฝ้า (Duct) ขนาด 30,000 BTU จำนวน 16 ชุด ห้องสโมสรชั้น 1',
+    summaryEn: 'Sixteen 30,000 BTU Tasaki ducted units for the ground-floor clubhouse.',
+    images: photos('police-logistics-club', 5), wixPath: '',
+  },
+  {
+    slug: 'mwa-office', title: 'การประปานครหลวง (พื้นที่สำนักงาน)', titleEn: 'Metropolitan Waterworks Authority (office areas)',
+    client: 'การประปานครหลวง', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: 'แบบแขวน', units: null,
+    summary: 'ติดตั้งแอร์ Tasaki แบบแขวน สำหรับพื้นที่สำนักงาน',
+    summaryEn: 'Tasaki ceiling-suspended units for office areas.',
+    images: photos('mwa-office', 5), wixPath: '',
+  },
+  {
+    slug: 'satriwitthaya-school', title: 'โรงเรียนสตรีวิทยา', titleEn: 'Satriwitthaya School',
+    client: 'โรงเรียนสตรีวิทยา', sector: 'GOVERNMENT', brandName: 'Daikin', unitType: 'แบบแขวน', units: null,
+    summary: 'ติดตั้งแอร์ Daikin แบบแขวน สำหรับห้องเรียนและห้องสมุด',
+    summaryEn: 'Daikin ceiling-suspended units for classrooms and the library.',
+    images: photos('satriwitthaya-school', 5), wixPath: '',
+  },
+  {
+    slug: 'elitegroup', title: 'ELITEGROUP', titleEn: 'ELITEGROUP',
+    client: 'ELITEGROUP', sector: 'PRIVATE', brandName: 'Daikin', unitType: 'ตู้ตั้งพื้น', units: null,
+    summary: 'ติดตั้งแอร์ตู้ตั้งพื้น Daikin ภายในโรงงาน',
+    summaryEn: 'Daikin floor-standing units inside a factory.',
+    images: photos('elitegroup', 5), wixPath: '',
+  },
+  {
+    slug: 'nusara', title: 'ร้านนุสรา', titleEn: 'Nusara',
+    client: 'ร้านนุสรา', sector: 'PRIVATE', brandName: 'Tasaki', unitType: 'AHU 75,000 BTU', units: null,
+    summary: 'ติดตั้งเครื่องส่งลมเย็น (AHU) Tasaki ขนาด 75,000 BTU',
+    summaryEn: 'A 75,000 BTU Tasaki air handling unit (AHU).',
+    images: photos('nusara', 5), wixPath: '',
+  },
+  {
+    slug: 'noble-house-thonglor-25', title: 'Noble House ทองหล่อ 25', titleEn: 'Noble House, Thonglor 25',
+    client: 'Noble House ทองหล่อ 25', sector: 'RESIDENTIAL', brandName: 'Daikin', unitType: 'VRV + Split Type', units: null,
+    summary: 'ติดตั้งระบบ Daikin VRV และแอร์แยกส่วน (Split Type)',
+    summaryEn: 'A Daikin VRV system with split-type units.',
+    images: photos('noble-house-thonglor-25', 5), wixPath: '',
   },
 ]

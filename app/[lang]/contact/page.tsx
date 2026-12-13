@@ -28,7 +28,7 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
           <div><p className="text-sm font-semibold text-muted">{t.address}</p><address className="not-italic">{lang === 'en' ? company.nameEn : company.nameTh}<br />{fullAddress()}</address><a href={company.mapUrl} target="_blank" rel="noopener" className="mt-1 inline-block font-semibold text-brand">{t.openMap}</a></div>
           <div><p className="text-sm font-semibold text-muted">{t.hours}</p><p>{lang === 'en' ? 'Mon–Sat 08:00–17:00' : company.hours}</p></div>
         </aside>
-        <div className="rounded-3xl border border-rule bg-card p-6 md:p-8"><QuoteForm lang={lang} t={d.form} /></div>
+        <div className="rounded-3xl border border-rule bg-card p-6 md:p-8"><QuoteForm lang={lang} t={d.form} defaultKind="PROJECT" /></div>
       </div>
     </>
   )

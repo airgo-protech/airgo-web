@@ -125,7 +125,7 @@ async function main() {
     const images = p.images.length ? p.images : photosFor(p.slug, files)
     const existing = await prisma.project.findUnique({ where: { slug: p.slug }, select: { images: true } })
     if (!existing) {
-      await prisma.project.create({ data: { ...p, images, sortOrder: i } })
+      await prisma.project.create({ data: { ...p, images, sortOrder: p.sortOrder ?? i } })
       newProjects++
     } else if (!existing.images.length && images.length) {
       await prisma.project.update({ where: { slug: p.slug }, data: { images } })

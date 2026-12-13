@@ -33,11 +33,11 @@ const BADGE_TEXT = [
 export function Logo({ className = '', title = 'Airgo Pro-Tech' }: { className?: string; title?: string }) {
   return (
     <svg viewBox="50 40 740 230" className={className} role="img" aria-label={title}>
-      {/* metallic gold for --logo-mark: url(#airgo-gold) on dark/red backgrounds (globals.css) */}
+      {/* metallic silver for --logo-mark: url(#airgo-gold) on dark/red backgrounds (globals.css) */}
       <defs>
         <linearGradient id="airgo-gold" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="790" y2="270">
-          <stop offset="0" stopColor="#fffaf0" /><stop offset=".25" stopColor="#f7e6b0" /><stop offset=".5" stopColor="#ecce86" />
-          <stop offset=".72" stopColor="#fdf1cc" /><stop offset="1" stopColor="#f1d999" />
+          <stop offset="0" stopColor="#ffffff" /><stop offset=".25" stopColor="#e6eaef" /><stop offset=".5" stopColor="#c9d0d9" />
+          <stop offset=".72" stopColor="#f8fafc" /><stop offset="1" stopColor="#d5dbe3" />
         </linearGradient>
       </defs>
       <title>{title}</title>

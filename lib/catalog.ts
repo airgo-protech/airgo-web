@@ -1,4 +1,5 @@
 import { prisma } from './db'
+import { projects as seedProjects } from '@/data/projects'
 
 export const getBrands = () => prisma.brand.findMany({ orderBy: { sortOrder: 'asc' }, include: { _count: { select: { products: { where: { hidden: false } } } } } })
 
@@ -39,7 +40,17 @@ export async function getPopularProducts(take = 8) {
   return starred.length ? starred : prisma.product.findMany({ where: { hidden: false }, orderBy: [...popularOrder], take, include })
 }
 
-export const getProjects = () => prisma.project.findMany({ orderBy: { sortOrder: 'asc' } })
+export async function getProjects() {
+  const rows = await prisma.project.findMany({ orderBy: { sortOrder: 'asc' } })
+  if (process.env.NODE_ENV !== 'development') return rows
+  // `next dev` only: preview projects from data/projects.ts that the seed has not
+  // inserted yet (it runs on deploy), without writing to the database.
+  const known = new Set(rows.map((r) => r.slug))
+  const pending = seedProjects
+    .map((p, i) => ({ ...p, id: `preview-${p.slug}`, sortOrder: p.sortOrder ?? i, createdAt: new Date() }))
+    .filter((p) => !known.has(p.slug))
+  return [...rows, ...pending].sort((x, y) => x.sortOrder - y.sortOrder)
+}
 
 export const formatBtu = (n: number) => n.toLocaleString('en-US')
 export const btuRange = (btu: number[]) =>
