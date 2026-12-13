@@ -20,17 +20,17 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   const featured = projects.filter((x) => x.images.length).slice(0, 6)
   return (
     <>
-      {/* Velvet-red hero: the office illustration sits behind a slanted edge (the logo's angle), the main action is white */}
+      {/* Light hero: the office illustration sits behind a slanted edge (the logo's angle), red marks the headline and main action */}
       <section className="band pb-12 md:pb-14">
         <div className="relative lg:flex lg:min-h-[600px] lg:items-center 2xl:min-h-[680px]">
         <div className="container-x relative z-[1] pt-14 lg:py-16">
           <div className="lg:max-w-[46%]">
-            <p className="eyebrow eyebrow-light">{h.eyebrow(company.founded)}</p>
-            <h1 className="mt-6 text-[2.5rem] leading-[1.2] md:text-5xl xl:text-6xl xl:leading-[1.15]"><span className="gold-text">{h.h1a}</span><br />{h.h1b}</h1>
-            <p className="mt-5 max-w-xl text-lg lg:max-w-[25rem] xl:max-w-[28rem] leading-relaxed text-white/85">{h.intro}</p>
+            <p className="eyebrow">{h.eyebrow(company.founded)}</p>
+            <h1 className="mt-6 text-[2.5rem] leading-[1.2] md:text-5xl xl:text-6xl xl:leading-[1.15] text-heading"><span className="text-brand">{h.h1a}</span><br />{h.h1b}</h1>
+            <p className="mt-5 max-w-xl text-lg lg:max-w-[25rem] xl:max-w-[28rem] leading-relaxed text-muted">{h.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#quote" className="btn btn-white">{h.ctaProject}</Link>
-              <Link href={href(lang, '/projects')} className="btn btn-on-dark">{h.ctaPortfolio}</Link>
+              <Link href="#quote" className="btn btn-primary">{h.ctaProject}</Link>
+              <Link href={href(lang, '/projects')} className="btn btn-ghost">{h.ctaPortfolio}</Link>
             </div>
           </div>
         </div>
@@ -42,7 +42,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <div className="container-x relative z-[1] mt-8 md:mt-10">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">
             {h.stats.map(([n, label]) => (
-              <div key={n}><dt className="gold-text text-2xl font-semibold md:text-3xl">{n}</dt><dd className="text-sm text-white/80">{label}</dd></div>
+              <div key={n}><dt className="text-brand text-2xl font-semibold md:text-3xl">{n}</dt><dd className="text-sm text-muted">{label}</dd></div>
             ))}
           </dl>
         </div>
