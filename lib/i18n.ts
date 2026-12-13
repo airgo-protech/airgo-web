@@ -40,7 +40,7 @@ const th = {
   signIn: 'ลงชื่อเข้าใช้ (ผู้ดูแล)',
   site: {
     title: 'แอร์โก้ โปร-เทค | รับเหมาติดตั้งระบบปรับอากาศ งานโครงการภาครัฐและเอกชน',
-    description: 'บริษัท แอร์โก้ โปร-เทค จำกัด รับเหมาออกแบบและติดตั้งระบบปรับอากาศงานโครงการ หน่วยงานราชการ รัฐวิสาหกิจ อาคารสำนักงาน โรงงาน และบ้านพักอาศัย ทั่วประเทศไทย พร้อมบำรุงรักษาและจัดหาแอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane ประสบการณ์กว่า 15 ปี',
+    description: 'บริษัท แอร์โก้ โปร-เทค จำกัด รับเหมาออกแบบและติดตั้งระบบปรับอากาศงานโครงการ หน่วยงานราชการ รัฐวิสาหกิจ อาคารสำนักงาน โรงงาน และบ้านพักอาศัย ทั่วประเทศไทย พร้อมบำรุงรักษาและจัดหาแอร์ Daikin, Tasaki, Samsung, LG, Midea, Trane ประสบการณ์กว่า 15 ปี',
     orgDescription: 'ผู้รับเหมาออกแบบและติดตั้งระบบปรับอากาศงานโครงการภาครัฐและเอกชน พร้อมบำรุงรักษาและจัดหาเครื่องปรับอากาศ',
   },
   footer: { about: (y: number) => `ออกแบบ ติดตั้ง และดูแลระบบปรับอากาศ งานโครงการภาครัฐและเอกชน ให้บริการทั่วประเทศไทย ตั้งแต่ปี ${y + 543}`, contact: 'ติดต่อ', menu: 'เมนู', tel: 'โทร', fax: 'แฟกซ์', mobile: 'มือถือ', email: 'อีเมล', hours: 'เวลาทำการ' },
@@ -51,13 +51,13 @@ const th = {
     ctaProject: 'ปรึกษาโครงการ', ctaPortfolio: 'ดูผลงานของเรา', heroAlt: 'ภาพวาดสำนักงานแอร์โก้ โปร-เทค และรถทีมช่าง',
     stats: [['15+', 'ปีประสบการณ์'], ['50+', 'พันธมิตรธุรกิจ'], ['5,000+', 'เครื่องที่ติดตั้ง'], ['ISO 9001:2015', 'มาตรฐานการทำงาน']],
     clientsTitle: 'หน่วยงานราชการและรัฐวิสาหกิจที่เราเคยดูแล',
-    projectsEyebrow: 'ผลงานโครงการ', projectsTitle: 'ได้รับความไว้วางใจจากองค์กรภาครัฐและเอกชน', allProjects: 'ดูผลงานทั้งหมด',
+    projectsEyebrow: 'ผลงานโครงการ', projectsTitle: 'ได้รับความไว้วางใจจากองค์กรภาครัฐและเอกชน', allProjects: (n: number) => `ดูผลงานทั้งหมด ${n} โครงการ`,
     processEyebrow: 'วิธีทำงาน', processTitle: 'ดูแลตั้งแต่สำรวจหน้างานจนถึงหลังส่งมอบ',
     servicesEyebrow: 'บริการของเรา', servicesTitle: 'ครบทุกส่วนของงานระบบปรับอากาศ',
     paths: [
+      { path: '/products', title: 'จัดหาเครื่องปรับอากาศ', body: 'จัดหาแอร์หลายแบรนด์ตามสเปกงาน ทั้งพร้อมติดตั้งและไม่รวมติดตั้ง สำหรับโครงการและผู้รับเหมา', cta: 'ดูสินค้า' },
       { path: '/project-work', title: 'ออกแบบและติดตั้งโครงการ', body: 'สำรวจหน้างาน คำนวณโหลด ออกแบบระบบ จัดทำ BOQ ติดตั้ง ทดสอบ และส่งมอบตามสัญญา', cta: 'ดูงานโครงการ' },
       { path: '/contact', title: 'บำรุงรักษาและซ่อมระบบ', body: 'สัญญาบำรุงรักษา (MA) รายปี ล้าง ตรวจเช็ก และซ่อมระบบปรับอากาศของอาคารและหน่วยงาน', cta: 'ติดต่อทีมงาน' },
-      { path: '/products', title: 'จัดหาเครื่องปรับอากาศ', body: 'จัดหาแอร์หลายแบรนด์ตามสเปกงาน ทั้งพร้อมติดตั้งและไม่รวมติดตั้ง สำหรับโครงการและผู้รับเหมา', cta: 'ดูสินค้า' },
     ],
     brandsEyebrow: 'แบรนด์ที่ใช้ในงาน', brandsTitle: 'เลือกแบรนด์ให้ตรงสเปกโครงการ',
   },
@@ -65,7 +65,7 @@ const th = {
   crumbsHome: 'หน้าแรก',
   products: {
     title: 'แอร์ทุกรุ่น พร้อมติดตั้ง หรือไม่รวมติดตั้ง', metaTitle: 'สินค้า แอร์ทุกรุ่น พร้อมติดตั้ง หรือไม่รวมติดตั้ง',
-    metaDescription: 'แอร์ Tasaki, Daikin, Samsung, LG, Midea, Trane ทุกประเภท ติดผนัง ตั้ง/แขวน ฝังฝ้า ซ่อนในฝ้า ตู้ตั้งพื้น ซื้อพร้อมติดตั้ง หรือไม่รวมติดตั้งราคาส่งสำหรับผู้รับเหมา',
+    metaDescription: 'แอร์ Daikin, Tasaki, Samsung, LG, Midea, Trane ทุกประเภท ติดผนัง ตั้ง/แขวน ฝังฝ้า ซ่อนในฝ้า ตู้ตั้งพื้น ซื้อพร้อมติดตั้ง หรือไม่รวมติดตั้งราคาส่งสำหรับผู้รับเหมา',
     intro: 'สำหรับบ้าน ร้านค้า สำนักงาน รวมถึงผู้รับเหมาและช่างที่มีทีมติดตั้งเอง',
     points: [
       ['พร้อมติดตั้ง หรือไม่รวมติดตั้ง', 'เลือกได้ทั้งแบบติดตั้งโดยทีมช่างของเรา หรือรับเฉพาะเครื่องไปติดตั้งเอง'],
@@ -78,8 +78,8 @@ const th = {
     quoteTitle: 'ขอราคาแอร์ไม่รวมติดตั้ง', quoteBody: 'แจ้งแบรนด์ รุ่น ขนาด BTU และจำนวนเครื่อง เราจะส่งราคากลับภายในวันทำการ',
   },
   brands: {
-    metaTitle: 'แบรนด์แอร์ที่จำหน่าย Tasaki Daikin Samsung LG Midea Trane',
-    metaDescription: 'แอร์โก้ โปร-เทค จำหน่ายและติดตั้งแอร์ Tasaki, Daikin, Samsung, LG, Midea และ Trane ทั้งปลีก ส่ง และงานโครงการ',
+    metaTitle: 'แบรนด์แอร์ที่จำหน่าย Daikin Tasaki Samsung LG Midea Trane',
+    metaDescription: 'แอร์โก้ โปร-เทค จำหน่ายและติดตั้งแอร์ Daikin, Tasaki, Samsung, LG, Midea และ Trane ทั้งปลีก ส่ง และงานโครงการ',
     title: 'แบรนด์แอร์ที่เราจำหน่ายและติดตั้ง', intro: 'เลือกแบรนด์ที่ต้องการ หรือส่งสเปกงานให้ทีมขายช่วยเปรียบเทียบราคาให้',
     count: (n: number) => `${n} รุ่นในแคตตาล็อก`, ask: 'สอบถามรุ่นและราคา',
     brandMetaTitle: (b: string) => `แอร์ ${b} ราคา พร้อมติดตั้ง และราคาส่ง`,
@@ -113,6 +113,7 @@ const th = {
     title: 'ติดตั้งแอร์งานโครงการ ภาครัฐ & เอกชน',
     intro: 'ตั้งแต่ให้คำปรึกษา ออกแบบ ไปจนถึงติดตั้งและดูแลหลังการขาย สำหรับหน่วยงานราชการ รัฐวิสาหกิจ อาคารสำนักงาน โรงงาน และโครงการขนาดใหญ่',
     stepsTitle: 'ขั้นตอนการทำงาน',
+    stepsShort: ['สำรวจ', 'ออกแบบ', 'เสนอราคา', 'ติดตั้ง', 'ส่งมอบ'], // one word each, for the phone layout
     steps: [
       ['สำรวจหน้างาน', 'ทีมวิศวกรสำรวจพื้นที่จริง วัดขนาดห้อง ตรวจโครงสร้าง ไฟฟ้า และแนวท่อ'],
       ['คำนวณโหลดและออกแบบ', 'คำนวณภาระความเย็น เลือกระบบที่เหมาะ (Split, Cassette, Duct, VRF, Chiller) พร้อมแบบติดตั้ง'],
@@ -185,7 +186,7 @@ const en: Dict = {
   signIn: 'Staff sign-in',
   site: {
     title: 'Airgo Pro-Tech | Air-Conditioning Contractor for Projects in Thailand',
-    description: 'Airgo Pro-Tech Co., Ltd. designs and installs air-conditioning systems for government agencies, state enterprises, offices, factories and homes nationwide across Thailand, with maintenance and supply of Tasaki, Daikin, Samsung, LG, Midea and Trane units. Over 15 years of experience.',
+    description: 'Airgo Pro-Tech Co., Ltd. designs and installs air-conditioning systems for government agencies, state enterprises, offices, factories and homes nationwide across Thailand, with maintenance and supply of Daikin, Tasaki, Samsung, LG, Midea and Trane units. Over 15 years of experience.',
     orgDescription: 'Contractor designing and installing air-conditioning systems for government and private projects, with maintenance and equipment supply.',
   },
   footer: { about: (y: number) => `Air-conditioning design, installation and maintenance for government and private projects, nationwide across Thailand, since ${y}.`, contact: 'Contact', menu: 'Menu', tel: 'Tel', fax: 'Fax', mobile: 'Mobile', email: 'Email', hours: 'Hours' },
@@ -196,13 +197,13 @@ const en: Dict = {
     ctaProject: 'Discuss your project', ctaPortfolio: 'View our work', heroAlt: 'Illustration of the Airgo Pro-Tech office and service trucks',
     stats: [['15+', 'Years of experience'], ['50+', 'Business partners'], ['5,000+', 'Units installed'], ['ISO 9001:2015', 'Quality management']],
     clientsTitle: 'Government agencies and state enterprises we have worked for',
-    projectsEyebrow: 'Project portfolio', projectsTitle: 'Trusted by government and private organisations', allProjects: 'View full portfolio',
+    projectsEyebrow: 'Project portfolio', projectsTitle: 'Trusted by government and private organisations', allProjects: (n: number) => `View all ${n} projects`,
     processEyebrow: 'How we work', processTitle: 'With you from site survey to after-sales care',
     servicesEyebrow: 'Our services', servicesTitle: 'Every part of an air-conditioning project',
     paths: [
+      { path: '/products', title: 'Equipment supply', body: 'Air conditioners from several brands to your specification, installed or unit only, for projects and contractors.', cta: 'View products' },
       { path: '/project-work', title: 'Project design & installation', body: 'Site survey, load calculation, system design, BOQ, installation, testing and handover to contract.', cta: 'Project work' },
       { path: '/contact', title: 'Maintenance & repair', body: 'Annual maintenance (MA) contracts, cleaning, inspection and repair for buildings and organisations.', cta: 'Contact our team' },
-      { path: '/products', title: 'Equipment supply', body: 'Air conditioners from several brands to your specification, installed or unit only, for projects and contractors.', cta: 'View products' },
     ],
     brandsEyebrow: 'Brands we work with', brandsTitle: 'The right brand for your project spec',
   },
@@ -210,7 +211,7 @@ const en: Dict = {
   crumbsHome: 'Home',
   products: {
     title: 'All models, installed or unit only', metaTitle: 'Products: Air Conditioners Installed or Unit Only',
-    metaDescription: 'Tasaki, Daikin, Samsung, LG, Midea and Trane air conditioners: wall mounted, ceiling/floor, cassette, ceiling concealed and floor standing. Buy installed, or unit only at trade prices.',
+    metaDescription: 'Daikin, Tasaki, Samsung, LG, Midea and Trane air conditioners: wall mounted, ceiling/floor, cassette, ceiling concealed and floor standing. Buy installed, or unit only at trade prices.',
     intro: 'For homes, shops and offices, and for contractors and installers with their own crews.',
     points: [
       ['Installed or unit only', 'Have our technicians install it, or take the units and install them yourself.'],
@@ -223,8 +224,8 @@ const en: Dict = {
     quoteTitle: 'Request unit-only pricing', quoteBody: 'Tell us the brand, model, BTU size and quantity and we will send pricing within one business day.',
   },
   brands: {
-    metaTitle: 'Air Conditioner Brands: Tasaki, Daikin, Samsung, LG, Midea, Trane',
-    metaDescription: 'Airgo Pro-Tech sells and installs Tasaki, Daikin, Samsung, LG, Midea and Trane air conditioners: retail, trade and project supply.',
+    metaTitle: 'Air Conditioner Brands: Daikin, Tasaki, Samsung, LG, Midea, Trane',
+    metaDescription: 'Airgo Pro-Tech sells and installs Daikin, Tasaki, Samsung, LG, Midea and Trane air conditioners: retail, trade and project supply.',
     title: 'Brands we sell and install', intro: 'Pick a brand, or send us your spec and our sales team will compare prices for you.',
     count: (n: number) => `${n} models in catalogue`, ask: 'Ask for models & prices',
     brandMetaTitle: (b: string) => `${b} Air Conditioners: Prices, Installation & Trade`,
@@ -258,6 +259,7 @@ const en: Dict = {
     title: 'Air-conditioning for government & private projects',
     intro: 'From consulting and design to installation and after-sales care, for government agencies, state enterprises, offices, factories and large developments.',
     stepsTitle: 'How we work',
+    stepsShort: ['Survey', 'Design', 'Quote', 'Install', 'Handover'], // one word each, for the phone layout
     steps: [
       ['Site survey', 'Our engineers survey the site: room sizes, structure, electrical supply and pipe routes.'],
       ['Load calculation & design', 'Cooling-load calculation and the right system (Split, Cassette, Duct, VRF, Chiller) with installation drawings.'],

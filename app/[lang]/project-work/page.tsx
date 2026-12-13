@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { StepTabs } from '@/components/StepTabs'
 import { PageHeader } from '@/components/PageHeader'
 import { CtaQuote } from '@/components/CtaQuote'
 import { JsonLd } from '@/components/JsonLd'
@@ -24,7 +25,8 @@ export default async function ProjectWorkPage({ params }: PageProps<'/[lang]/pro
       <PageHeader lang={lang} crumbs={[{ href: href(lang, '/project-work'), label: d.nav.projectWork }]} eyebrow={d.nav.projectWork} title={t.title} intro={t.intro} />
       <section className="container-x py-12">
         <h2 className="text-2xl font-bold text-heading">{t.stepsTitle}</h2>
-        <ol className="mt-6 grid gap-4 md:grid-cols-5">
+        <StepTabs steps={t.steps} short={t.stepsShort} label={t.stepsTitle} className="mt-6 lg:hidden" />
+        <ol className="mt-6 hidden gap-4 lg:grid lg:grid-cols-5">
           {t.steps.map(([a, b], i) => (
             <li key={a} className="rounded-2xl border border-rule bg-card p-5"><p className="text-sm font-bold text-brand">0{i + 1}</p><p className="mt-1 font-semibold text-heading">{a}</p><p className="mt-2 text-sm text-muted">{b}</p></li>
           ))}

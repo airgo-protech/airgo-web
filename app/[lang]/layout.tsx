@@ -75,7 +75,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '17:00' }],
     areaServed: AREA_SERVED_LD,
     sameAs: [company.facebook, ...(company.lineId ? [lineHref(company.lineId)] : [])],
-    brand: ['Tasaki', 'Daikin', 'Samsung', 'LG', 'Midea', 'Trane'].map((name) => ({ '@type': 'Brand', name })),
+    brand: ['Daikin', 'Tasaki', 'Samsung', 'LG', 'Midea', 'Trane'].map((name) => ({ '@type': 'Brand', name })),
     description: `${t.site.orgDescription} ${fullAddress()}`,
   }
 

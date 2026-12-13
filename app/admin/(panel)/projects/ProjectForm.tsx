@@ -30,7 +30,7 @@ export function ProjectForm({ project, returnTo }: { project?: P; returnTo?: str
         </label>
         <label className={labelCls}>แบรนด์แอร์
           <input name="brandName" list="brands" defaultValue={p?.brandName} className={inputCls} />
-          <datalist id="brands">{['Tasaki', 'Daikin', 'Samsung', 'LG', 'Midea', 'Trane'].map((b) => <option key={b} value={b} />)}</datalist>
+          <datalist id="brands">{['Daikin', 'Tasaki', 'Samsung', 'LG', 'Midea', 'Trane'].map((b) => <option key={b} value={b} />)}</datalist>
         </label>
         <label className={labelCls}>ชนิด / ขนาด<input name="unitType" defaultValue={p?.unitType} className={inputCls} placeholder="เช่น VRF, Inverter, 13,000–60,000 BTU" /></label>
         <label className={labelCls}>จำนวนเครื่อง<input name="units" type="number" min={1} defaultValue={p?.units ?? ''} className={inputCls} /></label>

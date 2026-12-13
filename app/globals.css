@@ -22,6 +22,7 @@
   /* metallic silver sweep: highlight → steel → highlight (big text, logo, accent surfaces); keep in step with Logo.tsx */
   --gold-grad: linear-gradient(115deg, #ffffff 0%, #e6eaef 25%, #c9d0d9 50%, #f8fafc 72%, #d5dbe3 100%);
   --brand-deep: #a51f24;
+  --red-band: linear-gradient(105deg, #dc262d 0%, #c81f27 100%);  /* big red sections: the bright logo red, never maroon */
   --tasaki: #0074a2;
   --line: #06c755;
   --img: #f3f5f8;       /* product photo backdrop: stays light so white studio shots don't box */
@@ -35,7 +36,8 @@
   :root:not([data-theme="light"]) {
     --page: #0f1115; --surface: #161920; --card: #1a1d24; --ink: #e6e8ec; --heading: #f4f5f7;
     --muted: #9aa1ad; --rule: #2a2e37; --brand: #e5434a; --brand-hover: #f05a60; --brand-soft: #451a1f; --brand-fill: #c8282f;
-    --dark: #0a0b0e; --dark-2: #15171c; --tasaki: #4fb6e3; --img: #e4e8ee;
+    --dark: #0a0b0e; --dark-2: #15171c; --red-band: #1a1d24;
+    --flow-top: #12151a; --flow-end: #0c0e12; --flow-glow: rgb(96 112 138 / .34); --coin: radial-gradient(circle at 50% 35%, #ffffff 55%, #dfe5ec 100%); --coin-size: 116px; --coin-pad: 17px; --coin-scale-sm: .74; --tasaki: #4fb6e3; --img: #e4e8ee;
     --logo-mark: url(#airgo-gold); --logo-badge: #ffffff; --logo-badge-text: #a51f24;
     color-scheme: dark;
   }
@@ -43,7 +45,8 @@
 :root[data-theme="dark"] {
   --page: #0f1115; --surface: #161920; --card: #1a1d24; --ink: #e6e8ec; --heading: #f4f5f7;
   --muted: #9aa1ad; --rule: #2a2e37; --brand: #e5434a; --brand-hover: #f05a60; --brand-soft: #451a1f; --brand-fill: #c8282f;
-  --dark: #0a0b0e; --dark-2: #15171c; --tasaki: #4fb6e3; --img: #e4e8ee;
+  --dark: #0a0b0e; --dark-2: #15171c; --red-band: #1a1d24;
+    --flow-top: #12151a; --flow-end: #0c0e12; --flow-glow: rgb(96 112 138 / .34); --coin: radial-gradient(circle at 50% 35%, #ffffff 55%, #dfe5ec 100%); --coin-size: 116px; --coin-pad: 17px; --coin-scale-sm: .74; --tasaki: #4fb6e3; --img: #e4e8ee;
   --logo-mark: url(#airgo-gold); --logo-badge: #ffffff; --logo-badge-text: #a51f24;
   color-scheme: dark;
 }
@@ -63,6 +66,7 @@
   --color-brand-hover: var(--brand-hover);
   --color-brand-soft: var(--brand-soft);
   --color-brand-fill: var(--brand-fill);
+  --color-brand-deep: var(--brand-deep);
   --color-dark: var(--dark);
   --color-dark-2: var(--dark-2);
   --color-gold: var(--gold);
@@ -127,11 +131,17 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
      the background: deep red with silver read as the Royal Thai Police colours. */
   .band { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--page) 0%, var(--surface) 100%); }
   /* Page headers: the logo's slanted bars at the right edge. */
-  .band-bars::after { content: ""; position: absolute; inset-block: 0; right: 0; width: 24%; opacity: .95;
+  .band-bars::after { content: ""; position: absolute; inset-block: 0; right: 0; width: 30%; opacity: .95;
     background: var(--brand-fill); clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); }
-  .band-bars::before { content: ""; position: absolute; inset-block: 0; right: 0; width: 24%;
+  .band-bars::before { content: ""; position: absolute; inset-block: 0; right: 0; width: 30%;
     background: var(--rule); clip-path: polygon(42% 0, 56% 0, 32% 100%, 18% 100%); }
   @media (max-width: 1279px) { .band-bars::before, .band-bars::after { display: none; } .band-bars { border-bottom: 3px solid var(--brand-fill); } }
+  /* Solid red section (home stats, process) in light theme; a quiet dark grey in dark theme. */
+  .red-band { background: var(--red-band); color: #fff; }
+  .red-band .eyebrow::before { background: #fff; }
+  /* Red edge that follows the slant of the hero picture. */
+  .hero-edge { display: none; }
+  @media (min-width: 1024px) { .hero-edge { display: block; position: absolute; inset-block: 0; right: 0; width: 56%; transform: translateX(-26px); background: var(--brand-fill); clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); } }
   /* Hero illustration: full width on phones; from lg up its left edge is cut on the logo's slant. */
   @media (min-width: 1024px) { .hero-photo { clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); } }
   .prose-th p { line-height: 1.85; }
@@ -179,8 +189,8 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
   position: relative;
   overflow: clip;
   background:
-    radial-gradient(38rem 11rem at 50% 64%, #ffffff 0%, rgb(255 255 255 / 0) 100%),
-    linear-gradient(180deg, #f3f4f6 0%, #e3e6ea 100%);
+    radial-gradient(38rem 11rem at 50% 64%, var(--flow-glow, #ffffff) 0%, transparent 100%),
+    linear-gradient(180deg, var(--flow-top, #f3f4f6) 0%, var(--flow-end, #e3e6ea) 100%);
 }
 .logo-flow ul {
   position: relative;
@@ -200,7 +210,9 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
     logo-swell var(--time) ease-in-out infinite;
   animation-delay: calc(var(--i) * var(--time) / var(--n) * -1);
 }
-.logo-flow a { position: relative; display: block; height: 100%; }
+/* Dark theme: many emblems are dark line art, so each one sits on a round white coin (--coin* are only set there). */
+.logo-flow a { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: var(--coin-size, 100%); height: var(--coin-size, 100%); border-radius: var(--coin-size, 0); background: var(--coin, none); }
+.logo-flow img { inset: var(--coin-pad, 0px) !important; width: calc(100% - 2 * var(--coin-pad, 0px)) !important; height: calc(100% - 2 * var(--coin-pad, 0px)) !important; }
 .logo-flow ul:hover li, .logo-flow ul:focus-within li { animation-play-state: paused; }
 /* keyboard: bring the focused emblem to the centre, wherever it was */
 .logo-flow ul:has(a:focus-visible) li { opacity: 0.15; }
@@ -217,6 +229,7 @@ body { background: var(--page); color: var(--ink); -webkit-font-smoothing: antia
   .logo-flow { --gap: 132px; }
   .logo-flow ul { height: 130px; }
   .logo-flow li { width: 104px; height: 78px; margin: -39px 0 0 -52px; }
+  .logo-flow a { scale: var(--coin-scale-sm, 1); }
 }
 /* no motion wanted: the same line, standing still, swiped by hand */
 @media (prefers-reduced-motion: reduce) {

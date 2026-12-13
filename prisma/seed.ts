@@ -25,12 +25,12 @@ import { projects } from '../data/projects'
 import articles from '../data/articles.json'
 
 const brands: { slug: string; name: string; featured?: boolean; sortOrder: number; logo?: string; tagline: string; taglineEn?: string; description: string; descriptionEn?: string }[] = [
-  { slug: 'tasaki', name: 'Tasaki', featured: true, sortOrder: 0, logo: '/brands/logos/tasaki.png',
+  { slug: 'tasaki', name: 'Tasaki', featured: true, sortOrder: 1, logo: '/brands/logos/tasaki.png',
     tagline: 'แอร์ไทยมาตรฐาน มอก. ผลิตในประเทศไทย อะไหล่พร้อม',
     taglineEn: 'Thai-made, TIS-certified, parts always in stock',
     descriptionEn: 'Tasaki is a Thai air-conditioning brand manufactured in Thailand, covering residential, commercial and project systems: wall mounted, ceiling/floor, cassette, ceiling concealed and floor standing.',
     description: 'Tasaki แอร์แบรนด์ไทยที่ผลิตในประเทศไทย ครบทั้งแอร์บ้าน แอร์พาณิชย์ และระบบสำหรับงานโครงการ ตั้งแต่ติดผนัง ตั้ง/แขวน ฝังฝ้า ซ่อนในฝ้า ไปจนถึงตู้ตั้งพื้น' },
-  { slug: 'daikin', logo: '/brands/logos/daikin.svg', name: 'Daikin', sortOrder: 1,
+  { slug: 'daikin', logo: '/brands/logos/daikin.svg', name: 'Daikin', sortOrder: 0,
     tagline: 'แอร์ญี่ปุ่น ผู้เชี่ยวชาญเครื่องปรับอากาศ ผลิตในประเทศไทย',
     taglineEn: "Japan's air-conditioning specialist, made in Thailand",
     description: 'Daikin ผู้เชี่ยวชาญด้านเครื่องปรับอากาศจากญี่ปุ่น ผลิตในประเทศไทย ครบทั้งแอร์บ้านติดผนังอินเวอร์เตอร์ และแอร์พาณิชย์ Sky Air แบบฝังฝ้ากระจายลมรอบทิศทาง แขวนใต้ฝ้า ต่อท่อลม และตู้ตั้งพื้น',
