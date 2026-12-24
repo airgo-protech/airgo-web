@@ -31,8 +31,8 @@ export const company = {
   phone: '083-817-5550',
   // Who answers the main number, shown beside it in contact details.
   phoneRole: {
-    th: 'Sales Engineer ผู้ช่วยออกแบบและประเมินราคา',
-    en: 'Sales Engineer: design help and price estimates',
+    th: 'ฝ่ายขาย',
+    en: 'Sales',
   },
   // Office landline (added 2026-12-24), listed next to the main number in contact details.
   landline: '02-510-8340',
