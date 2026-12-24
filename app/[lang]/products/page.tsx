@@ -37,15 +37,16 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
       <section className="container-x grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         {t.points.map(([a, b]) => <div key={a} className="rounded-2xl border border-rule bg-card p-5"><p className="font-semibold text-heading">{a}</p><p className="mt-2 text-sm text-muted">{b}</p></div>)}
       </section>
-      <div className="container-x pb-2"><ProductFilter brands={brands} rootId="product-list" t={t.filter} /></div>
-      <nav aria-label={t.categoriesLabel} className="sticky top-16 z-30 border-y border-rule bg-page/95 backdrop-blur">
-        <div className="container-x flex gap-2 overflow-x-auto py-3 text-sm">
-          {types.map((ty) => <a key={ty.slug} data-pf-nav={ty.slug} href={`#${ty.slug}`} className="shrink-0 border border-rule px-3 py-1.5 text-ink hover:border-brand hover:text-brand">{shortType(lang, ty.nameTh, ty.nameEn)}</a>)}
-        </div>
-      </nav>
-      <div id="product-list" className="container-x py-6">
+      <ProductFilter brands={brands} rootId="product-list" t={t.filter}>
+        <nav aria-label={t.categoriesLabel}>
+          <div className="container-x flex gap-2 overflow-x-auto py-3 text-sm">
+            {types.map((ty) => <a key={ty.slug} data-pf-nav={ty.slug} href={`#${ty.slug}`} className="shrink-0 border border-rule px-3 py-1.5 text-ink hover:border-brand hover:text-brand">{shortType(lang, ty.nameTh, ty.nameEn)}</a>)}
+          </div>
+        </nav>
+      </ProductFilter>
+      <div id="product-list" className="container-x scroll-mt-44 py-6">
         {types.map((ty) => (
-          <section key={ty.slug} id={ty.slug} data-pf-section className="scroll-mt-32 py-6">
+          <section key={ty.slug} id={ty.slug} data-pf-section className="scroll-mt-44 py-6">
             <h2 className="text-2xl font-bold text-heading">{pick(lang, ty.nameTh, ty.nameEn)}</h2>
             {lang === 'th' && <p className="text-sm text-muted">{ty.nameEn}</p>}
             <div className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
