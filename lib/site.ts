@@ -20,18 +20,25 @@ export const company = {
   short: 'Airgo Pro-Tech',
   founded: 2009,
   address: {
-    street: '77/24 ซอยรามอินทรา 40',
+    street: '77/24-25 ซอยรามอินทรา 40',
     subdistrict: 'แขวงนวลจันทร์',
     district: 'เขตบึงกุ่ม',
     province: 'กรุงเทพมหานคร',
     postalCode: '10230',
   },
   mapUrl: 'https://maps.app.goo.gl/gDLUtGwuW5THPb9s8',
-  // The only public number (confirmed 2026-11-30); the old landline, fax and mobile numbers were retired.
+  // Main number, used by every call button.
   phone: '083-817-5550',
+  // Who answers the main number, shown beside it in contact details.
+  phoneRole: {
+    th: 'Sales Engineer ผู้ช่วยออกแบบและประเมินราคา',
+    en: 'Sales Engineer: design help and price estimates',
+  },
+  // Office landline (added 2026-12-24), listed next to the main number in contact details.
+  landline: '02-510-8340',
   // LINE Official Account — shown as the main chat CTA (mobile bar, contact page).
   lineId: '@119iitzf',
-  email: 'airgo.thailand@gmail.com',
+  email: 'airgo.com@gmail.com',
   facebook: 'https://www.facebook.com/profile.php?id=61554461707637',
   hours: 'จันทร์–เสาร์ 08:00–17:00',
   certifications: ['ISO 9001:2015'],

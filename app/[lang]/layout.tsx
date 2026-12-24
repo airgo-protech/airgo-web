@@ -61,7 +61,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
     url: SITE_URL,
     logo: `${SITE_URL}/brand/airgo-protech-logo.png`,
     email: company.email,
-    telephone: company.phone,
+    telephone: [company.phone, company.landline],
     foundingDate: String(company.founded),
     address: {
       '@type': 'PostalAddress',

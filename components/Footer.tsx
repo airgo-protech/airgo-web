@@ -18,7 +18,8 @@ export function Footer({ lang }: { lang: Locale }) {
         <div className="text-sm leading-7">
           <p className="mb-2 font-semibold text-white">{f.contact}</p>
           <address className="not-italic">{fullAddress()}</address>
-          <p>{f.tel} <a className="hover:text-white" href={telHref(company.phone)}>{company.phone}</a></p>
+          <p>{f.tel} <a className="hover:text-white" href={telHref(company.phone)}>{company.phone}</a> ({company.phoneRole[lang]})</p>
+          <p>{f.tel} <a className="hover:text-white" href={telHref(company.landline)}>{company.landline}</a></p>
           {company.lineId && <p>LINE <a className="hover:text-white" href={lineHref(company.lineId)} target="_blank" rel="noopener">{company.lineId}</a></p>}
           <p>{f.email} <a className="hover:text-white" href={`mailto:${company.email}`}>{company.email}</a></p>
           <p>{f.hours} {lang === 'en' ? 'Mon–Sat 08:00–17:00' : company.hours}</p>

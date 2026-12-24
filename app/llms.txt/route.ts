@@ -19,7 +19,7 @@ export async function GET() {
     '',
     `- พื้นที่ให้บริการ: ${SERVICE_AREA.th} (${SERVICE_AREA.en})`,
     `- ที่อยู่: ${fullAddress()}`,
-    `- โทร: ${company.phone}`,
+    `- โทร: ${company.phone} (${company.phoneRole.th}), ${company.landline}`,
     ...(company.lineId ? [`- LINE: ${company.lineId}`] : []),
     `- อีเมล: ${company.email}`,
     `- เวลาทำการ: ${company.hours}`,
