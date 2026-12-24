@@ -84,18 +84,20 @@ export function PriceTable({ specs, costLocked }: { specs: Spec[]; costLocked: b
     const byModel = new Map(specs.map((s) => [s.unitModel, s.id]))
     const next = { ...edits }
     const unknown: string[] = []
-    let found = 0
+    let found = 0, shownChanges = 0
     for (const { model, cells } of csv.rows) {
       const id = byModel.get(model)
       if (!id) { unknown.push(model); continue }
       if (costLocked) delete cells.priceCost
       found++
+      const s = specs.find((x) => x.id === id)!
+      if ((['priceFull', 'pricePublic'] as const).some((f) => cells[f] && parse(cells[f]) !== s[f])) shownChanges++
       next[id] = { ...next[id], ...cells }
     }
     if (!found) return setResult({ error: 'ไม่พบรุ่นในหน้านี้จากไฟล์' })
     setEdits(next)
     const list = (label: string, models: string[]) => (models.length ? ` · ${label} ${models.length}: ${models.slice(0, 3).join(', ')}${models.length > 3 ? '…' : ''}` : '')
-    setResult({ ok: `อ่านไฟล์แล้ว พบ ${found} ขนาดในหน้านี้ ตรวจแล้วกดบันทึก${list('ไม่พบในหน้านี้', unknown)}${list('ราคาไม่ถูกต้อง', csv.bad)}` })
+    setResult({ ok: `อ่านไฟล์แล้ว พบ ${found} ขนาดในหน้านี้ ตรวจแล้วกดบันทึก${shownChanges ? ` · ราคาที่ลูกค้าเห็นจะเปลี่ยน ${shownChanges} ขนาด` : ''}${list('ไม่พบในหน้านี้', unknown)}${list('ราคาไม่ถูกต้อง', csv.bad)}` })
   }
 
   const save = () => start(async () => {

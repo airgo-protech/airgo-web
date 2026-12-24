@@ -1,8 +1,8 @@
 // Reads the price form filled in Excel and saved as CSV (admin price page).
-export type PriceCsvField = 'priceCost' | 'refListPrice' | 'refModernair' | 'refHomepro'
+export type PriceCsvField = 'priceCost' | 'refListPrice' | 'priceFull' | 'pricePublic' | 'refModernair' | 'refHomepro'
 export type PriceCsvRow = { model: string; cells: Partial<Record<PriceCsvField, string>> }
 
-const HEADERS: Record<PriceCsvField, string> = { priceCost: 'ราคาทุน', refListPrice: 'ราคาเต็ม', refModernair: 'ModernAir', refHomepro: 'HomePro' }
+const HEADERS: Record<PriceCsvField, string> = { priceCost: 'ราคาทุน', refListPrice: 'ราคาเต็ม', priceFull: 'ราคาโชว์เต็ม', pricePublic: 'ราคาโชว์ลด', refModernair: 'ModernAir', refHomepro: 'HomePro' }
 
 /** Excel saves "CSV UTF-8" or, on Thai Windows, plain CSV in windows-874. */
 export function decodeCsv(bytes: ArrayBuffer) {
