@@ -2,6 +2,7 @@ import { prisma } from '@/lib/db'
 import { SITE_URL, SERVICE_AREA, company, fullAddress } from '@/lib/site'
 import { getIndexedSizePages, sizePath } from '@/lib/btu'
 import { defaultBtu, productPath } from '@/lib/productPath'
+import { CATALOG_OPEN } from '@/lib/catalogOpen'
 import { getDict, shortType } from '@/lib/i18n'
 import { btuRange } from '@/lib/catalog'
 
@@ -37,20 +38,22 @@ export async function GET() {
     `- ${getDict('th').install.price} ${getDict('th').install.promise}`,
     '',
     '## หน้าหลัก',
-    `- [สินค้า](${SITE_URL}/products): แอร์ทุกรุ่น พร้อมติดตั้งหรือไม่รวมติดตั้ง`,
+    ...(CATALOG_OPEN ? [`- [สินค้า](${SITE_URL}/products): แอร์ทุกรุ่น พร้อมติดตั้งหรือไม่รวมติดตั้ง`] : []),
     `- [งานโครงการ](${SITE_URL}/project-work): ติดตั้งแอร์งานโครงการภาครัฐและเอกชน`,
     `- [ผลงาน](${SITE_URL}/projects): ผลงานที่ผ่านมา`,
     `- [ติดต่อ / ขอใบเสนอราคา](${SITE_URL}/contact)`,
     `- English version: ${SITE_URL}/en (all pages are also available in English under /en/...)`,
     '',
-    '## ราคาแอร์ตามแบรนด์ ชนิด และขนาด BTU',
-    ...sizes.map((x) => `- [ราคาแอร์ ${[x.brandName, typeName(x.type), x.system === 'fixspeed' ? 'Fix Speed' : x.system && 'Inverter', x.size].filter(Boolean).join(' ')} BTU](${SITE_URL}${sizePath(x)})`),
-    '',
-    '## รุ่นแอร์',
-    'ตัวเลขท้ายลิงก์คือขนาด BTU เปลี่ยนเป็นขนาดอื่นของรุ่นนั้นเพื่อเปิดราคาและสเปกของขนาดนั้น',
-    '',
-    ...products.map((p) => `- [${p.brand.name} ${p.model}](${SITE_URL}${productPath(p, defaultBtu(p.specs))}): ${p.nameTh} ${btuRange(p.btu)}${retail(p.specs) && ` | ราคาขายปลีก: ${retail(p.specs)}`}`),
-    '',
+    ...(CATALOG_OPEN ? [
+      '## ราคาแอร์ตามแบรนด์ ชนิด และขนาด BTU',
+      ...sizes.map((x) => `- [ราคาแอร์ ${[x.brandName, typeName(x.type), x.system === 'fixspeed' ? 'Fix Speed' : x.system && 'Inverter', x.size].filter(Boolean).join(' ')} BTU](${SITE_URL}${sizePath(x)})`),
+      '',
+      '## รุ่นแอร์',
+      'ตัวเลขท้ายลิงก์คือขนาด BTU เปลี่ยนเป็นขนาดอื่นของรุ่นนั้นเพื่อเปิดราคาและสเปกของขนาดนั้น',
+      '',
+      ...products.map((p) => `- [${p.brand.name} ${p.model}](${SITE_URL}${productPath(p, defaultBtu(p.specs))}): ${p.nameTh} ${btuRange(p.btu)}${retail(p.specs) && ` | ราคาขายปลีก: ${retail(p.specs)}`}`),
+      '',
+    ] : []),
     '## ผลงานตัวอย่าง',
     ...projects.map((p) => `- ${p.title}: ${p.summary}`),
     '',

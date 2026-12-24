@@ -183,7 +183,8 @@ const th = {
     readMore: 'อ่านต่อ', back: '← บทความทั้งหมด', more: 'บทความอื่นที่น่าอ่าน', thaiOnly: '',
     ctaTitle: 'ปรึกษาเรื่องแอร์กับทีมงาน', ctaBody: 'เลือกแอร์ ติดตั้ง ล้าง/ซ่อม หรืองานโครงการ ทักมาได้เลย',
   },
-  notFound: { title: 'ไม่พบหน้าที่ต้องการ', body: 'หน้านี้อาจถูกย้ายแล้ว ลองดูสินค้าหรือติดต่อทีมขาย', products: 'ดูสินค้า', contact: 'ติดต่อเรา' },
+  notFound: { title: 'ไม่พบหน้าที่ต้องการ', body: 'หน้านี้อาจถูกย้ายแล้ว ลองดูสินค้าหรือติดต่อทีมขาย', bodyNoCatalog: 'หน้านี้อาจถูกย้ายแล้ว ติดต่อทีมขายได้เลย', products: 'ดูสินค้า', contact: 'ติดต่อเรา' },
+  catalogUpdate: { title: 'กำลังอัปเดตรุ่นและราคาใหม่', intro: 'เราปรับปรุงรุ่นและราคาแอร์ทุกสิ้นปี ระหว่างนี้แจ้งแบรนด์ ขนาด และจำนวนที่ต้องการ ทีมขายจะส่งราคาล่าสุดให้โดยตรง' },
 }
 
 export type Dict = typeof th
@@ -346,7 +347,8 @@ const en: Dict = {
     readMore: 'Read', back: '← All articles', more: 'More articles', thaiOnly: 'Our articles are written in Thai.',
     ctaTitle: 'Talk to our air-conditioning team', ctaBody: 'Choosing a unit, installation, cleaning/repair or a project: get in touch.',
   },
-  notFound: { title: 'Page not found', body: 'This page may have moved. Try our products or contact sales.', products: 'View products', contact: 'Contact us' },
+  notFound: { title: 'Page not found', body: 'This page may have moved. Try our products or contact sales.', bodyNoCatalog: 'This page may have moved. Please contact sales.', products: 'View products', contact: 'Contact us' },
+  catalogUpdate: { title: 'New models and prices are on the way', intro: 'We update our models and prices at every year-end. Meanwhile, tell us the brand, size and quantity you need and our sales team will send you the latest price.' },
 }
 
 export const dictionaries: Record<Locale, Dict> = { th, en }

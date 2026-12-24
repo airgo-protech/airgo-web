@@ -7,6 +7,7 @@ import { StepTabs } from '@/components/StepTabs'
 import { BrandLogo } from '@/components/BrandLogo'
 import { company } from '@/lib/site'
 import { governmentClients } from '@/data/clients'
+import { CATALOG_OPEN } from '@/lib/catalogOpen'
 import { getDict, hasLocale, href, pick } from '@/lib/i18n'
 
 export const revalidate = 3600
@@ -31,7 +32,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             <p className="mt-5 max-w-xl text-lg lg:max-w-[25rem] xl:max-w-[28rem] leading-relaxed text-muted">{h.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="#quote" className="btn btn-primary">{h.ctaProject}</Link>
-              <Link href={href(lang, '/products')} className="btn btn-ghost">{h.ctaPrices}</Link>
+              {CATALOG_OPEN && <Link href={href(lang, '/products')} className="btn btn-ghost">{h.ctaPrices}</Link>}
             </div>
           </div>
         </div>
@@ -116,8 +117,9 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <p className="eyebrow">{h.servicesEyebrow}</p>
         <h2 className="mt-3 text-3xl font-bold text-heading md:text-4xl">{h.servicesTitle}</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {h.paths.map((x) => (
-            <Link key={x.path} href={href(lang, x.path)} className="cut group relative flex flex-col border border-rule bg-card p-6 transition hover:border-brand">
+          {/* while the catalogue is off, the supply card asks for a quote instead */}
+          {h.paths.map((x) => (CATALOG_OPEN || x.path !== '/products' ? x : { ...x, path: '/contact', cta: t.quoteCta })).map((x) => (
+            <Link key={x.title} href={href(lang, x.path)} className="cut group relative flex flex-col border border-rule bg-card p-6 transition hover:border-brand">
               <h3 className="text-xl font-bold text-heading">{x.title}</h3>
               <p className="mt-2 text-muted">{x.body}</p>
               <p className="mt-auto pt-5 font-semibold text-brand">{x.cta} →</p>
@@ -131,11 +133,15 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           <p className="eyebrow">{h.brandsEyebrow}</p>
           <h2 className="mt-3 text-3xl font-bold text-heading">{h.brandsTitle}</h2>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {brands.map((b) => (
+            {brands.map((b) => CATALOG_OPEN ? (
               <Link key={b.slug} href={href(lang, `/brands/${b.slug}`)} aria-label={b.name} title={b.name}
                 className="cut logo-tile group grid h-24 place-items-center border border-rule px-5 transition hover:border-brand">
                 <BrandLogo name={b.name} logo={b.logo} slug={b.slug} className="h-10 w-full max-w-[140px]" />
               </Link>
+            ) : (
+              <div key={b.slug} className="cut logo-tile grid h-24 place-items-center border border-rule px-5">
+                <BrandLogo name={b.name} logo={b.logo} slug={b.slug} className="h-10 w-full max-w-[140px]" />
+              </div>
             ))}
           </div>
         </div>
