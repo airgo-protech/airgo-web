@@ -1,6 +1,7 @@
 'use client'
 import { memo, useCallback, useEffect, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
+import { decodeCsv, parsePriceCsv } from '@/lib/priceCsv'
 import { savePrices, type PriceChange, type PriceResult } from './actions'
 
 type Field = 'priceCost' | 'refListPrice' | 'priceFull' | 'pricePublic' | 'refModernair' | 'refHomepro'
@@ -76,21 +77,25 @@ export function PriceTable({ specs, costLocked }: { specs: Spec[]; costLocked: b
     return () => window.removeEventListener('beforeunload', warn)
   }, [dirty])
 
-  // CSV: model (as in the table), cost, list price, ModernAir, HomePro. Only fills the boxes: nothing is saved until "บันทึก".
+  // Only fills the boxes: nothing is saved until "บันทึก".
   const importCsv = async (file: File) => {
+    const csv = parsePriceCsv(decodeCsv(await file.arrayBuffer()))
+    if (!csv) return setResult({ error: 'อ่านไฟล์ไม่ได้: ต้องเป็นไฟล์ CSV ที่มีหัวคอลัมน์ "รุ่น" และราคาอย่างน้อย 1 คอลัมน์' })
     const byModel = new Map(specs.map((s) => [s.unitModel, s.id]))
     const next = { ...edits }
+    const unknown: string[] = []
     let found = 0
-    for (const line of (await file.text()).replace(/^\uFEFF/, '').split(/\r?\n/)) {
-      const [model, cost, list, modernair, homepro] = line.split(',').map((v) => v.trim())
+    for (const { model, cells } of csv.rows) {
       const id = byModel.get(model)
-      if (!id) continue
+      if (!id) { unknown.push(model); continue }
+      if (costLocked) delete cells.priceCost
       found++
-      const cells = { priceCost: costLocked ? '' : cost, refListPrice: list, refHomepro: homepro, refModernair: modernair }
-      next[id] = { ...next[id], ...Object.fromEntries(Object.entries(cells).filter(([, v]) => v)) }
+      next[id] = { ...next[id], ...cells }
     }
+    if (!found) return setResult({ error: 'ไม่พบรุ่นในหน้านี้จากไฟล์' })
     setEdits(next)
-    setResult(found ? { ok: `อ่านไฟล์แล้ว พบ ${found} ขนาดในหน้านี้ ตรวจแล้วกดบันทึก` } : { error: 'ไม่พบรุ่นในหน้านี้จากไฟล์' })
+    const list = (label: string, models: string[]) => (models.length ? ` · ${label} ${models.length}: ${models.slice(0, 3).join(', ')}${models.length > 3 ? '…' : ''}` : '')
+    setResult({ ok: `อ่านไฟล์แล้ว พบ ${found} ขนาดในหน้านี้ ตรวจแล้วกดบันทึก${list('ไม่พบในหน้านี้', unknown)}${list('ราคาไม่ถูกต้อง', csv.bad)}` })
   }
 
   const save = () => start(async () => {

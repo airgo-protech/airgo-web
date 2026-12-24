@@ -22,9 +22,24 @@ export async function savePrices(changes: PriceChange[]): Promise<PriceResult> {
   const specs = await prisma.productSpec.findMany({ where: { id: { in: changes.map((c) => c.id) } }, select: { id: true, product: { select: { id: true, model: true, nameTh: true } } } })
   if (specs.length !== new Set(changes.map((c) => c.id)).size) return { error: 'มีบางขนาดถูกลบไปแล้ว กรุณาโหลดหน้านี้ใหม่' }
 
-  await prisma.$transaction(changes.map((c) => prisma.productSpec.update({ where: { id: c.id }, data: { pricePublic: c.pricePublic, priceFull: c.priceFull, costEncrypted: c.priceCost == null ? c.priceCost : encryptCost(c.priceCost, c.id), refListPrice: c.refListPrice, refHomepro: c.refHomepro, refModernair: c.refModernair } })))
+  // One statement for all sizes: hundreds of separate updates run past the transaction
+  // time limit. A key left out of `v` keeps its value, null clears it.
+  const values = changes.map(({ id, pricePublic, priceFull, priceCost, refListPrice, refHomepro, refModernair }) => ({
+    id, pricePublic, priceFull, refListPrice, refHomepro, refModernair,
+    costEncrypted: priceCost == null ? priceCost : encryptCost(priceCost, id),
+  }))
+  await prisma.$executeRaw`
+    UPDATE "ProductSpec" s SET
+      "pricePublic" = CASE WHEN jsonb_exists(v, 'pricePublic') THEN (v->>'pricePublic')::int ELSE s."pricePublic" END,
+      "priceFull" = CASE WHEN jsonb_exists(v, 'priceFull') THEN (v->>'priceFull')::int ELSE s."priceFull" END,
+      "costEncrypted" = CASE WHEN jsonb_exists(v, 'costEncrypted') THEN v->>'costEncrypted' ELSE s."costEncrypted" END,
+      "refListPrice" = CASE WHEN jsonb_exists(v, 'refListPrice') THEN (v->>'refListPrice')::int ELSE s."refListPrice" END,
+      "refHomepro" = CASE WHEN jsonb_exists(v, 'refHomepro') THEN (v->>'refHomepro')::int ELSE s."refHomepro" END,
+      "refModernair" = CASE WHEN jsonb_exists(v, 'refModernair') THEN (v->>'refModernair')::int ELSE s."refModernair" END
+    FROM jsonb_array_elements(${JSON.stringify(values)}::jsonb) AS v
+    WHERE s.id = v->>'id'`
   revalidatePublic()
   const products = new Map(specs.map((s) => [s.product.id, s.product]))
-  for (const p of products.values()) await audit(me, 'update', 'product', p.id, `ราคา ${p.nameTh} (${p.model})`)
+  await Promise.all([...products.values()].map((p) => audit(me, 'update', 'product', p.id, `ราคา ${p.nameTh} (${p.model})`)))
   return { ok: `บันทึกราคาแล้ว ${changes.length} ขนาด` }
 }
