@@ -105,7 +105,7 @@ export function specSections(en: boolean): SpecSection[] {
       rows: [
         str(t('รุ่น (คอยล์เย็น / คอยล์ร้อน)', 'Model (FCU / CDU)'), (s) => s.unitModel),
         num(t('ราคาเต็ม (บาท)', 'Full price (THB)'), (s) => (s.pricePublic != null && s.priceFull != null && s.priceFull > s.pricePublic ? s.priceFull : null), (n) => <s className="text-muted">{nf(n)}</s>),
-        num(t('ราคา (บาท)', 'Price (THB)'), (s) => s.pricePublic, (n) => <strong className="text-base text-brand">{nf(n)}</strong>),
+        num(t('ราคาขายปลีก (บาท)', 'Retail price (THB)'), (s) => s.pricePublic, (n) => <strong className="text-base text-brand">{nf(n)}</strong>),
         num(t('ความสามารถทำความเย็น (BTU/hr)', 'Cooling capacity (BTU/hr)'), (s) => s.nominalCoolingBtu),
         num(t('ปริมาณลม (CFM)', 'Nominal air flow (CFM)'), (s) => s.nominalAirFlowCfm),
         str(t('ระบบไฟฟ้า (V/Ph/Hz)', 'Power source (V/Ph/Hz)'), (s) => s.powerSourceOverallVPhHz),
