@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
-import Script from 'next/script'
 import { notFound } from 'next/navigation'
 import '../globals.css'
 import { Header } from '@/components/Header'
@@ -9,6 +8,7 @@ import { FloatingContact } from '@/components/FloatingContact'
 import { JsonLd } from '@/components/JsonLd'
 import { AttributionCapture } from '@/components/AttributionCapture'
 import { Analytics } from '@/components/Analytics'
+import { ThemeScript } from '@/components/ThemeScript'
 import { ThemeSync } from '@/components/ThemeSync'
 import { company, fullAddress, lineHref, SITE_URL, INDEXABLE, AREA_SERVED_LD } from '@/lib/site'
 import { alternates, getDict, hasLocale, locales } from '@/lib/i18n'
@@ -43,9 +43,6 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
     alternates: alternates(lang, '/'),
   }
 }
-
-// Runs before first paint so a stored dark/light choice never flashes.
-const themeScript = `try{var t=localStorage.getItem('airgo-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}`
 
 export default async function RootLayout({ children, params }: LayoutProps<'/[lang]'>) {
   const { lang } = await params
@@ -82,7 +79,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   return (
     <html lang={t.htmlLang} className={thai.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
+        <ThemeScript />
       </head>
       <body className="site flex min-h-dvh flex-col bg-page text-ink">
         <JsonLd data={org} />
