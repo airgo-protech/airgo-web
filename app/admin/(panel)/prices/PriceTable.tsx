@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { savePrices, type PriceChange, type PriceResult } from './actions'
 
 type Field = 'priceCost' | 'refListPrice' | 'priceFull' | 'pricePublic' | 'refModernair' | 'refHomepro'
-type Spec = { id: string; productId: string; brand: string; model: string; nameTh: string; hidden: boolean; btu: number; unitModel: string; costUnreadable: boolean } & Record<Field, number | null>
+type Spec = { id: string; productId: string; brand: string; type: string; model: string; nameTh: string; hidden: boolean; btu: number; unitModel: string; costUnreadable: boolean } & Record<Field, number | null>
 type Edit = Partial<Record<Field, string>>
 
 const FIELDS: { key: Field; label: string; internal?: boolean }[] = [
@@ -27,6 +27,7 @@ const Row = memo(function Row({ s, edit, pending, costLocked, onEdit }: { s: Spe
   return (
     <tr className="border-t border-rule">
       <td className="whitespace-nowrap px-3 py-1.5 font-medium">{s.brand}</td>
+      <td className="min-w-24 px-3 py-1.5 text-xs text-muted">{s.type}</td>
       <td className="min-w-52 px-3 py-1.5">
         <a href={`/admin/products/${s.productId}`} title={s.nameTh} className="font-semibold text-heading hover:text-brand hover:underline">{s.unitModel}</a>
         <span className="block text-xs text-muted">{s.btu.toLocaleString('en-US')} BTU · {s.model}{s.hidden && ' · ซ่อนจากหน้าเว็บ'}</span>
@@ -49,6 +50,7 @@ export function PriceTable({ specs, costLocked }: { specs: Spec[]; costLocked: b
   const router = useRouter()
   const [edits, setEdits] = useState<Record<string, Edit>>({})
   const [query, setQuery] = useState('')
+  const [type, setType] = useState('')
   const [result, setResult] = useState<PriceResult>({})
   const [pending, start] = useTransition()
 
@@ -61,7 +63,10 @@ export function PriceTable({ specs, costLocked }: { specs: Spec[]; costLocked: b
     return changed.length ? [{ id: s.id, ...Object.fromEntries(changed.map((f) => [f.key, valueOf(s, edits[s.id], f.key)])) }] : []
   })
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  const shown = specs.filter((s) => { const text = `${s.brand} ${s.model} ${s.unitModel} ${s.nameTh} ${s.btu}`.toLowerCase(); return words.every((w) => text.includes(w)) })
+  const matches = specs.filter((s) => { const text = `${s.brand} ${s.type} ${s.model} ${s.unitModel} ${s.nameTh} ${s.btu}`.toLowerCase(); return words.every((w) => text.includes(w)) })
+  // every type of this page's brand, counted within the search
+  const types = [...new Set(specs.map((s) => s.type))].map((name) => ({ name, count: matches.filter((s) => s.type === name).length }))
+  const shown = type ? matches.filter((s) => s.type === type) : matches
   const dirty = changes.length > 0
 
   useEffect(() => {
@@ -96,19 +101,26 @@ export function PriceTable({ specs, costLocked }: { specs: Spec[]; costLocked: b
 
   return (
     <form className="mt-4" onSubmit={(e) => { e.preventDefault(); if (dirty) save() }}>
-      <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="ค้นหารุ่น" placeholder="ค้นหารุ่น เช่น FTKM 12" className="mb-3 w-full max-w-xs rounded-lg border border-rule bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
+      <div className="mb-3 flex flex-wrap items-center gap-3">
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="ค้นหารุ่น" placeholder="ค้นหารุ่น เช่น FTKM 12" className="w-full max-w-xs rounded-lg border border-rule bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
+        <select value={type} onChange={(e) => setType(e.target.value)} aria-label="ชนิดแอร์" className="rounded-lg border border-rule bg-white px-3 py-2 text-sm outline-none focus:border-brand">
+          <option value="">ชนิดแอร์: ทั้งหมด ({matches.length})</option>
+          {types.map((t) => <option key={t.name} value={t.name}>{t.name} ({t.count})</option>)}
+        </select>
+        <p className="text-sm text-muted">แสดง {shown.length} จาก {specs.length} ขนาด</p>
+      </div>
       <div className="max-h-[70vh] overflow-auto rounded-2xl border border-rule bg-white">
         <table className="w-full text-sm">
           <thead className="sticky top-0 z-10">
             <tr className="bg-surface text-left text-xs font-semibold text-muted">
-              <th className="px-3 py-2">แบรนด์</th><th className="px-3 py-2">ชื่อรุ่น</th>
+              <th className="px-3 py-2">แบรนด์</th><th className="px-3 py-2">ชนิด</th><th className="px-3 py-2">ชื่อรุ่น</th>
               {FIELDS.map((f) => <th key={f.key} className="whitespace-nowrap px-3 py-2 text-right">{f.label}</th>)}
               <th className="whitespace-nowrap px-3 py-2 text-right">ลด − ทุน</th>
             </tr>
           </thead>
           <tbody>
             {shown.map((s) => <Row key={s.id} s={s} edit={edits[s.id]} pending={pending} costLocked={costLocked} onEdit={onEdit} />)}
-            {!shown.length && <tr><td colSpan={FIELDS.length + 3} className="px-3 py-8 text-center text-muted">ไม่พบรุ่นที่ค้นหา</td></tr>}
+            {!shown.length && <tr><td colSpan={FIELDS.length + 4} className="px-3 py-8 text-center text-muted">ไม่พบรุ่นที่ค้นหา</td></tr>}
           </tbody>
         </table>
       </div>

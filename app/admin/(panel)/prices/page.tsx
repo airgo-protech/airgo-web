@@ -16,14 +16,14 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
     where: { brandId: brand?.id },
     orderBy: [{ brand: { sortOrder: 'asc' } }, { hidden: 'asc' }, { type: { sortOrder: 'asc' } }, { sortOrder: 'asc' }],
     select: {
-      id: true, model: true, nameTh: true, hidden: true, brand: { select: { name: true } },
+      id: true, model: true, nameTh: true, hidden: true, brand: { select: { name: true } }, type: { select: { nameTh: true } },
       specs: { orderBy: [{ btu: 'asc' }, { unitModel: 'asc' }], select: { id: true, btu: true, unitModel: true, pricePublic: true, priceFull: true, costEncrypted: true, refListPrice: true, refHomepro: true, refModernair: true } },
     },
   })
   const specs = rows.flatMap((p) =>
     p.specs.map(({ costEncrypted, ...s }) => {
       const priceCost = costEncrypted ? decryptCost(costEncrypted, s.id) : null
-      return { ...s, productId: p.id, brand: p.brand.name, model: p.model, nameTh: p.nameTh, hidden: p.hidden, priceCost, costUnreadable: !!costEncrypted && priceCost == null }
+      return { ...s, productId: p.id, brand: p.brand.name, type: p.type.nameTh.replace(/^เครื่องปรับอากาศ(ชนิด)?/, ''), model: p.model, nameTh: p.nameTh, hidden: p.hidden, priceCost, costUnreadable: !!costEncrypted && priceCost == null }
     }),
   )
 
