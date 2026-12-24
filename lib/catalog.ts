@@ -1,3 +1,5 @@
+import { cache } from 'react'
+import type { Prisma } from '@/generated/prisma/client'
 import { prisma } from './db'
 import { projects as seedProjects } from '@/data/projects'
 
@@ -10,7 +12,7 @@ export function publicSpec<T extends Record<InternalPrice, number | null> & { pr
 }
 
 /** Include for product cards: just the public prices of each size. */
-export const cardSpecs = { select: { pricePublic: true, priceFull: true } } as const
+export const cardSpecs = { select: { btu: true, pricePublic: true, priceFull: true } } as const
 
 /** Cheapest size's public price, with its full price when that is higher. Null when no size has a price. */
 export const lowestPrice = (specs: { pricePublic: number | null; priceFull: number | null }[]) => {
@@ -33,13 +35,15 @@ export const getBrandCatalog = (brandId: number) =>
     include: { products: { where: { brandId, hidden: false }, orderBy: { sortOrder: 'asc' }, include: { specs: cardSpecs } } },
   })
 
-export const getProduct = (slug: string) =>
-  prisma.product.findFirst({
-    where: { slug, hidden: false },
-    include: { brand: true, type: true, specs: { orderBy: [{ btu: 'asc' }, { unitModel: 'asc' }] } },
-  })
+const productDetail = { brand: true, type: true, specs: { orderBy: [{ btu: 'asc' }, { unitModel: 'asc' }] } } satisfies Prisma.ProductInclude
 
-export const getProductSlugs = () => prisma.product.findMany({ where: { hidden: false }, select: { slug: true, updatedAt: true } })
+export const getProduct = cache(async (slug: string) => await prisma.product.findFirst({ where: { slug, hidden: false }, include: productDetail }))
+
+/** By the brand and model in a product page's address (see modelPath). */
+export const getProductByPath = cache(async (brand: string, model: string) =>
+  await prisma.product.findFirst({ where: { slug: { in: [model, `${brand}-${model}`] }, brand: { slug: brand }, hidden: false }, include: productDetail }))
+
+export const getProductPaths = () => prisma.product.findMany({ where: { hidden: false }, select: { slug: true, inverter: true, updatedAt: true, brand: { select: { slug: true } }, specs: { select: { btu: true }, distinct: ['btu'] } } })
 
 /** Other models of the same type: the same brand's first, then other brands. */
 export async function getRelated(typeId: number, excludeId: string, brandId: number) {

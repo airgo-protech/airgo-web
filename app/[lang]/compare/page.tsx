@@ -6,6 +6,7 @@ import { prisma } from '@/lib/db'
 import { btuRange, formatBtu, publicSpec } from '@/lib/catalog'
 import { MAX_COMPARE, parseKey } from '@/lib/compare'
 import { alternates, getDict, hasLocale, href, pick, shortType } from '@/lib/i18n'
+import { productPath } from '@/lib/productPath'
 import { PageHeader } from '@/components/PageHeader'
 import { ComparePicker, type CatalogEntry } from '@/components/ComparePicker'
 import { CompareTable, type CompareItem } from '@/components/CompareTable'
@@ -69,7 +70,7 @@ export default async function ComparePage({ params, searchParams }: PageProps<'/
     // internal prices never leave the server (pricePublic and priceFull may)
     const multi = p.specs.filter((s) => s.btu === k.btu).length > 1
     return [{
-      slug: p.slug, href: href(lang, `/products/${p.slug}`), model: p.model, brand: p.brand.name,
+      slug: p.slug, href: href(lang, productPath(p, spec.btu)), model: p.model, brand: p.brand.name,
       name: pick(lang, p.nameTh, p.nameEn), image: p.images[0] ?? '',
       phase: multi ? phaseOf(spec.outdoorPowerSourceVPhHz || spec.powerSourceOverallVPhHz) : '', spec: publicSpec(spec),
     }]

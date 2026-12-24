@@ -40,9 +40,10 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
     prisma.$queryRaw<Row[]>`SELECT channel, COUNT(*) leads, COUNT(*) FILTER (WHERE status <> 'new') worked, COUNT(*) FILTER (WHERE status IN ('quoted','won')) quoted,
       COUNT(*) FILTER (WHERE status = 'won') won, COALESCE(SUM("dealValue") FILTER (WHERE status = 'won'), 0) revenue
       FROM "Lead" WHERE ${W} GROUP BY 1 ORDER BY 2 DESC`,
-    // products: page views, times added to a comparison, quote requests
-    prisma.$queryRaw<Row[]>`WITH v AS (SELECT regexp_replace(path, '^(/en)?/products/', '') slug, COUNT(*) pv, COUNT(DISTINCT "visitorId") visitors
-        FROM "AnalyticsEvent" WHERE ${W} AND type='pageview' AND path ~ '^(/en)?/products/[^/]+$' GROUP BY 1),
+    // products (old address /products/<slug>, now /products/<brand>/<model>/...): page views, times added to a comparison, quote requests
+    prisma.$queryRaw<Row[]>`WITH v AS (SELECT CASE WHEN b = '' THEN a WHEN EXISTS (SELECT 1 FROM "Product" WHERE slug = a || '-' || b) THEN a || '-' || b ELSE b END slug, COUNT(*) pv, COUNT(DISTINCT "visitorId") visitors
+        FROM (SELECT "visitorId", split_part(t, '/', 1) a, split_part(t, '/', 2) b FROM (SELECT "visitorId", regexp_replace(path, '^(/en)?/products/', '') t
+          FROM "AnalyticsEvent" WHERE ${W} AND type='pageview' AND path ~ '^(/en)?/products/[^/]') x) y GROUP BY 1),
       c AS (SELECT target slug, COUNT(*) compares FROM "AnalyticsEvent" WHERE ${W} AND type='compare' GROUP BY 1),
       l AS (SELECT "productSlug" slug, COUNT(*) leads FROM "Lead" WHERE ${W} AND "productSlug" <> '' GROUP BY 1)
       SELECT slug, p."nameTh" name, p.model, COALESCE(v.pv, 0) pv, COALESCE(v.visitors, 0) visitors, COALESCE(c.compares, 0) compares, COALESCE(l.leads, 0) leads

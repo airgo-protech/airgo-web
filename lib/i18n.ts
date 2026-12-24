@@ -11,10 +11,10 @@ export function href(lang: Locale, path: string) {
   return path === '/' ? '/en' : `/en${path}`
 }
 
-/** Strip the /en prefix from a browser pathname → the language-neutral path. */
+/** Strip the language prefix from a pathname → the language-neutral path. While a page is
+ *  rendered on the server, a Thai path still has the /th that proxy.ts adds. */
 export function neutralPath(pathname: string) {
-  if (pathname === '/en') return '/'
-  return pathname.startsWith('/en/') ? pathname.slice(3) : pathname
+  return pathname.replace(/^\/(en|th)(?=\/|$)/, '') || '/'
 }
 
 /** hreflang alternates for a language-neutral path (used in generateMetadata). */
@@ -36,6 +36,7 @@ const th = {
   quoteCta: 'ขอใบเสนอราคา',
   priceRetail: 'ราคาขายปลีก',
   priceRetailFrom: 'ราคาขายปลีกเริ่มต้น',
+  install: { price: 'ค่าติดตั้ง: ติดตั้งฟรี หรือมีค่าบริการเพิ่ม ขึ้นอยู่กับความยากง่ายของหน้างานและระยะสายไฟ', promise: 'เก็บเงินตรงตามใบเสนอราคา ไม่มีการเก็บเพิ่มหน้างาน รับประกันการติดตั้ง 1 ปี' },
   bulk: { offer: 'ซื้อ 3 เครื่องขึ้นไป ขอราคาขายส่งได้', who: 'สำหรับเจ้าของบ้าน เจ้าของโครงการ สถาปนิก ผู้ออกแบบ และผู้รับเหมารายย่อย', button: 'ขอใบเสนอราคา' },
   priceFull: 'ราคาเต็ม',
   call: 'โทร',
@@ -81,6 +82,15 @@ const th = {
     filter: { brand: 'แบรนด์', system: 'ระบบ', all: 'ทั้งหมด', inverter: 'Inverter', fixed: 'ธรรมดา (Fixed Speed)', count: 'แสดง {n} รุ่น', none: 'ไม่มีรุ่นที่ตรงกับตัวกรองนี้' },
     quoteTitle: 'ขอราคาแอร์ไม่รวมติดตั้ง', quoteBody: 'แจ้งแบรนด์ รุ่น ขนาด BTU และจำนวนเครื่อง เราจะส่งราคากลับภายในวันทำการ',
   },
+  sizePage: {
+    systems: { inverter: 'Inverter', fixspeed: 'Fix Speed (ธรรมดา)' },
+    title: (name: string) => `ราคาแอร์ ${name}`,
+    metaDescription: (name: string, from: string, count: number) => `ราคาแอร์ ${name} เริ่มต้น ${from} มี ${count} รุ่น พร้อมสเปกและใบเสนอราคา ซื้อ 3 เครื่องขึ้นไปขอราคาขายส่งได้ที่แอร์โก้ โปร-เทค`,
+    intro: (name: string, count: number, from: string) => `แอร์ ${name} มี ${count} รุ่น ราคาขายปลีกเริ่มต้น ${from}`,
+    note: 'ความเย็นจริงของแต่ละรุ่นต่างกันเล็กน้อย หน้านี้รวมรุ่นที่มีขนาดใกล้เคียงกัน',
+    bySize: 'ดูราคาตามขนาด', otherSizes: (b: string) => `${b} ขนาดอื่น`, otherBrands: (n: number) => `แบรนด์อื่น ขนาด ${n} BTU`,
+    quoteTitle: (name: string) => `ขอราคาแอร์ ${name}`,
+  },
   brands: {
     metaTitle: 'แบรนด์แอร์ที่จำหน่าย Daikin Tasaki Samsung LG Midea Trane',
     metaDescription: 'แอร์โก้ โปร-เทค จำหน่ายและติดตั้งแอร์ Daikin, Tasaki, Samsung, LG, Midea และ Trane ทั้งปลีก ส่ง และงานโครงการ',
@@ -94,6 +104,7 @@ const th = {
   },
   product: {
     metaTitle: (b: string, m: string, n: string, btu: string) => `แอร์ ${b} ${m} ${n} ${btu}`,
+    sizeDescription: (name: string, price: string, unit: string) => `ราคาแอร์ ${name} ${price} รหัสเครื่อง ${unit} พร้อมตารางสเปกและใบเสนอราคา ซื้อ 3 เครื่องขึ้นไปขอราคาขายส่งได้ที่แอร์โก้ โปร-เทค`,
     metaDescription: (n: string, b: string, m: string, btu: string) => `${n} ${b} ${m} ขนาด ${btu} ราคาพร้อมติดตั้ง ราคาส่ง และงานโครงการ`,
     askPrice: 'ขอราคารุ่นนี้', allProducts: 'สินค้าทั้งหมด',
     trust: (c: string) => `ติดตั้งโดยทีมช่าง ${c} · ออกใบกำกับภาษีได้ · รองรับงานจัดซื้อจัดจ้างภาครัฐ`,
@@ -186,6 +197,7 @@ const en: Dict = {
   quoteCta: 'Get a Quote',
   priceRetail: 'Retail price',
   priceRetailFrom: 'Retail price from',
+  install: { price: 'Installation: free, or with a service charge depending on how difficult the site is and the length of the wiring', promise: 'You pay exactly what the quotation says. Nothing is added on site. Installation is guaranteed for 1 year.' },
   bulk: { offer: 'Buying 3 units or more? Ask for wholesale prices', who: 'For homeowners, project owners, architects, designers and subcontractors', button: 'Request a quote' },
   priceFull: 'Full price',
   call: 'Call',
@@ -231,6 +243,15 @@ const en: Dict = {
     filter: { brand: 'Brand', system: 'System', all: 'All', inverter: 'Inverter', fixed: 'Fixed speed', count: 'Showing {n} models', none: 'No models match this filter' },
     quoteTitle: 'Request unit-only pricing', quoteBody: 'Tell us the brand, model, BTU size and quantity and we will send pricing within one business day.',
   },
+  sizePage: {
+    systems: { inverter: 'Inverter', fixspeed: 'Fixed Speed' },
+    title: (name: string) => `${name} Air Conditioner Price`,
+    metaDescription: (name: string, from: string, count: number) => `${name} air conditioner price in Thailand from ${from}, ${count} model(s) with full specs. Request a quote from Airgo Pro-Tech, with wholesale prices from 3 units.`,
+    intro: (name: string, count: number, from: string) => `${name}: ${count} model(s), retail price from ${from}`,
+    note: 'Actual cooling capacity differs slightly between models. This page lists models of about the same size.',
+    bySize: 'Prices by size', otherSizes: (b: string) => `Other ${b} sizes`, otherBrands: (n: number) => `Other brands, ${n} BTU`,
+    quoteTitle: (name: string) => `Get a quote: ${name}`,
+  },
   brands: {
     metaTitle: 'Air Conditioner Brands: Daikin, Tasaki, Samsung, LG, Midea, Trane',
     metaDescription: 'Airgo Pro-Tech sells and installs Daikin, Tasaki, Samsung, LG, Midea and Trane air conditioners: retail, trade and project supply.',
@@ -244,6 +265,7 @@ const en: Dict = {
   },
   product: {
     metaTitle: (b: string, m: string, n: string, btu: string) => `${b} ${m} ${n} ${btu}`,
+    sizeDescription: (name: string, price: string, unit: string) => `${name} air conditioner price in Thailand: ${price}. Unit ${unit}, full specs and quotes from Airgo Pro-Tech, with wholesale prices from 3 units.`,
     metaDescription: (n: string, b: string, m: string, btu: string) => `${b} ${m} ${n}, ${btu}. Installed, unit-only or project pricing from Airgo Pro-Tech.`,
     askPrice: 'Get a price', allProducts: 'All products',
     trust: (c: string) => `Installed by ${c} technicians · Full tax invoice · Public procurement supported`,

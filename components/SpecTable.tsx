@@ -7,7 +7,7 @@ export type { PublicSpec } from './specRows'
 
 export function SpecTable({ specs, lang, title, note }: { specs: PublicSpec[]; lang: 'th' | 'en'; title: string; note: string }) {
   const en = lang === 'en'
-  const { size, toggle: pick } = useSize()
+  const { size, choose: pick } = useSize()
   const selected = size?.btu ?? null
   const [expanded, setExpanded] = useState(false)
   const scroller = useRef<HTMLDivElement>(null)

@@ -57,8 +57,12 @@ function send(type: string, data: Record<string, unknown> = {}) {
   fetch('/api/t', { method: 'POST', body, keepalive: true, headers: { 'content-type': 'application/json' } }).catch(() => {})
 }
 
+/** Choosing another size on a product page changes the end of its address: still the same page view. */
+const pageOf = (path: string) => path.replace(/^((?:\/en)?\/products\/.+)\/\d+$/, '$1')
+
 export function Analytics() {
   const pathname = usePathname()
+  const pageKey = pageOf(pathname)
   const page = useRef({ path: '', visibleMs: 0, since: 0, scroll: 0, sent: true })
 
   // engage: seconds the page was visible + deepest scroll, sent when it's left
@@ -76,7 +80,7 @@ export function Analytics() {
     page.current = { path: pathname, visibleMs: 0, since: document.visibilityState === 'visible' ? Date.now() : 0, scroll: 0, sent: false }
     send('pageview')
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname])
+  }, [pageKey])
 
   useEffect(() => {
     const onScroll = () => {

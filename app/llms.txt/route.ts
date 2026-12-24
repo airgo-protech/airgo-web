@@ -1,17 +1,28 @@
 import { prisma } from '@/lib/db'
 import { SITE_URL, SERVICE_AREA, company, fullAddress } from '@/lib/site'
+import { getIndexedSizePages, sizePath } from '@/lib/btu'
+import { defaultBtu, productPath } from '@/lib/productPath'
+import { getDict, shortType } from '@/lib/i18n'
 import { btuRange } from '@/lib/catalog'
 
 export const revalidate = 3600
 
+/** Retail price of each size, the cheapest unit when a size has several: "9,000 BTU ฿9,370". */
+const retail = (specs: { btu: number; pricePublic: number | null }[]) =>
+  specs.filter((s, i) => s.pricePublic != null && specs.findIndex((x) => x.btu === s.btu && x.pricePublic != null) === i)
+    .map((s) => `${s.btu.toLocaleString('en-US')} BTU ฿${s.pricePublic!.toLocaleString('en-US')}`).join(', ')
+
 // llms.txt: a plain-text map of the site for AI assistants / AI search.
 export async function GET() {
-  const [brands, products, projects, articles] = await Promise.all([
+  const [brands, products, projects, articles, sizes, types] = await Promise.all([
     prisma.brand.findMany({ orderBy: { sortOrder: 'asc' } }),
-    prisma.product.findMany({ where: { hidden: false }, orderBy: [{ brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }], include: { brand: true, type: true } }),
+    prisma.product.findMany({ where: { hidden: false }, orderBy: [{ brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }], include: { brand: true, type: true, specs: { select: { btu: true, pricePublic: true }, orderBy: [{ btu: 'asc' }, { pricePublic: 'asc' }] } } }),
     prisma.project.findMany({ orderBy: { sortOrder: 'asc' } }),
     prisma.article.findMany({ where: { hidden: false }, orderBy: { publishedAt: 'desc' }, select: { slug: true, title: true } }),
+    getIndexedSizePages(),
+    prisma.productType.findMany(),
   ])
+  const typeName = (slug: string) => shortType('th', types.find((t) => t.slug === slug)?.nameTh ?? '', '')
   const lines = [
     `# ${company.nameTh} (${company.nameEn})`,
     '',
@@ -23,6 +34,7 @@ export async function GET() {
     ...(company.lineId ? [`- LINE: ${company.lineId}`] : []),
     `- อีเมล: ${company.email}`,
     `- เวลาทำการ: ${company.hours}`,
+    `- ${getDict('th').install.price} ${getDict('th').install.promise}`,
     '',
     '## หน้าหลัก',
     `- [สินค้า](${SITE_URL}/products): แอร์ทุกรุ่น พร้อมติดตั้งหรือไม่รวมติดตั้ง`,
@@ -31,8 +43,13 @@ export async function GET() {
     `- [ติดต่อ / ขอใบเสนอราคา](${SITE_URL}/contact)`,
     `- English version: ${SITE_URL}/en (all pages are also available in English under /en/...)`,
     '',
+    '## ราคาแอร์ตามแบรนด์ ชนิด และขนาด BTU',
+    ...sizes.map((x) => `- [ราคาแอร์ ${[x.brandName, typeName(x.type), x.system === 'fixspeed' ? 'Fix Speed' : x.system && 'Inverter', x.size].filter(Boolean).join(' ')} BTU](${SITE_URL}${sizePath(x)})`),
+    '',
     '## รุ่นแอร์',
-    ...products.map((p) => `- [${p.brand.name} ${p.model}](${SITE_URL}/products/${p.slug}): ${p.nameTh} ${btuRange(p.btu)}`),
+    'ตัวเลขท้ายลิงก์คือขนาด BTU เปลี่ยนเป็นขนาดอื่นของรุ่นนั้นเพื่อเปิดราคาและสเปกของขนาดนั้น',
+    '',
+    ...products.map((p) => `- [${p.brand.name} ${p.model}](${SITE_URL}${productPath(p, defaultBtu(p.specs))}): ${p.nameTh} ${btuRange(p.btu)}${retail(p.specs) && ` | ราคาขายปลีก: ${retail(p.specs)}`}`),
     '',
     '## ผลงานตัวอย่าง',
     ...projects.map((p) => `- ${p.title}: ${p.summary}`),

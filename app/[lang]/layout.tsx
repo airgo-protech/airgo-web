@@ -27,7 +27,6 @@ const thai = localFont({
   fallback: ['Tahoma', 'sans-serif'],
 })
 
-export const dynamicParams = false
 export const generateStaticParams = () => locales.map((lang) => ({ lang }))
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
