@@ -1,5 +1,7 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
 import { detectBot, type BotInfo } from '@/lib/analytics'
+import { CATALOG_OPEN, isCatalogPath } from '@/lib/catalogOpen'
+import { neutralPath } from '@/lib/i18n'
 
 const SESSION_COOKIE = 'airgo_admin' // keep in sync with lib/auth.ts
 
@@ -38,7 +40,17 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     return res
   }
 
-  if (pathname === '/en' || pathname.startsWith('/en/')) return NextResponse.next()
+  // Catalogue switched off: visitors get the "being updated" page at the same address.
+  // Staff (session cookie, checked optimistically as above) still see the real pages.
+  // Not for /th/..., which is redirected below and comes back without the prefix.
+  const english = pathname === '/en' || pathname.startsWith('/en/')
+  if (!CATALOG_OPEN && !/^\/th(\/|$)/.test(pathname) && isCatalogPath(neutralPath(pathname)) && !request.cookies.has(SESSION_COOKIE)) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/${english ? 'en' : 'th'}/catalog-update`
+    return NextResponse.rewrite(url)
+  }
+
+  if (english) return NextResponse.next()
   if (pathname === '/th' || pathname.startsWith('/th/')) {
     const url = request.nextUrl.clone()
     url.pathname = pathname.slice(3) || '/'
