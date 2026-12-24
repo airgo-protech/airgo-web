@@ -66,8 +66,8 @@ model Product {
 // (same fields as tasaki.co.th). Technical fields are synced from
 // data/tasaki-specs.json on deploy; prices are admin-only and never synced.
 // pricePublic is the price shown on the website (null = "ขอราคา"), priceFull the full
-// price crossed out beside it when it is higher; the other three
-// are internal, for quotations, and are never rendered publicly.
+// price crossed out beside it when it is higher; the others
+// are internal and never rendered publicly: see publicSpec (lib/catalog.ts) and omit (lib/db.ts).
 model ProductSpec {
   id        String  @id @default(cuid())
   productId String
@@ -139,6 +139,9 @@ model ProductSpec {
   priceInstalled Int?
   priceUnitOnly  Int?
   priceWholesale Int?
+  costEncrypted  String? // our cost incl. VAT, unit only: see lib/costCrypto.ts
+  refHomepro     Int? // competitors' prices, for comparison
+  refModernair   Int?
 
   @@unique([productId, btu, unitModel])
 }

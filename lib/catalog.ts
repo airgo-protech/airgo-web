@@ -1,6 +1,14 @@
 import { prisma } from './db'
 import { projects as seedProjects } from '@/data/projects'
 
+type InternalPrice = 'priceInstalled' | 'priceUnitOnly' | 'priceWholesale'
+/** A size without its internal prices: the only form that may be passed to a public client component.
+ *  Cost and competitor prices are not even loaded: see `omit` in lib/db.ts. */
+export function publicSpec<T extends Record<InternalPrice, number | null> & { productId: string }>(spec: T): Omit<T, InternalPrice | 'productId'> {
+  const { priceInstalled: _i, priceUnitOnly: _u, priceWholesale: _w, productId: _p, ...rest } = spec
+  return rest
+}
+
 /** Include for product cards: just the public prices of each size. */
 export const cardSpecs = { select: { pricePublic: true, priceFull: true } } as const
 

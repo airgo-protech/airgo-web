@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { btuRange, formatBaht, getProduct, getProductSlugs, getRelated, lowestPrice } from '@/lib/catalog'
+import { btuRange, formatBaht, getProduct, getProductSlugs, getRelated, lowestPrice, publicSpec } from '@/lib/catalog'
 import { SITE_URL, company } from '@/lib/site'
 import { alternates, getDict, hasLocale, href, locales, pick, type Locale } from '@/lib/i18n'
 import { Gallery } from '@/components/Gallery'
@@ -54,7 +54,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
   const typeName = pick(lang, p.type.nameTh, p.type.nameEn)
   const description = describe(lang, p)
   // Only pricePublic and priceFull are for customers: strip the internal prices before anything reaches the client component.
-  const publicSpecs: PublicSpec[] = p.specs.map(({ priceInstalled: _i, priceUnitOnly: _u, priceWholesale: _w, productId: _p, ...rest }) => rest)
+  const publicSpecs: PublicSpec[] = p.specs.map(publicSpec)
   const priceFrom = lowestPrice(p.specs)
   const url = `${SITE_URL}${href(lang, `/products/${p.slug}`)}`
 

@@ -64,7 +64,7 @@ export function SpecEditor({ specs, techLocked }: { specs: EditorSpec[]; techLoc
               </>
             ))}
             <tr className="bg-brand-soft"><th colSpan={cols.length + 2} className="sticky left-0 px-3 py-1.5 text-left text-xs font-bold text-brand">ราคา (บาท / ชุด)</th></tr>
-            {row('ราคาบนเว็บ (ลูกค้าเห็น)', (c) => <input name={name(c, 'pricePublic')} inputMode="numeric" defaultValue={show(c.init?.pricePublic)} className={`${cell} text-right`} />)}
+            {row('ราคาขายปลีก (แสดงบนเว็บ)', (c) => <input name={name(c, 'pricePublic')} inputMode="numeric" defaultValue={show(c.init?.pricePublic)} className={`${cell} text-right`} />)}
             {row('ราคาเต็ม (ขีดฆ่าบนเว็บ)', (c) => <input name={name(c, 'priceFull')} inputMode="numeric" defaultValue={show(c.init?.priceFull)} className={`${cell} text-right`} />)}
             {row('พร้อมติดตั้ง (ภายใน)', (c) => <input name={name(c, 'priceInstalled')} inputMode="numeric" defaultValue={show(c.init?.priceInstalled)} className={`${cell} text-right`} />)}
             {row('ไม่รวมติดตั้ง (ภายใน)', (c) => <input name={name(c, 'priceUnitOnly')} inputMode="numeric" defaultValue={show(c.init?.priceUnitOnly)} className={`${cell} text-right`} />)}
