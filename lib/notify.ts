@@ -2,12 +2,16 @@ import 'server-only'
 import { SITE_URL } from './site'
 import { LEAD_KINDS } from './leads'
 import { CHANNEL_LABELS } from './analytics'
+import { sendLine } from './line'
 
 // New-lead alerts for the sales team via LINE (Messaging API, push to a group
-// or user). Off until both env vars are set; failures are logged and never
-// affect the customer's form.
+// or user). Off until the token and a recipient are set; failures are logged
+// and never affect the customer's form.
 //   LINE_CHANNEL_ACCESS_TOKEN  long-lived channel access token of the LINE OA
-//   LINE_NOTIFY_TO             group / user id(s), comma-separated
+//   LINE_NOTIFY_GROUP          sales group id(s) (C...), comma-separated; type
+//                              "รหัสกลุ่ม" in the group to get it (app/api/line/webhook)
+//   LINE_NOTIFY_TO             user id(s) (U...), comma-separated; used when no
+//                              group is set or the group can't be reached
 
 type LeadForAlert = {
   id: string; kind: keyof typeof LEAD_KINDS; name: string; phone: string; lineId: string; email: string; company: string
@@ -30,18 +34,15 @@ export function leadAlertText(l: LeadForAlert) {
   ].filter(Boolean).join('\n')
 }
 
+const ids = (v = '') => v.split(',').map((s) => s.trim()).filter(Boolean)
+
 async function line(text: string) {
   const token = process.env.LINE_CHANNEL_ACCESS_TOKEN
-  const to = (process.env.LINE_NOTIFY_TO ?? '').split(',').map((s) => s.trim()).filter(Boolean)
-  if (!token || !to.length) return
-  await Promise.all(to.map(async (id) => {
-    const res = await fetch('https://api.line.me/v2/bot/message/push', {
-      method: 'POST',
-      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ to: id, messages: [{ type: 'text', text: text.slice(0, 4900) }] }),
-    })
-    if (!res.ok) console.error('LINE push failed', res.status, await res.text().catch(() => ''))
-  }))
+  if (!token) return
+  const push = (to: string[]) => Promise.all(to.map((id) => sendLine('push', { to: id }, text, token)))
+  const group = ids(process.env.LINE_NOTIFY_GROUP)
+  if (group.length && (await push(group)).every(Boolean)) return
+  await push(ids(process.env.LINE_NOTIFY_TO))
 }
 
 /** Send the new-lead alert to LINE. Never throws. */
