@@ -10,6 +10,9 @@ type Model = { slug: string; group: string; specs: { btu: number; pricePublic: n
 const sameSize = (a: number, b: number) => Math.max(a, b) / Math.min(a, b) <= 1.12
 const median = (n: number[]) => { const s = [...n].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 }
 
+/** Cheap at the smallest size only: dearer than a "value" model from 12,300 BTU up, so never economy. */
+const NOT_ECONOMY = new Set(['daikin-ftkq-yv2s'])
+
 export function rankByPrice(models: Model[]): Record<string, PriceTier> {
   const tiers: Record<string, PriceTier> = {}
   for (const group of new Set(models.map((m) => m.group))) {
@@ -49,6 +52,7 @@ export function rankByPrice(models: Model[]): Record<string, PriceTier> {
       tiers[row.slug] = score >= Math.min(...scores('premium')) ? 'premium' : 'value'
     }
   }
+  for (const slug of NOT_ECONOMY) if (tiers[slug] === 'economy') tiers[slug] = 'value'
   return tiers
 }
 
@@ -59,4 +63,4 @@ export const getPriceTiers = unstable_cache(async () => {
     select: { slug: true, brandId: true, typeId: true, specs: { select: { btu: true, pricePublic: true } } },
   })
   return rankByPrice(products.map((p) => ({ slug: p.slug, group: `${p.brandId}-${p.typeId}`, specs: p.specs })))
-}, ['price-badges'], { revalidate: 3600, tags: ['catalog'] })
+}, ['price-badges-3'], { revalidate: 3600, tags: ['catalog'] })
