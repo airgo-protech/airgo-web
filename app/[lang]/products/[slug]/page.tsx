@@ -11,6 +11,7 @@ import { ProductCard } from '@/components/ProductCard'
 import { QuoteForm } from '@/components/QuoteForm'
 import { SizeChoice } from '@/components/SizeChoice'
 import { SpecTable, type PublicSpec } from '@/components/SpecTable'
+import { BulkPriceNote } from '@/components/BulkPriceNote'
 import { StaffEditLink } from '@/components/StaffEditLink'
 
 export const revalidate = 3600
@@ -103,6 +104,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
               {p.inverter && <span className="slant bg-tasaki px-3 py-1 font-semibold text-white">Inverter</span>}
             </div>
             <PriceList specs={publicSpecs} en={lang === 'en'} labels={{ price: d.priceRetail, full: d.priceFull, ask: t.askPrice }} />
+            <BulkPriceNote t={d.bulk} />
             {description && <div className="prose-th mt-6 text-ink/85"><p>{description}</p></div>}
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#quote" className="btn btn-primary">{t.askPrice}</a>

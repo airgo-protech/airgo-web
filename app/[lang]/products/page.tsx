@@ -5,6 +5,7 @@ import { cardSpecs } from '@/lib/catalog'
 import { PageHeader } from '@/components/PageHeader'
 import { ProductCard } from '@/components/ProductCard'
 import { CtaQuote } from '@/components/CtaQuote'
+import { BulkPriceNote } from '@/components/BulkPriceNote'
 import { StaffEditLink } from '@/components/StaffEditLink'
 import { ProductFilter } from '@/components/ProductFilter'
 import { alternates, getDict, hasLocale, href, pick, shortType } from '@/lib/i18n'
@@ -42,6 +43,7 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
         </nav>
       </ProductFilter>
       <div id="product-list" className="container-x scroll-mt-44 pb-6">
+        <BulkPriceNote slim t={d.bulk} />
         {types.map((ty) => (
           <section key={ty.slug} id={ty.slug} data-pf-section className="scroll-mt-44 py-6">
             <h2 className="text-2xl font-bold text-heading">{pick(lang, ty.nameTh, ty.nameEn)}</h2>
@@ -55,7 +57,7 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
       <section className="container-x grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         {t.points.map(([a, b]) => <div key={a} className="rounded-2xl border border-rule bg-card p-5"><p className="font-semibold text-heading">{a}</p><p className="mt-2 text-sm text-muted">{b}</p></div>)}
       </section>
-      <CtaQuote lang={lang} kind="WHOLESALE" title={t.quoteTitle} body={t.quoteBody} />
+      <CtaQuote belowBar lang={lang} kind="WHOLESALE" title={t.quoteTitle} body={t.quoteBody} />
     </>
   )
 }
