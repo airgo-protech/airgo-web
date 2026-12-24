@@ -914,7 +914,7 @@
  "daikin-ftkb-zv2s": [
   {
    "btu": 9200,
-   "unitModel": "FTKB09ZV2S / FTKB09AV2S / RKB09ZV2S / RKB09AV2S",
+   "unitModel": "FTKB09AV2S / RKB09AV2S",
    "nominalAirFlowCfm": 367,
    "powerSourceOverallVPhHz": "",
    "nominalCoolingBtu": 9200,
@@ -944,7 +944,7 @@
   },
   {
    "btu": 12300,
-   "unitModel": "FTKB12ZV2S / FTKB12AV2S / RKB12ZV2S / RKB12AV2S",
+   "unitModel": "FTKB12AV2S / RKB12AV2S",
    "nominalAirFlowCfm": 395,
    "powerSourceOverallVPhHz": "",
    "nominalCoolingBtu": 12300,

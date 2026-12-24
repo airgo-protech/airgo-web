@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/db'
+import { cardSpecs } from '@/lib/catalog'
 import { PageHeader } from '@/components/PageHeader'
 import { ProductCard } from '@/components/ProductCard'
 import { CtaQuote } from '@/components/CtaQuote'
@@ -25,7 +26,7 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
   const types = await prisma.productType.findMany({
     where: { products: { some: { hidden: false } } },
     orderBy: { sortOrder: 'asc' },
-    include: { products: { where: { hidden: false }, orderBy: [{ brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }], include: { brand: true } } },
+    include: { products: { where: { hidden: false }, orderBy: [{ brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }], include: { brand: true, specs: cardSpecs } } },
   })
   // brands that have products on this page, in brand order
   const brands = [...new Map(types.flatMap((ty) => ty.products.map((p) => p.brand)).sort((a, b) => a.sortOrder - b.sortOrder).map((b) => [b.slug, { slug: b.slug, name: b.name }])).values()]

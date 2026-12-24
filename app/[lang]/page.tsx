@@ -31,7 +31,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             <p className="mt-5 max-w-xl text-lg lg:max-w-[25rem] xl:max-w-[28rem] leading-relaxed text-muted">{h.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="#quote" className="btn btn-primary">{h.ctaProject}</Link>
-              <Link href={href(lang, '/projects')} className="btn btn-ghost">{h.ctaPortfolio}</Link>
+              <Link href={href(lang, '/products')} className="btn btn-ghost">{h.ctaPrices}</Link>
             </div>
           </div>
         </div>

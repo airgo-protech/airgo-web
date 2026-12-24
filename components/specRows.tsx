@@ -1,10 +1,11 @@
-// Public spec row: Airgo quotes every job (premium installation, trade pricing
-// for contractors on request), so the server strips ALL prices before passing
-// specs here and they never reach the browser.
+// Public spec row: pricePublic is the only price that may reach the browser. The
+// server strips the internal ones (installed / unit-only / wholesale) before
+// passing specs here.
 export type PublicSpec = {
   id: string
   btu: number
   unitModel: string
+  pricePublic: number | null
   nominalAirFlowCfm: number | null
   powerSourceOverallVPhHz: string
   nominalCoolingBtu: number | null
@@ -102,6 +103,7 @@ export function specSections(en: boolean): SpecSection[] {
       title: t('ภาพรวม', 'Overall'),
       rows: [
         str(t('รุ่น (คอยล์เย็น / คอยล์ร้อน)', 'Model (FCU / CDU)'), (s) => s.unitModel),
+        num(t('ราคา (บาท)', 'Price (THB)'), (s) => s.pricePublic, (n) => <strong className="text-base text-brand">{nf(n)}</strong>),
         num(t('ความสามารถทำความเย็น (BTU/hr)', 'Cooling capacity (BTU/hr)'), (s) => s.nominalCoolingBtu),
         num(t('ปริมาณลม (CFM)', 'Nominal air flow (CFM)'), (s) => s.nominalAirFlowCfm),
         str(t('ระบบไฟฟ้า (V/Ph/Hz)', 'Power source (V/Ph/Hz)'), (s) => s.powerSourceOverallVPhHz),

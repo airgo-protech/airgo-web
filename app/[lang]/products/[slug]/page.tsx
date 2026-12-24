@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { btuRange, getProduct, getProductSlugs, getRelated } from '@/lib/catalog'
+import { btuRange, formatBaht, getProduct, getProductSlugs, getRelated, lowestPrice } from '@/lib/catalog'
 import { SITE_URL, company } from '@/lib/site'
 import { alternates, getDict, hasLocale, href, locales, pick, type Locale } from '@/lib/i18n'
 import { Gallery } from '@/components/Gallery'
@@ -53,8 +53,9 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
   const name = pick(lang, p.nameTh, p.nameEn)
   const typeName = pick(lang, p.type.nameTh, p.type.nameEn)
   const description = describe(lang, p)
-  // Prices are quote-only: strip them all before anything reaches the client component.
+  // Only pricePublic is for customers: strip the internal prices before anything reaches the client component.
   const publicSpecs: PublicSpec[] = p.specs.map(({ priceInstalled: _i, priceUnitOnly: _u, priceWholesale: _w, productId: _p, ...rest }) => rest)
+  const priceFrom = lowestPrice(p.specs)
   const url = `${SITE_URL}${href(lang, `/products/${p.slug}`)}`
 
   const ld = [
@@ -99,6 +100,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
               <span className="slant bg-surface px-3 py-1 font-medium text-ink">{btuRange(p.btu)}</span>
               {p.inverter && <span className="slant bg-tasaki px-3 py-1 font-semibold text-white">Inverter</span>}
             </div>
+            {priceFrom != null && <p className="mt-5 text-muted">{d.priceFrom} <strong className="text-3xl font-bold text-brand">{formatBaht(priceFrom)}</strong></p>}
             {description && <div className="prose-th mt-6 text-ink/85"><p>{description}</p></div>}
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#quote" className="btn btn-primary">{t.askPrice}</a>

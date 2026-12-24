@@ -1,6 +1,15 @@
 import { prisma } from './db'
 import { projects as seedProjects } from '@/data/projects'
 
+/** Include for product cards: just the public price of each size. */
+export const cardSpecs = { select: { pricePublic: true } } as const
+
+/** Cheapest public price of a product's sizes, or null when none is set. */
+export const lowestPrice = (specs: { pricePublic: number | null }[]) => {
+  const prices = specs.flatMap((s) => s.pricePublic ?? [])
+  return prices.length ? Math.min(...prices) : null
+}
+
 export const getBrands = () => prisma.brand.findMany({ orderBy: { sortOrder: 'asc' }, include: { _count: { select: { products: { where: { hidden: false } } } } } })
 
 export const getBrand = (slug: string) => prisma.brand.findUnique({ where: { slug } })
@@ -9,7 +18,7 @@ export const getBrandCatalog = (brandId: number) =>
   prisma.productType.findMany({
     where: { products: { some: { brandId, hidden: false } } },
     orderBy: { sortOrder: 'asc' },
-    include: { products: { where: { brandId, hidden: false }, orderBy: { sortOrder: 'asc' } } },
+    include: { products: { where: { brandId, hidden: false }, orderBy: { sortOrder: 'asc' }, include: { specs: cardSpecs } } },
   })
 
 export const getProduct = (slug: string) =>
@@ -23,7 +32,7 @@ export const getProductSlugs = () => prisma.product.findMany({ where: { hidden: 
 /** Other models of the same type: the same brand's first, then other brands. */
 export async function getRelated(typeId: number, excludeId: string, brandId: number) {
   const where = { typeId, hidden: false, id: { not: excludeId } }
-  const include = { brand: true } as const
+  const include = { brand: true, specs: cardSpecs } as const
   const same = await prisma.product.findMany({ where: { ...where, brandId }, take: 4, orderBy: { sortOrder: 'asc' }, include })
   if (same.length >= 4) return same
   const others = await prisma.product.findMany({ where: { ...where, brandId: { not: brandId } }, take: 4 - same.length, orderBy: [{ brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }], include })

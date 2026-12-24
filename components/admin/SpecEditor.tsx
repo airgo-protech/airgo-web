@@ -2,7 +2,7 @@
 import { Fragment, useState } from 'react'
 import { SPEC_GROUPS } from '@/lib/specFields'
 
-export type EditorSpec = { id: string; btu: number; unitModel: string; priceInstalled: number | null; priceUnitOnly: number | null; priceWholesale: number | null } & Record<string, unknown>
+export type EditorSpec = { id: string; btu: number; unitModel: string; pricePublic: number | null; priceInstalled: number | null; priceUnitOnly: number | null; priceWholesale: number | null } & Record<string, unknown>
 type Col = { key: string; isNew: boolean; init: EditorSpec | null }
 
 const cell = 'w-full min-w-[130px] rounded-md border border-rule bg-white px-2 py-1.5 text-sm outline-none focus:border-brand focus:ring-1 focus:ring-brand/30 disabled:bg-surface disabled:text-muted'
@@ -64,6 +64,7 @@ export function SpecEditor({ specs, techLocked }: { specs: EditorSpec[]; techLoc
               </>
             ))}
             <tr className="bg-brand-soft"><th colSpan={cols.length + 2} className="sticky left-0 px-3 py-1.5 text-left text-xs font-bold text-brand">ราคา (บาท / ชุด)</th></tr>
+            {row('ราคาบนเว็บ (ลูกค้าเห็น)', (c) => <input name={name(c, 'pricePublic')} inputMode="numeric" defaultValue={show(c.init?.pricePublic)} className={`${cell} text-right`} />)}
             {row('พร้อมติดตั้ง (ภายใน)', (c) => <input name={name(c, 'priceInstalled')} inputMode="numeric" defaultValue={show(c.init?.priceInstalled)} className={`${cell} text-right`} />)}
             {row('ไม่รวมติดตั้ง (ภายใน)', (c) => <input name={name(c, 'priceUnitOnly')} inputMode="numeric" defaultValue={show(c.init?.priceUnitOnly)} className={`${cell} text-right`} />)}
             {row('ราคาส่ง (ภายใน)', (c) => <input name={name(c, 'priceWholesale')} inputMode="numeric" defaultValue={show(c.init?.priceWholesale)} className={`${cell} text-right`} />)}
