@@ -56,7 +56,7 @@ export function ProductFilter({ brands, rootId, t, children }: { brands: { slug:
   const pickBrand = (slug: string) => { picked.current = slug !== brand; setBrand(slug) }
   return (
     <>
-      <div className="container-x flex flex-wrap items-center gap-x-5 gap-y-2 pb-4">
+      <div className="container-x flex flex-wrap items-center gap-x-5 gap-y-2 pb-4 pt-6">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t.system}>
           <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-muted">{t.system}</span>
           {([['', t.all], ['inverter', t.inverter], ['fixed', t.fixed]] as const).map(([v, l]) => (

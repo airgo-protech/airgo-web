@@ -32,11 +32,8 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
   const brands = [...new Map(types.flatMap((ty) => ty.products.map((p) => p.brand)).sort((a, b) => a.sortOrder - b.sortOrder).map((b) => [b.slug, { slug: b.slug, name: b.name }])).values()]
   return (
     <>
-      <PageHeader lang={lang} crumbs={[{ href: href(lang, '/products'), label: d.nav.products }]} eyebrow={d.nav.products} title={t.title} intro={t.intro} />
-      <div className="container-x pt-6"><StaffEditLink to="/admin/products/new">+ {lang === 'en' ? 'Add a product (any brand)' : 'เพิ่มสินค้า (ทุกแบรนด์)'}</StaffEditLink></div>
-      <section className="container-x grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
-        {t.points.map(([a, b]) => <div key={a} className="rounded-2xl border border-rule bg-card p-5"><p className="font-semibold text-heading">{a}</p><p className="mt-2 text-sm text-muted">{b}</p></div>)}
-      </section>
+      <PageHeader compact lang={lang} crumbs={[{ href: href(lang, '/products'), label: d.nav.products }]} eyebrow={d.nav.products} title={t.title} intro={t.intro} />
+      <div className="container-x not-empty:pt-6"><StaffEditLink to="/admin/products/new">+ {lang === 'en' ? 'Add a product (any brand)' : 'เพิ่มสินค้า (ทุกแบรนด์)'}</StaffEditLink></div>
       <ProductFilter brands={brands} rootId="product-list" t={t.filter}>
         <nav aria-label={t.categoriesLabel}>
           <div className="container-x flex gap-2 overflow-x-auto py-3 text-sm">
@@ -44,7 +41,7 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
           </div>
         </nav>
       </ProductFilter>
-      <div id="product-list" className="container-x scroll-mt-44 py-6">
+      <div id="product-list" className="container-x scroll-mt-44 pb-6">
         {types.map((ty) => (
           <section key={ty.slug} id={ty.slug} data-pf-section className="scroll-mt-44 py-6">
             <h2 className="text-2xl font-bold text-heading">{pick(lang, ty.nameTh, ty.nameEn)}</h2>
@@ -55,6 +52,9 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
           </section>
         ))}
       </div>
+      <section className="container-x grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        {t.points.map(([a, b]) => <div key={a} className="rounded-2xl border border-rule bg-card p-5"><p className="font-semibold text-heading">{a}</p><p className="mt-2 text-sm text-muted">{b}</p></div>)}
+      </section>
       <CtaQuote lang={lang} kind="WHOLESALE" title={t.quoteTitle} body={t.quoteBody} />
     </>
   )
