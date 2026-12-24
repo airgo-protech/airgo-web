@@ -6,9 +6,12 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.airgopr
 // On Vercel, VERCEL_PROJECT_PRODUCTION_URL is the project's production domain: the
 // *.vercel.app name until a custom domain is attached. So the test site stays out
 // of Google (no duplicate of the live Wix site) and opens up on the first deploy
-// after airgoprotech.com is connected. Off Vercel (local) it is always indexable.
+// after airgoprotech.com is connected. Vercel reports the shortest custom domain, so with
+// both airgoprotech.com and www.airgoprotech.com attached it names the bare one: "www." is
+// ignored in the comparison. Off Vercel (local) it is always indexable.
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
-export const INDEXABLE = !productionHost || new URL(SITE_URL).host === productionHost
+const bareHost = (host: string) => host.replace(/^www\./, '')
+export const INDEXABLE = !productionHost || bareHost(new URL(SITE_URL).host) === bareHost(productionHost)
 
 // Service area: the whole country (installation crews and delivery nationwide).
 export const SERVICE_AREA = { th: 'ทั่วประเทศไทย', en: 'Nationwide across Thailand' }
