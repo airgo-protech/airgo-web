@@ -38,7 +38,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <div className="hero-edge" aria-hidden />
         <div className="hero-photo relative mt-10 aspect-[3/2] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[56%]">
           {/* object-cover scales this 3:2 picture to the hero's height (600/680px), so it is drawn at least 900/1020px wide */}
-          <Image src="/brand/office-illustration-hd.webp" alt={h.heroAlt} fill preload sizes="(min-width:1536px) max(56vw, 1020px), (min-width:1024px) max(56vw, 900px), 100vw" className="object-cover object-[84%_80%]" />
+          <Image src="/brand/office-illustration-hd.webp" alt={h.heroAlt} fill loading="eager" fetchPriority="high" sizes="(min-width:1536px) max(56vw, 1020px), (min-width:1024px) max(56vw, 900px), 100vw" className="object-cover object-[84%_80%]" />
         </div>
         </div>
         <div className="red-band relative z-[1] py-8 md:py-9"><div className="container-x">

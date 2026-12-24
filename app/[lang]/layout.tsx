@@ -14,13 +14,13 @@ import { company, fullAddress, lineHref, SITE_URL, INDEXABLE, AREA_SERVED_LD } f
 import { alternates, getDict, hasLocale, locales } from '@/lib/i18n'
 
 // Prompt (Cadson Demak, OFL) self-hosted from app/fonts — no Google Fonts request at runtime.
+// The files hold only Thai, English and common symbols (subset with fonttools), to keep them light.
 const thai = localFont({
   src: [
     { path: '../fonts/Prompt-Regular.woff2', weight: '400', style: 'normal' },
     { path: '../fonts/Prompt-Medium.woff2', weight: '500', style: 'normal' },
     { path: '../fonts/Prompt-SemiBold.woff2', weight: '600', style: 'normal' },
     { path: '../fonts/Prompt-Bold.woff2', weight: '700', style: 'normal' },
-    { path: '../fonts/Prompt-ExtraBoldItalic.woff2', weight: '800', style: 'italic' },
   ],
   variable: '--font-thai',
   display: 'swap',

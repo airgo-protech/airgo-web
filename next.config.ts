@@ -3,6 +3,7 @@ import { wixRedirects } from './lib/wixRedirects'
 
 const nextConfig: NextConfig = {
   images: {
+    formats: ['image/avif', 'image/webp'],
     qualities: [75, 90],
     remotePatterns: [
       // admin-uploaded photos: Neon Object Storage (public_read `uploads` bucket)…
