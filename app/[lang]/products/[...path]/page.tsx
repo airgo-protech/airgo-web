@@ -176,7 +176,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
             <h2 className="text-2xl font-bold text-heading">{t.related}</h2>
             <p className="sr-only">{typeName}</p>
             <div className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-              {related.map((r) => <ProductCard key={r.id} lang={lang} {...r} tier={tiers[r.slug]} />)}
+              {related.map((r) => <ProductCard key={r.id} lang={lang} {...r} typeSlug={p.type.slug} tier={tiers[r.slug]} />)}
             </div>
           </section>
         )}

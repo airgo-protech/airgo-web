@@ -7,9 +7,9 @@ import type { PriceTier } from '@/lib/priceTier'
 import { PriceTierBadge } from './PriceTierBadge'
 import { StaffEditLink, cardEditCls } from './StaffEditLink'
 
-type Props = { id?: string; lang: Locale; slug: string; model: string; nameTh: string; nameEn: string; images: string[]; btu: number[]; inverter: boolean; featured?: boolean; tier?: PriceTier; compressorYears?: number; brand: { slug: string; name: string }; specs?: { btu: number; pricePublic: number | null; priceFull: number | null }[] }
+type Props = { id?: string; lang: Locale; slug: string; model: string; nameTh: string; nameEn: string; images: string[]; btu: number[]; inverter: boolean; featured?: boolean; tier?: PriceTier; compressorYears?: number; typeSlug: string; brand: { slug: string; name: string }; specs?: { btu: number; pricePublic: number | null; priceFull: number | null }[] }
 
-export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu, inverter, featured, tier, compressorYears, brand, specs = [] }: Props) {
+export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu, inverter, featured, tier, compressorYears, typeSlug, brand, specs = [] }: Props) {
   const priceFrom = lowestPrice(specs)
   const name = pick(lang, nameTh, nameEn)
   // Beside "Inverter" on the photo: on a phone both are set smaller, without the shield, to fit the card.
@@ -24,13 +24,14 @@ export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu
     {id && <StaffEditLink to={`/admin/products/${id}`} className={cardEditCls}>✎ {lang === 'en' ? 'Edit' : 'แก้ไข'}</StaffEditLink>}
     <Link href={href(lang, productPath({ slug, inverter, brand }, defaultBtu(specs)))} className="cut group relative flex flex-1 flex-col overflow-hidden border border-rule bg-card transition hover:-translate-y-0.5 hover:border-brand">
       <div className="relative aspect-[4/3] stage">
-        {images[0] && <Image src={images[0]} alt={`${brand.name} ${model} ${name}`} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-contain p-3 transition group-hover:scale-[1.03] md:p-4" />}
+        {/* wall units are low and wide; the taller types are set smaller, clear of the badges */}
+        {images[0] && <Image src={images[0]} alt={`${brand.name} ${model} ${name}`} fill sizes="(min-width:1024px) 25vw, 50vw" className={`object-contain transition group-hover:scale-[1.03] ${typeSlug === 'wall-mounted' ? 'p-3 md:p-4' : 'px-4 py-6 md:p-7'}`} />}
         {/* kept clear of the corner flag */}
         <div className={`absolute left-3 top-3 flex flex-wrap items-center gap-1.5 ${featured ? 'right-14' : warranty ? 'right-0 md:right-3' : 'right-3'} ${warranty ? 'max-md:left-2 max-md:gap-[3px]' : ''}`}>
           {inverter && <span className={`tag bg-tasaki text-white ${warranty ? 'max-md:px-1.5 max-md:text-[10px]' : ''}`}>Inverter</span>}
           {warranty}
         </div>
-        {tier && <PriceTierBadge tier={tier} lang={lang} brand={brand.name} className="absolute bottom-2 left-2.5 h-6 w-auto md:bottom-3 md:left-3 md:h-7" />}
+        {tier && <PriceTierBadge small tier={tier} lang={lang} brand={brand.name} className="absolute bottom-2 left-2.5 h-5 w-auto md:bottom-3 md:left-3" />}
       </div>
       {/* popular (starred in admin): red corner flag, cut on the card's angle */}
       {featured && <span aria-label={lang === 'en' ? 'Popular' : 'ยอดนิยม'} className="absolute right-0 top-0 grid h-14 w-14 place-items-start justify-items-end bg-brand-fill p-1.5 pr-2 text-sm font-bold text-white [clip-path:polygon(0_0,calc(100%-18px)_0,100%_18px,100%_100%)]">★</span>}

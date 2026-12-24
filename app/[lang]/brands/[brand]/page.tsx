@@ -75,7 +75,7 @@ export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[b
             <h2 className="text-2xl font-bold text-heading">{pick(lang, ty.nameTh, ty.nameEn)}</h2>
             {lang === 'th' && <p className="text-sm text-muted">{ty.nameEn}</p>}
             <div className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-              {ty.products.map((p) => <ProductCard key={p.id} lang={lang} {...p} brand={brand} tier={tiers[p.slug]} compressorYears={compressorYears(brand.slug, p.model)} />)}
+              {ty.products.map((p) => <ProductCard key={p.id} lang={lang} {...p} typeSlug={ty.slug} brand={brand} tier={tiers[p.slug]} compressorYears={compressorYears(brand.slug, p.model)} />)}
             </div>
             <p className="mt-5 text-sm font-semibold text-heading">{d.sizePage.bySize}</p>
             <SizePageLinks lang={lang} items={sizes.filter((x) => x.brand === brand.slug && x.type === ty.slug)} label={(x) => `${x.size} BTU`} />
