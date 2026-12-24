@@ -39,7 +39,7 @@ export async function saveProduct(id: string | null, _: ProductState, f: FormDat
     if (!locked || key.startsWith('new-')) for (const fd of SPEC_FIELDS) tech[fd.key] = parseSpecValue(fd.kind, get(fd.key))
     cols.push({
       key, btu, unitModel: get('unitModel').trim().slice(0, 120), tech,
-      prices: { pricePublic: price(get('pricePublic')), priceInstalled: price(get('priceInstalled')), priceUnitOnly: price(get('priceUnitOnly')), priceWholesale: price(get('priceWholesale')) },
+      prices: { pricePublic: price(get('pricePublic')), priceFull: price(get('priceFull')), priceInstalled: price(get('priceInstalled')), priceUnitOnly: price(get('priceUnitOnly')), priceWholesale: price(get('priceWholesale')) },
     })
   }
   const dup = cols.find((c, i) => cols.findIndex((x) => x.btu === c.btu && x.unitModel === c.unitModel) !== i)

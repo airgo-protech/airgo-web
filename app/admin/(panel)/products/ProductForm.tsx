@@ -48,7 +48,7 @@ export function ProductForm({ p, locked = false, brands, types, returnTo, brandI
 
       <section className="rounded-2xl border border-rule bg-white p-5">
         <h2 className="font-semibold text-heading">ขนาด สเปก และราคา</h2>
-        <p className="mb-3 text-xs text-muted">1 คอลัมน์ = 1 ขนาด · เว้นช่องว่างได้ แถวที่ไม่มีข้อมูลจะไม่แสดงบนเว็บ · "ราคาบนเว็บ" ลูกค้าเห็น (เว้นว่าง = ให้ขอราคา) ส่วนราคาช่องอื่นใช้ภายใน ไม่แสดงบนเว็บ</p>
+        <p className="mb-3 text-xs text-muted">1 คอลัมน์ = 1 ขนาด · เว้นช่องว่างได้ แถวที่ไม่มีข้อมูลจะไม่แสดงบนเว็บ · "ราคาบนเว็บ" ลูกค้าเห็น (เว้นว่าง = ให้ขอราคา) "ราคาเต็ม" แสดงแบบขีดฆ่าเมื่อสูงกว่าราคาบนเว็บ ส่วนราคาช่องอื่นใช้ภายใน ไม่แสดงบนเว็บ</p>
         <SpecEditor specs={p?.specs ?? []} techLocked={locked} />
       </section>
 

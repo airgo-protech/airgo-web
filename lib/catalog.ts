@@ -1,13 +1,17 @@
 import { prisma } from './db'
 import { projects as seedProjects } from '@/data/projects'
 
-/** Include for product cards: just the public price of each size. */
-export const cardSpecs = { select: { pricePublic: true } } as const
+/** Include for product cards: just the public prices of each size. */
+export const cardSpecs = { select: { pricePublic: true, priceFull: true } } as const
 
-/** Cheapest public price of a product's sizes, or null when none is set. */
-export const lowestPrice = (specs: { pricePublic: number | null }[]) => {
-  const prices = specs.flatMap((s) => s.pricePublic ?? [])
-  return prices.length ? Math.min(...prices) : null
+/** Cheapest size's public price, with its full price when that is higher. Null when no size has a price. */
+export const lowestPrice = (specs: { pricePublic: number | null; priceFull: number | null }[]) => {
+  let low: { price: number; full: number | null } | null = null
+  for (const s of specs) {
+    if (s.pricePublic == null || (low && s.pricePublic >= low.price)) continue
+    low = { price: s.pricePublic, full: s.priceFull != null && s.priceFull > s.pricePublic ? s.priceFull : null }
+  }
+  return low
 }
 
 export const getBrands = () => prisma.brand.findMany({ orderBy: { sortOrder: 'asc' }, include: { _count: { select: { products: { where: { hidden: false } } } } } })

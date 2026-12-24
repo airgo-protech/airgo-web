@@ -1,4 +1,4 @@
-// Public spec row: pricePublic is the only price that may reach the browser. The
+// Public spec row: pricePublic and priceFull are the only prices that may reach the browser. The
 // server strips the internal ones (installed / unit-only / wholesale) before
 // passing specs here.
 export type PublicSpec = {
@@ -6,6 +6,7 @@ export type PublicSpec = {
   btu: number
   unitModel: string
   pricePublic: number | null
+  priceFull: number | null
   nominalAirFlowCfm: number | null
   powerSourceOverallVPhHz: string
   nominalCoolingBtu: number | null
@@ -103,6 +104,7 @@ export function specSections(en: boolean): SpecSection[] {
       title: t('ภาพรวม', 'Overall'),
       rows: [
         str(t('รุ่น (คอยล์เย็น / คอยล์ร้อน)', 'Model (FCU / CDU)'), (s) => s.unitModel),
+        num(t('ราคาเต็ม (บาท)', 'Full price (THB)'), (s) => (s.pricePublic != null && s.priceFull != null && s.priceFull > s.pricePublic ? s.priceFull : null), (n) => <s className="text-muted">{nf(n)}</s>),
         num(t('ราคา (บาท)', 'Price (THB)'), (s) => s.pricePublic, (n) => <strong className="text-base text-brand">{nf(n)}</strong>),
         num(t('ความสามารถทำความเย็น (BTU/hr)', 'Cooling capacity (BTU/hr)'), (s) => s.nominalCoolingBtu),
         num(t('ปริมาณลม (CFM)', 'Nominal air flow (CFM)'), (s) => s.nominalAirFlowCfm),

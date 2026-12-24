@@ -65,7 +65,8 @@ model Product {
 // One row per BTU size, mirroring the manufacturer catalog's spec sheet
 // (same fields as tasaki.co.th). Technical fields are synced from
 // data/tasaki-specs.json on deploy; prices are admin-only and never synced.
-// pricePublic is the price shown on the website (null = "ขอราคา"); the other three
+// pricePublic is the price shown on the website (null = "ขอราคา"), priceFull the full
+// price crossed out beside it when it is higher; the other three
 // are internal, for quotations, and are never rendered publicly.
 model ProductSpec {
   id        String  @id @default(cuid())
@@ -134,6 +135,7 @@ model ProductSpec {
 
   // ── Prices (admin) ──
   pricePublic    Int?
+  priceFull      Int?
   priceInstalled Int?
   priceUnitOnly  Int?
   priceWholesale Int?

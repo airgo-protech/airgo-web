@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
   const name = pick(lang, p.nameTh, p.nameEn)
   const typeName = pick(lang, p.type.nameTh, p.type.nameEn)
   const description = describe(lang, p)
-  // Only pricePublic is for customers: strip the internal prices before anything reaches the client component.
+  // Only pricePublic and priceFull are for customers: strip the internal prices before anything reaches the client component.
   const publicSpecs: PublicSpec[] = p.specs.map(({ priceInstalled: _i, priceUnitOnly: _u, priceWholesale: _w, productId: _p, ...rest }) => rest)
   const priceFrom = lowestPrice(p.specs)
   const url = `${SITE_URL}${href(lang, `/products/${p.slug}`)}`
@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
               <span className="slant bg-surface px-3 py-1 font-medium text-ink">{btuRange(p.btu)}</span>
               {p.inverter && <span className="slant bg-tasaki px-3 py-1 font-semibold text-white">Inverter</span>}
             </div>
-            {priceFrom != null && <p className="mt-5 text-muted">{d.priceFrom} <strong className="text-3xl font-bold text-brand">{formatBaht(priceFrom)}</strong></p>}
+            {priceFrom != null && <p className="mt-5 text-muted">{d.priceFrom} <strong className="text-3xl font-bold text-brand">{formatBaht(priceFrom.price)}</strong>{priceFrom.full != null && <> <s aria-label={`${d.priceFull} ${formatBaht(priceFrom.full)}`} className="ml-1 text-lg">{formatBaht(priceFrom.full)}</s></>}</p>}
             {description && <div className="prose-th mt-6 text-ink/85"><p>{description}</p></div>}
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#quote" className="btn btn-primary">{t.askPrice}</a>

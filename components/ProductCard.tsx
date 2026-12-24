@@ -4,7 +4,7 @@ import { btuRange, formatBaht, lowestPrice } from '@/lib/catalog'
 import { getDict, href, pick, type Locale } from '@/lib/i18n'
 import { StaffEditLink, cardEditCls } from './StaffEditLink'
 
-type Props = { id?: string; lang: Locale; slug: string; model: string; nameTh: string; nameEn: string; images: string[]; btu: number[]; inverter: boolean; featured?: boolean; brandName?: string; specs?: { pricePublic: number | null }[] }
+type Props = { id?: string; lang: Locale; slug: string; model: string; nameTh: string; nameEn: string; images: string[]; btu: number[]; inverter: boolean; featured?: boolean; brandName?: string; specs?: { pricePublic: number | null; priceFull: number | null }[] }
 
 export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu, inverter, featured, brandName, specs = [] }: Props) {
   const priceFrom = lowestPrice(specs)
@@ -26,7 +26,7 @@ export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu
         <p className="break-words text-lg font-semibold leading-tight text-heading">{model}</p>
         <p className="text-sm text-muted">{name}</p>
         <p className="mt-auto pt-2 text-sm font-medium text-ink">{btuRange(btu)}</p>
-        {priceFrom != null && <p className="text-sm text-muted">{getDict(lang).priceFrom} <strong className="text-lg text-brand">{formatBaht(priceFrom)}</strong></p>}
+        {priceFrom != null && <p className="text-sm text-muted">{getDict(lang).priceFrom} <strong className="text-lg text-brand">{formatBaht(priceFrom.price)}</strong>{priceFrom.full != null && <> <s aria-label={`${getDict(lang).priceFull} ${formatBaht(priceFrom.full)}`}>{formatBaht(priceFrom.full)}</s></>}</p>}
       </div>
       <span aria-hidden className="absolute bottom-0 left-0 h-1 w-[calc(100%-18px)] origin-left scale-x-0 bg-brand-fill transition group-hover:scale-x-100 [clip-path:polygon(0_0,100%_0,calc(100%-6px)_100%,0_100%)]" />
     </Link>
