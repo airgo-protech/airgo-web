@@ -61,6 +61,11 @@ export type SpecRow = { label: string; render: (s: PublicSpec) => React.ReactNod
 export type SpecSection = { title: string; rows: SpecRow[] }
 
 export const nf = (n: number) => n.toLocaleString('en-US')
+/** 1-phase / 3-phase, or the outdoor unit's code when the supply is not known. */
+export function phaseLabel(s: PublicSpec, en: boolean) {
+  const ph = (s.outdoorPowerSourceVPhHz || s.powerSourceOverallVPhHz || s.powerSourceVPhHz).split('/')[1]
+  return ph === '1' ? (en ? 'Single-phase' : 'ไฟ 1 เฟส') : ph === '3' ? (en ? 'Three-phase' : 'ไฟ 3 เฟส') : s.unitModel.split('/').pop()?.trim() ?? ''
+}
 const TIS_CIRCLE = ['2134-2565', '1529-2561']
 
 export function EnergyLabel({ stars }: { stars: number }) {

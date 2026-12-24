@@ -1,13 +1,15 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { btuRange, formatBaht, getProduct, getProductSlugs, getRelated, lowestPrice, publicSpec } from '@/lib/catalog'
+import { btuRange, getProduct, getProductSlugs, getRelated, publicSpec } from '@/lib/catalog'
 import { SITE_URL, company } from '@/lib/site'
 import { alternates, getDict, hasLocale, href, locales, pick, type Locale } from '@/lib/i18n'
 import { Gallery } from '@/components/Gallery'
 import { JsonLd } from '@/components/JsonLd'
+import { PriceList } from '@/components/PriceList'
 import { ProductCard } from '@/components/ProductCard'
 import { QuoteForm } from '@/components/QuoteForm'
+import { SizeChoice } from '@/components/SizeChoice'
 import { SpecTable, type PublicSpec } from '@/components/SpecTable'
 import { StaffEditLink } from '@/components/StaffEditLink'
 
@@ -55,7 +57,6 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
   const description = describe(lang, p)
   // Only pricePublic and priceFull are for customers: strip the internal prices before anything reaches the client component.
   const publicSpecs: PublicSpec[] = p.specs.map(publicSpec)
-  const priceFrom = lowestPrice(p.specs)
   const url = `${SITE_URL}${href(lang, `/products/${p.slug}`)}`
 
   const ld = [
@@ -90,6 +91,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
         <nav aria-label="breadcrumb" className="text-sm text-muted">
           <Link href={href(lang, '/')} className="hover:text-brand">{d.crumbsHome}</Link> / <Link href={href(lang, `/brands/${p.brand.slug}`)} className="hover:text-brand">{d.brands.brandTitle(p.brand.name)}</Link> / <Link href={`${href(lang, `/brands/${p.brand.slug}`)}#${p.type.slug}`} className="hover:text-brand">{p.type.nameEn}</Link>
         </nav>
+        <SizeChoice>
         <div className="mt-6 grid gap-10 md:grid-cols-2">
           <Gallery images={p.images} alt={`${p.brand.name} ${p.model}`} photoLabel={t.photo(0).replace(/\s*0$/, '')} />
           <div>
@@ -100,7 +102,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
               <span className="slant bg-surface px-3 py-1 font-medium text-ink">{btuRange(p.btu)}</span>
               {p.inverter && <span className="slant bg-tasaki px-3 py-1 font-semibold text-white">Inverter</span>}
             </div>
-            {priceFrom != null && <p className="mt-5 text-muted">{d.priceRetail} <strong className="text-3xl font-bold text-brand">{formatBaht(priceFrom.price)}</strong>{priceFrom.full != null && <> <s aria-label={`${d.priceFull} ${formatBaht(priceFrom.full)}`} className="ml-1 text-lg">{formatBaht(priceFrom.full)}</s></>}</p>}
+            <PriceList specs={publicSpecs} en={lang === 'en'} labels={{ price: d.priceRetail, full: d.priceFull, ask: t.askPrice }} />
             {description && <div className="prose-th mt-6 text-ink/85"><p>{description}</p></div>}
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#quote" className="btn btn-primary">{t.askPrice}</a>
@@ -113,6 +115,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
         </div>
 
         <SpecTable specs={publicSpecs} lang={lang} title={t.specsTitle(p.model)} note={t.specNote} />
+        </SizeChoice>
 
         <section id="quote" className="mt-14 grid scroll-mt-24 gap-8 rounded-3xl border border-rule bg-card p-6 md:grid-cols-[1fr_1.4fr] md:p-10">
           <div>

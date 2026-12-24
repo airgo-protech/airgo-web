@@ -1,12 +1,14 @@
 'use client'
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { nf, specSections, type PublicSpec } from './specRows'
+import { useSize } from './SizeChoice'
+import { nf, phaseLabel, specSections, type PublicSpec } from './specRows'
 
 export type { PublicSpec } from './specRows'
 
 export function SpecTable({ specs, lang, title, note }: { specs: PublicSpec[]; lang: 'th' | 'en'; title: string; note: string }) {
   const en = lang === 'en'
-  const [selected, setSelected] = useState<number | null>(null) // BTU
+  const { size, toggle: pick } = useSize()
+  const selected = size?.btu ?? null
   const [expanded, setExpanded] = useState(false)
   const scroller = useRef<HTMLDivElement>(null)
 
@@ -28,23 +30,11 @@ export function SpecTable({ specs, lang, title, note }: { specs: PublicSpec[]; l
     box.scrollTo({ left: box.scrollLeft + (c.left + c.width / 2) - target, behavior: 'smooth' })
   }, [selected, expanded])
 
-  function pick(btu: number) {
-    const next = selected === btu ? null : btu
-    setSelected(next)
-    // pre-fill the quote form's BTU select on the same page
-    const sel = document.querySelector<HTMLSelectElement>('#quote select[name=btu]')
-    if (sel && next != null && [...sel.options].some((o) => o.value === String(next))) sel.value = String(next)
-  }
-
   if (!specs.length) return null
   const on = (s: PublicSpec) => s.btu === selected
   // Some sizes come with two condensing units (1-phase / 3-phase): label the columns.
   const dupSizes = new Set(specs.map((s) => s.btu).filter((b, i, a) => a.indexOf(b) !== i))
-  const phase = (s: PublicSpec) => {
-    if (!dupSizes.has(s.btu)) return ''
-    const ph = (s.outdoorPowerSourceVPhHz || s.powerSourceOverallVPhHz || s.powerSourceVPhHz).split('/')[1]
-    return ph === '1' ? (en ? 'Single-phase' : 'ไฟ 1 เฟส') : ph === '3' ? (en ? 'Three-phase' : 'ไฟ 3 เฟส') : s.unitModel.split('/').pop()?.trim() ?? ''
-  }
+  const phase = (s: PublicSpec) => (dupSizes.has(s.btu) ? phaseLabel(s, en) : '')
   let zebra = 0
 
   return (
@@ -70,7 +60,7 @@ export function SpecTable({ specs, lang, title, note }: { specs: PublicSpec[]; l
               {specs.map((s) => (
                 <th key={s.id} scope="col" data-btu={s.btu}
                   className={`min-w-[150px] px-3 py-3 text-center font-bold transition-colors ${on(s) ? 'bg-brand-fill text-white' : 'bg-surface text-heading'}`}>
-                  <button type="button" onClick={() => pick(s.btu)} className="w-full">
+                  <button type="button" onClick={() => pick(s.btu, s.id)} className="w-full">
                     {nf(s.btu)} BTU
                     {phase(s) && <span className={`mt-0.5 block text-[11px] font-medium ${on(s) ? 'text-white/85' : 'text-muted'}`}>{phase(s)}</span>}
                   </button>
