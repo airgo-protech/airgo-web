@@ -140,6 +140,7 @@ model ProductSpec {
   priceUnitOnly  Int?
   priceWholesale Int?
   costEncrypted  String? // our cost incl. VAT, unit only: see lib/costCrypto.ts
+  refListPrice   Int? // the maker's list price, for reference (not shown on the web)
   refHomepro     Int? // competitors' prices, for comparison
   refModernair   Int?
 

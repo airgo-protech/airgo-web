@@ -17,9 +17,9 @@ function createClient() {
   attachDatabasePool(pool)
   return new PrismaClient({
     adapter: new PrismaPg(pool),
-    // Our cost and the competitors' prices are never loaded unless a query selects them
+    // Our cost, the list price and the competitors' prices are never loaded unless a query selects them
     // by name (only /admin/prices does), so no public page can pass them on by accident.
-    omit: { productSpec: { costEncrypted: true, refHomepro: true, refModernair: true } },
+    omit: { productSpec: { costEncrypted: true, refListPrice: true, refHomepro: true, refModernair: true } },
   })
 }
 
