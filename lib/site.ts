@@ -34,8 +34,9 @@ export const company = {
     th: 'ฝ่ายขาย',
     en: 'Sales',
   },
-  // Office landline (added 2026-12-24), listed next to the main number in contact details.
+  // Office landline (added 2026-12-24), listed above the main number in contact details.
   landline: '02-510-8340',
+  landlineRole: { th: 'สำนักงาน', en: 'Office' },
   // LINE Official Account — shown as the main chat CTA (mobile bar, contact page).
   lineId: '@119iitzf',
   email: 'airgo.com@gmail.com',
