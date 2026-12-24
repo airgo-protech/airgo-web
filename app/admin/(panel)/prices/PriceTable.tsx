@@ -100,13 +100,15 @@ export function PriceTable({ specs, costLocked }: { specs: Spec[]; costLocked: b
   })
 
   return (
-    <form className="mt-4" onSubmit={(e) => { e.preventDefault(); if (dirty) save() }}>
+    <form className="mt-2" onSubmit={(e) => { e.preventDefault(); if (dirty) save() }}>
+      <div role="group" aria-label="ชนิดแอร์" className="mb-3 flex flex-wrap gap-2 text-sm">
+        {[{ name: '', count: matches.length }, ...types].map((t) => (
+          <button key={t.name} type="button" aria-pressed={t.name === type} onClick={() => setType(t.name)}
+            className={`rounded-lg border px-3 py-1.5 font-medium ${t.name === type ? 'border-brand bg-brand-soft text-brand' : 'border-rule bg-white text-ink hover:border-brand'}`}>{t.name || 'ทุกชนิด'} <span className="text-xs font-normal text-muted">{t.count}</span></button>
+        ))}
+      </div>
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="ค้นหารุ่น" placeholder="ค้นหารุ่น เช่น FTKM 12" className="w-full max-w-xs rounded-lg border border-rule bg-white px-3 py-2 text-sm outline-none focus:border-brand" />
-        <select value={type} onChange={(e) => setType(e.target.value)} aria-label="ชนิดแอร์" className="rounded-lg border border-rule bg-white px-3 py-2 text-sm outline-none focus:border-brand">
-          <option value="">ชนิดแอร์: ทั้งหมด ({matches.length})</option>
-          {types.map((t) => <option key={t.name} value={t.name}>{t.name} ({t.count})</option>)}
-        </select>
         <p className="text-sm text-muted">แสดง {shown.length} จาก {specs.length} ขนาด</p>
       </div>
       <div className="max-h-[70vh] overflow-auto rounded-2xl border border-rule bg-white">
