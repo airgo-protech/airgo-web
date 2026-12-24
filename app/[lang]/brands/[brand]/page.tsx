@@ -1,7 +1,8 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/db'
-import { getBrand, getBrandCatalog } from '@/lib/catalog'
+import { getBrand, getBrandCatalog, getBrands } from '@/lib/catalog'
 import { PageHeader } from '@/components/PageHeader'
 import { ProductCard } from '@/components/ProductCard'
 import { QuoteForm } from '@/components/QuoteForm'
@@ -29,6 +30,8 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/brands/[br
   }
 }
 
+const brandLink = (on: boolean) => `shrink-0 border px-3 py-1.5 transition ${on ? 'border-brand bg-brand font-semibold text-white' : 'border-rule text-ink hover:border-brand hover:text-brand'}`
+
 export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[brand]'>) {
   const { lang, brand: slug } = await params
   if (!hasLocale(lang)) notFound()
@@ -36,18 +39,24 @@ export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[b
   if (!brand) notFound()
   const d = getDict(lang)
   const t = d.brands
-  const types = await getBrandCatalog(brand.id)
+  const [types, allBrands] = await Promise.all([getBrandCatalog(brand.id), getBrands()])
 
   return (
     <>
       <PageHeader lang={lang} crumbs={[{ href: href(lang, '/brands'), label: d.nav.brands }, { href: href(lang, `/brands/${brand.slug}`), label: brand.name }]}
         eyebrow={pick(lang, brand.tagline, brand.taglineEn) || t.dealer} title={t.brandTitle(brand.name)} intro={pick(lang, brand.description, brand.descriptionEn) || undefined} />
       {types.length > 0 && (
-        <nav aria-label={d.products.categoriesLabel} className="sticky top-16 z-30 border-b border-rule bg-page/95 backdrop-blur">
-          <div className="container-x flex gap-2 overflow-x-auto py-3 text-sm">
+        <div className="sticky top-16 z-30 border-b border-rule bg-page/95 backdrop-blur">
+          {/* same two rows as the /products filter; here the brands are links to their own pages */}
+          <nav aria-label={d.products.filter.brand} className="container-x flex items-center gap-1.5 overflow-x-auto pt-3 text-sm">
+            <span className="mr-1 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted">{d.products.filter.brand}</span>
+            <Link href={href(lang, '/products')} className={brandLink(false)}>{d.products.filter.all}</Link>
+            {allBrands.filter((b) => b._count.products > 0).map((b) => <Link key={b.slug} href={href(lang, `/brands/${b.slug}`)} aria-current={b.slug === brand.slug ? 'page' : undefined} className={brandLink(b.slug === brand.slug)}>{b.name}</Link>)}
+          </nav>
+          <nav aria-label={d.products.categoriesLabel} className="container-x flex gap-2 overflow-x-auto py-3 text-sm">
             {types.map((ty) => <a key={ty.slug} href={`#${ty.slug}`} className="shrink-0 border border-rule px-3 py-1.5 text-ink hover:border-brand hover:text-brand">{shortType(lang, ty.nameTh, ty.nameEn)}</a>)}
-          </div>
-        </nav>
+          </nav>
+        </div>
       )}
       <div className="container-x py-10">
         <div className="mb-4 flex flex-wrap gap-2">
@@ -58,7 +67,7 @@ export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[b
           <span className="logo-tile mb-6 inline-flex rounded-xl border border-rule px-5 py-3"><BrandLogo name={brand.name} logo={brand.logo} slug={brand.slug} className="h-10 w-40" /></span>
         )}
         {types.map((ty) => (
-          <section key={ty.slug} id={ty.slug} className="scroll-mt-32 py-6">
+          <section key={ty.slug} id={ty.slug} className="scroll-mt-44 py-6">
             <h2 className="text-2xl font-bold text-heading">{pick(lang, ty.nameTh, ty.nameEn)}</h2>
             {lang === 'th' && <p className="text-sm text-muted">{ty.nameEn}</p>}
             <div className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
