@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/db'
 import { getBrand, getBrandCatalog, getBrands } from '@/lib/catalog'
+import { getPriceTiers } from '@/lib/priceTier'
 import { getSizePages } from '@/lib/btu'
 import { SizePageLinks } from '@/components/SizePageLinks'
 import { PageHeader } from '@/components/PageHeader'
@@ -41,7 +42,7 @@ export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[b
   if (!brand) notFound()
   const d = getDict(lang)
   const t = d.brands
-  const [types, allBrands, sizes] = await Promise.all([getBrandCatalog(brand.id), getBrands(), getSizePages()])
+  const [types, allBrands, sizes, tiers] = await Promise.all([getBrandCatalog(brand.id), getBrands(), getSizePages(), getPriceTiers()])
 
   return (
     <>
@@ -73,7 +74,7 @@ export default async function BrandPage({ params }: PageProps<'/[lang]/brands/[b
             <h2 className="text-2xl font-bold text-heading">{pick(lang, ty.nameTh, ty.nameEn)}</h2>
             {lang === 'th' && <p className="text-sm text-muted">{ty.nameEn}</p>}
             <div className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-              {ty.products.map((p) => <ProductCard key={p.id} lang={lang} {...p} brand={brand} />)}
+              {ty.products.map((p) => <ProductCard key={p.id} lang={lang} {...p} brand={brand} tier={tiers[p.slug]} />)}
             </div>
             <p className="mt-5 text-sm font-semibold text-heading">{d.sizePage.bySize}</p>
             <SizePageLinks lang={lang} items={sizes.filter((x) => x.brand === brand.slug && x.type === ty.slug)} label={(x) => `${x.size} BTU`} />

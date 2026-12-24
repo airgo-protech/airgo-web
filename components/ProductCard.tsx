@@ -3,11 +3,13 @@ import Link from 'next/link'
 import { btuRange, formatBaht, lowestPrice } from '@/lib/catalog'
 import { getDict, href, pick, type Locale } from '@/lib/i18n'
 import { defaultBtu, productPath } from '@/lib/productPath'
+import type { PriceTier } from '@/lib/priceTier'
+import { PriceTierBadge } from './PriceTierBadge'
 import { StaffEditLink, cardEditCls } from './StaffEditLink'
 
-type Props = { id?: string; lang: Locale; slug: string; model: string; nameTh: string; nameEn: string; images: string[]; btu: number[]; inverter: boolean; featured?: boolean; brand: { slug: string; name: string }; specs?: { btu: number; pricePublic: number | null; priceFull: number | null }[] }
+type Props = { id?: string; lang: Locale; slug: string; model: string; nameTh: string; nameEn: string; images: string[]; btu: number[]; inverter: boolean; featured?: boolean; tier?: PriceTier; brand: { slug: string; name: string }; specs?: { btu: number; pricePublic: number | null; priceFull: number | null }[] }
 
-export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu, inverter, featured, brand, specs = [] }: Props) {
+export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu, inverter, featured, tier, brand, specs = [] }: Props) {
   const priceFrom = lowestPrice(specs)
   const name = pick(lang, nameTh, nameEn)
   return (
@@ -19,6 +21,7 @@ export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {inverter && <span className="tag bg-tasaki text-white">Inverter</span>}
         </div>
+        {tier && <PriceTierBadge tier={tier} lang={lang} brand={brand.name} className="absolute bottom-2 left-2.5 h-6 w-auto md:bottom-3 md:left-3 md:h-7" />}
       </div>
       {/* popular (starred in admin): red corner flag, cut on the card's angle */}
       {featured && <span aria-label={lang === 'en' ? 'Popular' : 'ยอดนิยม'} className="absolute right-0 top-0 grid h-14 w-14 place-items-start justify-items-end bg-brand-fill p-1.5 pr-2 text-sm font-bold text-white [clip-path:polygon(0_0,calc(100%-18px)_0,100%_18px,100%_100%)]">★</span>}

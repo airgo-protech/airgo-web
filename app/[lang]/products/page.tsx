@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/db'
 import { cardSpecs } from '@/lib/catalog'
+import { getPriceTiers } from '@/lib/priceTier'
 import { PageHeader } from '@/components/PageHeader'
 import { ProductCard } from '@/components/ProductCard'
 import { CtaQuote } from '@/components/CtaQuote'
@@ -29,6 +30,7 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
     orderBy: { sortOrder: 'asc' },
     include: { products: { where: { hidden: false }, orderBy: [{ brand: { sortOrder: 'asc' } }, { sortOrder: 'asc' }], include: { brand: true, specs: cardSpecs } } },
   })
+  const tiers = await getPriceTiers()
   // brands that have products on this page, in brand order
   const brands = [...new Map(types.flatMap((ty) => ty.products.map((p) => p.brand)).sort((a, b) => a.sortOrder - b.sortOrder).map((b) => [b.slug, { slug: b.slug, name: b.name }])).values()]
   return (
@@ -49,7 +51,7 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
             <h2 className="text-2xl font-bold text-heading">{pick(lang, ty.nameTh, ty.nameEn)}</h2>
             {lang === 'th' && <p className="text-sm text-muted">{ty.nameEn}</p>}
             <div className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-              {ty.products.map((p) => <div key={p.id} data-pf-brand={p.brand.slug} data-pf-inv={p.inverter ? '1' : '0'} className="grid"><ProductCard lang={lang} {...p} /></div>)}
+              {ty.products.map((p) => <div key={p.id} data-pf-brand={p.brand.slug} data-pf-inv={p.inverter ? '1' : '0'} className="grid"><ProductCard lang={lang} {...p} tier={tiers[p.slug]} /></div>)}
             </div>
           </section>
         ))}

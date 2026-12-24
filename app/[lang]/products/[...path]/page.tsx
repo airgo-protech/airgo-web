@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { btuRange, formatBaht, formatBtu, getProduct, getProductByPath, getProductPaths, getRelated, publicSpec } from '@/lib/catalog'
+import { getPriceTiers } from '@/lib/priceTier'
 import { defaultBtu, productPath } from '@/lib/productPath'
 import { SITE_URL, company } from '@/lib/site'
 import { alternates, getDict, hasLocale, href, locales, pick, shortType, type Locale } from '@/lib/i18n'
@@ -12,6 +13,7 @@ import { ProductCard } from '@/components/ProductCard'
 import { QuoteForm } from '@/components/QuoteForm'
 import { SizeChoice } from '@/components/SizeChoice'
 import { SpecTable, type PublicSpec } from '@/components/SpecTable'
+import { PriceTierBadge } from '@/components/PriceTierBadge'
 import { InstallNote } from '@/components/InstallNote'
 import { BulkPriceNote } from '@/components/BulkPriceNote'
 import { StaffEditLink } from '@/components/StaffEditLink'
@@ -72,6 +74,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
   const { p, at, btu, units } = await find(lang, path)
   const d = getDict(lang)
   const t = d.product
+  const tiers = await getPriceTiers()
   const related = await getRelated(p.typeId, p.id, p.brandId)
   const name = pick(lang, p.nameTh, p.nameEn)
   const typeName = pick(lang, p.type.nameTh, p.type.nameEn)
@@ -138,7 +141,8 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
             <p className="eyebrow eyebrow-blue">{p.brand.name} · {p.type.nameEn}</p>
             <h1 className="mt-2 text-3xl font-bold text-heading md:text-4xl">{p.model}</h1>
             <p className="mt-1 text-lg text-muted">{name}</p>
-            <div className="mt-4 flex flex-wrap gap-2 text-sm">
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+              {tiers[p.slug] && <PriceTierBadge tier={tiers[p.slug]} lang={lang} brand={p.brand.name} className="h-7 w-auto" />}
               <span className="slant bg-surface px-3 py-1 font-medium text-ink">{btuRange(p.btu)}</span>
               {p.inverter && <span className="slant bg-tasaki px-3 py-1 font-semibold text-white">Inverter</span>}
             </div>
@@ -172,7 +176,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
             <h2 className="text-2xl font-bold text-heading">{t.related}</h2>
             <p className="sr-only">{typeName}</p>
             <div className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-              {related.map((r) => <ProductCard key={r.id} lang={lang} {...r} />)}
+              {related.map((r) => <ProductCard key={r.id} lang={lang} {...r} tier={tiers[r.slug]} />)}
             </div>
           </section>
         )}
