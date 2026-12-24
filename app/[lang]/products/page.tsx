@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/db'
 import { cardSpecs } from '@/lib/catalog'
 import { getPriceTiers } from '@/lib/priceTier'
+import { compressorYears } from '@/lib/warranty'
 import { PageHeader } from '@/components/PageHeader'
 import { ProductCard } from '@/components/ProductCard'
 import { CtaQuote } from '@/components/CtaQuote'
@@ -51,7 +52,7 @@ export default async function ProductsPage({ params }: PageProps<'/[lang]/produc
             <h2 className="text-2xl font-bold text-heading">{pick(lang, ty.nameTh, ty.nameEn)}</h2>
             {lang === 'th' && <p className="text-sm text-muted">{ty.nameEn}</p>}
             <div className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-              {ty.products.map((p) => <div key={p.id} data-pf-brand={p.brand.slug} data-pf-inv={p.inverter ? '1' : '0'} className="grid"><ProductCard lang={lang} {...p} tier={tiers[p.slug]} /></div>)}
+              {ty.products.map((p) => <div key={p.id} data-pf-brand={p.brand.slug} data-pf-inv={p.inverter ? '1' : '0'} className="grid"><ProductCard lang={lang} {...p} tier={tiers[p.slug]} compressorYears={compressorYears(p.brand.slug, p.model)} /></div>)}
             </div>
           </section>
         ))}
