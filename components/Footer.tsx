@@ -28,7 +28,7 @@ export function Footer({ lang }: { lang: Locale }) {
         <div className="text-sm">
           <p className="mb-2 font-semibold text-white">{f.menu}</p>
           <ul className="grid grid-cols-2 gap-y-2">
-            {[...navItems(lang), { href: href(lang, '/faq'), label: t.nav.faq }, { href: href(lang, '/contact'), label: t.nav.contact }].map((n) => <li key={n.href}><Link className="hover:text-white" href={n.href}>{n.label}</Link></li>)}
+            {[...navItems(lang).filter((n) => !n.adminOnly), { href: href(lang, '/faq'), label: t.nav.faq }, { href: href(lang, '/contact'), label: t.nav.contact }].map((n) => <li key={n.href}><Link className="hover:text-white" href={n.href}>{n.label}</Link></li>)}
           </ul>
         </div>
       </div>

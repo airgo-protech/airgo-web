@@ -2,8 +2,10 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
+import type { NavItem } from './nav'
+import { StaffOnly } from './StaffOnly'
 
-export function MobileMenu({ items, label }: { items: { href: string; label: string }[]; label: string }) {
+export function MobileMenu({ items, label }: { items: NavItem[]; label: string }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const [prev, setPrev] = useState(pathname)
@@ -18,9 +20,10 @@ export function MobileMenu({ items, label }: { items: { href: string; label: str
       {open && (
         <nav className="absolute inset-x-0 top-16 border-b border-rule bg-page shadow-lg" aria-label={label}>
           <ul className="container-x py-2">
-            {items.map((n) => (
-              <li key={n.href}><Link href={n.href} className="block rounded-lg px-2 py-3 font-medium text-ink hover:bg-surface">{n.label}</Link></li>
-            ))}
+            {items.map((n) => {
+              const row = <li key={n.href}><Link href={n.href} className="block rounded-lg px-2 py-3 font-medium text-ink hover:bg-surface">{n.label}</Link></li>
+              return n.adminOnly ? <StaffOnly key={n.href} roles={['ADMIN']}>{row}</StaffOnly> : row
+            })}
           </ul>
         </nav>
       )}

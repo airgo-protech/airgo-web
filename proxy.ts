@@ -19,7 +19,20 @@ async function logBot(info: BotInfo, request: NextRequest) {
   } catch {}
 }
 
-export function proxy(request: NextRequest, event: NextFetchEvent) {
+// While the catalogue is switched off only signed-in admins may open it. Checked against
+// the database (a made-up or expired cookie isn't enough); any failure counts as signed out.
+async function isAdmin(request: NextRequest) {
+  const token = request.cookies.get(SESSION_COOKIE)?.value
+  if (!token) return false
+  try {
+    const { sessionUser } = await import('@/lib/session')
+    return (await sessionUser(token))?.role === 'ADMIN'
+  } catch {
+    return false
+  }
+}
+
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl
   const bot = detectBot(request.headers.get('user-agent'))
   if (bot) event.waitUntil(logBot(bot, request))
@@ -41,10 +54,10 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
   }
 
   // Catalogue switched off: visitors get the "being updated" page at the same address.
-  // Staff (session cookie, checked optimistically as above) still see the real pages.
+  // Signed-in admins still see the real pages.
   // Not for /th/..., which is redirected below and comes back without the prefix.
   const english = pathname === '/en' || pathname.startsWith('/en/')
-  if (!CATALOG_OPEN && !/^\/th(\/|$)/.test(pathname) && isCatalogPath(neutralPath(pathname)) && !request.cookies.has(SESSION_COOKIE)) {
+  if (!CATALOG_OPEN && !/^\/th(\/|$)/.test(pathname) && isCatalogPath(neutralPath(pathname)) && !(await isAdmin(request))) {
     const url = request.nextUrl.clone()
     url.pathname = `/${english ? 'en' : 'th'}/catalog-update`
     return NextResponse.rewrite(url)

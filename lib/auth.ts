@@ -2,8 +2,9 @@ import 'server-only'
 import { cache } from 'react'
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { createHash, randomBytes } from 'node:crypto'
+import { randomBytes } from 'node:crypto'
 import { prisma } from './db'
+import { sessionUser, sha256 } from './session'
 import type { AdminRole } from '@/generated/prisma/enums'
 export { hashPassword, verifyPassword } from './password'
 
@@ -19,8 +20,6 @@ export const passwordProblem = (pw: string) =>
   pw.length < 10 ? 'รหัสผ่านต้องยาวอย่างน้อย 10 ตัวอักษร' : null
 
 // ── Sessions ────────────────────────────────────────────────────────────────
-
-const sha256 = (s: string) => createHash('sha256').update(s).digest('hex')
 
 export async function createSession(userId: string) {
   const token = randomBytes(32).toString('base64url')
@@ -43,16 +42,7 @@ export async function destroySession() {
 }
 
 /** The signed-in admin for this request, or null. Cached per request. */
-export const getAdmin = cache(async () => {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value
-  if (!token) return null
-  const session = await prisma.adminSession.findUnique({
-    where: { id: sha256(token) },
-    include: { user: { select: { id: true, email: true, name: true, role: true, active: true } } },
-  })
-  if (!session || session.expiresAt < new Date() || !session.user.active) return null
-  return session.user
-})
+export const getAdmin = cache(async () => sessionUser((await cookies()).get(SESSION_COOKIE)?.value))
 
 export type Admin = NonNullable<Awaited<ReturnType<typeof getAdmin>>>
 

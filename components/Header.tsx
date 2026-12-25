@@ -18,11 +18,14 @@ export function Header({ lang }: { lang: Locale }) {
           <Logo className="h-10 w-auto" />
         </Link>
         <nav className="hidden items-center gap-0.5 whitespace-nowrap xl:flex" aria-label={t.menu}>
-          {items.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded-lg px-2.5 py-2 text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-heading">
-              {n.label}
-            </Link>
-          ))}
+          {items.map((n) => {
+            const link = (
+              <Link key={n.href} href={n.href} className="rounded-lg px-2.5 py-2 text-[15px] font-medium text-ink/80 hover:bg-surface hover:text-heading">
+                {n.label}
+              </Link>
+            )
+            return n.adminOnly ? <StaffOnly key={n.href} roles={['ADMIN']}>{link}</StaffOnly> : link
+          })}
         </nav>
         <div className="flex items-center gap-1.5">
           <a href={telHref(company.phone)} data-track="call" className="mr-1 hidden whitespace-nowrap text-sm font-semibold text-heading 2xl:block">{company.phone}</a>
