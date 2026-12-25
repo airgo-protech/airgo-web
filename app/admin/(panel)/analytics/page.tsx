@@ -7,7 +7,28 @@ import { DailyChart } from './DailyChart'
 
 export const metadata = { title: 'สถิติเว็บ' }
 
-const RANGES = [7, 30, 90] as const
+const DAY_MS = 86400_000
+// www.airgoprotech.com moved to this site at this moment (its HTTPS certificates were issued at 21:10:45). Everything before it was the test site,
+// so it is left out of this page (the records themselves are kept).
+const LAUNCH = new Date('2026-12-24T21:10:00+07:00')
+const LAUNCH_NEXT_DAY = '2026-12-25' // first whole day, for the per-day summaries
+const sinceLaunch = (t: number) => new Date(Math.max(t, LAUNCH.getTime()))
+const RANGES = { today: 'วันนี้', yesterday: 'เมื่อวาน', 7: '7 วัน', 30: '30 วัน', 90: '90 วัน' } as const
+type Range = keyof typeof RANGES
+
+/** The period shown, the one it is compared with, and what to call that one. Days start at midnight in Bangkok. */
+function period(d: Range) {
+  const now = Date.now()
+  const midnight = Math.floor((now + 7 * 3600_000) / DAY_MS) * DAY_MS - 7 * 3600_000
+  const at = (since: number, until: number, prevSince: number, prevUntil: number, versus: string) =>
+    ({ since: sinceLaunch(since), until: new Date(until), prevSince: new Date(prevSince), prevUntil: new Date(prevUntil), versus,
+      comparable: prevSince >= LAUNCH.getTime() }) // the earlier period must lie wholly after the launch
+  // today is still running: compare with yesterday up to the same time
+  if (d === 'today') return at(midnight, midnight + DAY_MS, midnight - DAY_MS, now - DAY_MS, 'เมื่อวานเวลาเดียวกัน')
+  if (d === 'yesterday') return at(midnight - DAY_MS, midnight, midnight - 2 * DAY_MS, midnight - DAY_MS, 'วันก่อนหน้า')
+  const span = Number(d) * DAY_MS
+  return at(now - span, now + DAY_MS, now - 2 * span, now - span, `${d} วันก่อน`)
+}
 const DAY = Prisma.sql`(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Bangkok')::date`
 const CONTACT = Prisma.sql`(type = 'lead' OR (type = 'click' AND target ~* '^(line|call)'))`
 const num = (v: unknown) => Number(v ?? 0)
@@ -24,18 +45,17 @@ type Row = Record<string, unknown>
 export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/analytics'>) {
   await requireAdmin()
   const sp = await searchParams
-  const d = RANGES.find((r) => String(r) === sp.d) ?? 30
+  const d = (typeof sp.d === 'string' && Object.hasOwn(RANGES, sp.d) ? sp.d : '30') as Range
   const only = typeof sp.ch === 'string' && sp.ch in CHANNEL_LABELS ? sp.ch : ''
-  const since = new Date(Date.now() - d * 86400_000)
-  const W = Prisma.sql`"createdAt" >= ${since}`
-  const prevSince = new Date(since.getTime() - d * 86400_000)
+  const { since, until, prevSince, prevUntil, versus, comparable } = period(d)
+  const W = Prisma.sql`"createdAt" >= ${since} AND "createdAt" < ${until}`
   const kpiSql = (where: Prisma.Sql) => prisma.$queryRaw<Row[]>`SELECT COUNT(DISTINCT "visitorId") FILTER (WHERE type='pageview') visitors, COUNT(DISTINCT "sessionId") sessions,
       COUNT(*) FILTER (WHERE type='pageview') pageviews, COUNT(*) FILTER (WHERE type='click' AND target ~* '^line') line, COUNT(*) FILTER (WHERE type='click' AND target ~* '^call') calls,
       COUNT(*) FILTER (WHERE type='lead') leads, COUNT(DISTINCT "sessionId") FILTER (WHERE ${CONTACT}) contacted, COUNT(DISTINCT "sessionId") FILTER (WHERE channel='ai') ai
       FROM "AnalyticsEvent" WHERE ${where}`
 
   const [prevKpi, funnel, productRows, monthly] = await Promise.all([
-    kpiSql(Prisma.sql`"createdAt" >= ${prevSince} AND "createdAt" < ${since}`),
+    kpiSql(Prisma.sql`"createdAt" >= ${prevSince} AND "createdAt" < ${prevUntil}`),
     // sales funnel per channel, from the leads themselves (status set by the team in Leads)
     prisma.$queryRaw<Row[]>`SELECT channel, COUNT(*) leads, COUNT(*) FILTER (WHERE status <> 'new') worked, COUNT(*) FILTER (WHERE status IN ('quoted','won')) quoted,
       COUNT(*) FILTER (WHERE status = 'won') won, COALESCE(SUM("dealValue") FILTER (WHERE status = 'won'), 0) revenue
@@ -51,9 +71,9 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
       ORDER BY 4 DESC, 6 DESC, 7 DESC LIMIT 20`,
     // long-term trend from the daily rollup (kept after raw events are deleted) + won deals
     prisma.$queryRaw<Row[]>`WITH a AS (SELECT date_trunc('month', date)::date m, SUM(sessions) sessions, SUM(pageviews) pv, SUM(contacts) contacts, SUM(leads) leads
-        FROM "AnalyticsDaily" WHERE date >= (date_trunc('month', now()) - interval '11 months') GROUP BY 1),
+        FROM "AnalyticsDaily" WHERE date >= (date_trunc('month', now()) - interval '11 months') AND date >= ${LAUNCH_NEXT_DAY}::date GROUP BY 1),
       w AS (SELECT date_trunc('month', ("wonAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Bangkok')::date m, COUNT(*) won, COALESCE(SUM("dealValue"), 0) revenue
-        FROM "Lead" WHERE status = 'won' AND "wonAt" >= (date_trunc('month', now()) - interval '11 months') GROUP BY 1)
+        FROM "Lead" WHERE status = 'won' AND "wonAt" >= (date_trunc('month', now()) - interval '11 months') AND "wonAt" >= ${LAUNCH} GROUP BY 1)
       SELECT m, a.sessions, a.pv, a.contacts, a.leads, w.won, w.revenue FROM a FULL JOIN w USING (m) ORDER BY m DESC`,
   ])
 
@@ -82,16 +102,17 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
       FROM "AnalyticsEvent" WHERE ${W} ${only ? Prisma.sql`AND channel = ${only}` : Prisma.empty} GROUP BY 1 ORDER BY 2 DESC LIMIT 30`,
     prisma.$queryRaw<Row[]>`SELECT bot, company, purpose, COUNT(*) hits, COUNT(DISTINCT path) paths, MAX("createdAt") last, COUNT(DISTINCT ${DAY}) days
       FROM "BotHit" WHERE ${W} GROUP BY 1, 2, 3 ORDER BY 4 DESC`,
-    prisma.$queryRaw<Row[]>`SELECT ${DAY} d, bot, COUNT(*) hits FROM "BotHit" WHERE "createdAt" >= ${new Date(Date.now() - 14 * 86400_000)} GROUP BY 1, 2`,
+    prisma.$queryRaw<Row[]>`SELECT ${DAY} d, bot, COUNT(*) hits FROM "BotHit" WHERE "createdAt" >= ${sinceLaunch(Date.now() - 14 * DAY_MS)} GROUP BY 1, 2`,
     prisma.$queryRaw<Row[]>`SELECT path, COUNT(*) hits, string_agg(DISTINCT bot, ', ') bots FROM "BotHit" WHERE ${W} GROUP BY 1 ORDER BY 2 DESC LIMIT 15`,
     prisma.$queryRaw<Row[]>`SELECT e."sessionId" sid, e."createdAt" at, e.channel, e.source, e."utmCampaign" campaign, e.path, l.name, l.kind
-      FROM "AnalyticsEvent" e LEFT JOIN "Lead" l ON e.href = 'lead:' || l.id WHERE e."createdAt" >= ${since} AND e.type='lead' ORDER BY e.id DESC LIMIT 15`,
+      FROM "AnalyticsEvent" e LEFT JOIN "Lead" l ON e.href = 'lead:' || l.id WHERE e."createdAt" >= ${since} AND e."createdAt" < ${until} AND e.type='lead' ORDER BY e.id DESC LIMIT 15`,
   ])
 
   const k = kpi[0] ?? {}, pk = prevKpi[0] ?? {}
   const sessionsTotal = num(k.sessions)
   /** change vs the previous period of the same length */
   const delta = (cur: number, prev: number) => {
+    if (!comparable) return null
     if (!prev) return cur ? { text: 'ใหม่', up: true } : null
     const ch = ((cur - prev) / prev) * 100
     return { text: `${ch >= 0 ? '▲' : '▼'} ${Math.abs(ch).toFixed(0)}%`, up: ch >= 0 }
@@ -99,15 +120,17 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
   const rate = (a: unknown, b: unknown) => (num(b) ? num(a) / num(b) : 0)
   // daily series with empty days filled in (Bangkok dates)
   const byDay = new Map(daily.map((r) => [new Date(r.d as Date).toISOString().slice(0, 10), r]))
-  const days = Array.from({ length: d }, (_, i) => {
-    const date = new Date(Date.now() - (d - 1 - i) * 86400_000).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' })
+  const launchDay = LAUNCH.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' })
+  const dayCount = Number(d) || 0 // no daily chart for a single day
+  const days = Array.from({ length: dayCount }, (_, i) => {
+    const date = new Date(Date.now() - (dayCount - 1 - i) * DAY_MS).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' })
     const r = byDay.get(date)
     return { date, ai: num(r?.ai), other: num(r?.other) }
-  })
+  }).filter((x) => x.date >= launchDay)
   // bot heat table: last 14 days × bots seen in range
   const botNames = bots.map((b) => String(b.bot)).slice(0, 10)
   const heat = new Map(botDaily.map((r) => [`${new Date(r.d as Date).toISOString().slice(0, 10)}|${r.bot}`, num(r.hits)]))
-  const heatDays = Array.from({ length: 14 }, (_, i) => new Date(Date.now() - (13 - i) * 86400_000).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' }))
+  const heatDays = Array.from({ length: 14 }, (_, i) => new Date(Date.now() - (13 - i) * 86400_000).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' })).filter((x) => x >= launchDay)
   const heatMax = Math.max(1, ...heat.values())
 
   const card = 'rounded-2xl border border-rule bg-white p-5'
@@ -120,12 +143,12 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-heading">สถิติเว็บ</h1>
-          <p className="mt-1 text-sm text-muted">ไม่นับบอทและผู้ดูแลที่ล็อกอินอยู่ · เวลาไทย</p>
+          <p className="mt-1 text-sm text-muted">ไม่นับบอทและผู้ดูแลที่ล็อกอินอยู่ · เวลาไทย · เริ่มนับตั้งแต่เปิดเว็บใหม่ {time(LAUNCH)} น.</p>
         </div>
-        <nav className="flex gap-1" aria-label="ช่วงเวลา">
-          {RANGES.map((r) => (
-            <Link key={r} href={`/admin/analytics?d=${r}`} aria-current={r === d ? 'page' : undefined}
-              className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${r === d ? 'border-brand bg-brand text-white' : 'border-rule bg-white text-ink hover:border-brand'}`}>{r} วัน</Link>
+        <nav className="flex flex-wrap gap-1" aria-label="ช่วงเวลา">
+          {(['today', 'yesterday', 7, 30, 90] as const).map((r) => (
+            <Link key={r} href={`/admin/analytics?d=${r}`} aria-current={String(r) === String(d) ? 'page' : undefined}
+              className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${String(r) === String(d) ? 'border-brand bg-brand text-white' : 'border-rule bg-white text-ink hover:border-brand'}`}>{RANGES[r]}</Link>
           ))}
         </nav>
       </div>
@@ -145,16 +168,18 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
             <p className="text-xs text-muted">{label}</p>
             <p className="mt-1 text-2xl font-bold text-heading tabular-nums">{value}</p>
             {sub && <p className="mt-0.5 text-xs text-muted">{sub}</p>}
-            {dl && <p className={`mt-1 text-xs font-semibold ${dl.up ? 'text-emerald-700' : 'text-brand'}`} title={`เทียบกับ ${d} วันก่อนหน้า`}>{dl.text} <span className="font-normal text-muted">vs {d} วันก่อน</span></p>}
+            {dl && <p className={`mt-1 text-xs font-semibold ${dl.up ? 'text-emerald-700' : 'text-brand'}`} title={`เทียบกับ ${versus}`}>{dl.text} <span className="font-normal text-muted">vs {versus}</span></p>}
           </div>
         ))}
       </div>
 
       {/* daily visitors */}
-      <section className={`${card} mt-4`}>
-        <h2 className="font-semibold text-heading">ผู้เข้าชมรายวัน</h2>
-        <DailyChart days={days} />
-      </section>
+      {dayCount > 0 && (
+        <section className={`${card} mt-4`}>
+          <h2 className="font-semibold text-heading">ผู้เข้าชมรายวัน</h2>
+          <DailyChart days={days} />
+        </section>
+      )}
 
       <section className={`${card} mt-4`}>
         <h2 className="font-semibold text-heading">จากฟอร์มถึงยอดขาย แยกตามช่องทาง</h2>
@@ -361,7 +386,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<'/admin/
 
       <section className={`${card} mt-4`}>
         <h2 className="font-semibold text-heading">รายเดือน (12 เดือนล่าสุด)</h2>
-        <p className="mt-1 text-xs text-muted">สรุปทุกคืนจากข้อมูลดิบ จึงยังดูย้อนหลังได้หลังข้อมูลดิบเก่ากว่า 180 วันถูกลบ · เดือนปัจจุบันนับถึงเมื่อวาน</p>
+        <p className="mt-1 text-xs text-muted">สรุปทุกคืนจากข้อมูลดิบ จึงยังดูย้อนหลังได้หลังข้อมูลดิบเก่ากว่า 180 วันถูกลบ · เดือนปัจจุบันนับถึงเมื่อวาน · เริ่ม {day(LAUNCH_NEXT_DAY)}</p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[560px] text-sm">
             <thead><tr className="border-b border-rule"><th className={th}>เดือน</th><th className={`${th} text-right`}>ครั้งที่เข้า</th><th className={`${th} text-right`}>หน้า</th><th className={`${th} text-right`}>ติดต่อ</th><th className={`${th} text-right`}>ฟอร์ม</th><th className={`${th} text-right`}>ปิดการขาย</th><th className={`${th} text-right`}>ยอดขาย (บาท)</th></tr></thead>
