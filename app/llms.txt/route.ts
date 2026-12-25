@@ -4,6 +4,7 @@ import { getIndexedSizePages, sizePath } from '@/lib/btu'
 import { defaultBtu, productPath } from '@/lib/productPath'
 import { CATALOG_OPEN } from '@/lib/catalogOpen'
 import { getDict, shortType } from '@/lib/i18n'
+import { getFaq } from '@/lib/faq'
 import { btuRange } from '@/lib/catalog'
 
 export const revalidate = 3600
@@ -41,6 +42,7 @@ export async function GET() {
     ...(CATALOG_OPEN ? [`- [สินค้า](${SITE_URL}/products): แอร์ทุกรุ่น พร้อมติดตั้งหรือไม่รวมติดตั้ง`] : []),
     `- [งานโครงการ](${SITE_URL}/project-work): ติดตั้งแอร์งานโครงการภาครัฐและเอกชน`,
     `- [ผลงาน](${SITE_URL}/projects): ผลงานที่ผ่านมา`,
+    `- [คำถามที่พบบ่อย](${SITE_URL}/faq)`,
     `- [ติดต่อ / ขอใบเสนอราคา](${SITE_URL}/contact)`,
     `- English version: ${SITE_URL}/en (all pages are also available in English under /en/...)`,
     '',
@@ -54,6 +56,9 @@ export async function GET() {
       ...products.map((p) => `- [${p.brand.name} ${p.model}](${SITE_URL}${productPath(p, defaultBtu(p.specs))}): ${p.nameTh} ${btuRange(p.btu)}${retail(p.specs) && ` | ราคาขายปลีก: ${retail(p.specs)}`}`),
       '',
     ] : []),
+    '## คำถามที่พบบ่อย',
+    ...getFaq('th').flatMap((g) => g.items).map((x) => `- ${x.q} ${x.a}`),
+    '',
     '## ผลงานตัวอย่าง',
     ...projects.map((p) => `- ${p.title}: ${p.summary}`),
     '',

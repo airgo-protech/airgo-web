@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getIndexedSizePages(),
   ])
   const pages: { path: string; priority: number; lastModified?: Date }[] = [
-    ...['/', '/products', '/compare', '/articles', '/brands', '/project-work', '/projects', '/about', '/contact'].map((path) => ({ path, priority: path === '/' ? 1 : 0.8 })),
+    ...['/', '/products', '/compare', '/articles', '/brands', '/project-work', '/projects', '/about', '/faq', '/contact'].map((path) => ({ path, priority: path === '/' ? 1 : 0.8 })),
     ...sizes.map((x) => ({ path: sizePath(x), priority: 0.7 })),
     ...brands.map((b) => ({ path: `/brands/${b.slug}`, priority: 0.8 })),
     ...products.flatMap((p) => (p.specs.length ? p.specs.map((s) => s.btu) : [undefined]).map((btu) => ({ path: productPath(p, btu), priority: 0.7, lastModified: p.updatedAt }))),

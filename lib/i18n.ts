@@ -31,7 +31,7 @@ const th = {
   langName: 'ไทย',
   switchTo: 'EN',
   switchLabel: 'Switch to English',
-  nav: { products: 'สินค้า', compare: 'เปรียบเทียบ', brands: 'แบรนด์', projectWork: 'งานโครงการ', projects: 'ผลงาน', articles: 'บทความ', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา' },
+  nav: { products: 'สินค้า', compare: 'เปรียบเทียบ', brands: 'แบรนด์', projectWork: 'งานโครงการ', projects: 'ผลงาน', articles: 'บทความ', faq: 'คำถามที่พบบ่อย', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา' },
   menu: 'เมนู',
   quoteCta: 'ขอใบเสนอราคา',
   priceRetail: 'ราคาขายปลีก',
@@ -154,6 +154,12 @@ const th = {
     visionTitle: 'วิสัยทัศน์',
     vision: 'มุ่งสู่การเป็นผู้นำด้านโซลูชันระบบปรับอากาศครบวงจร ด้วยการบริการที่ได้มาตรฐานและผลิตภัณฑ์ที่มีคุณภาพ เพื่อสร้างความพึงพอใจสูงสุดให้กับลูกค้า',
   },
+  faq: {
+    metaTitle: 'คำถามที่พบบ่อย ราคา ติดตั้ง รับประกัน และการดูแลแอร์',
+    metaDescription: 'รวมคำตอบเรื่องค่าติดตั้งแอร์ ราคาส่ง ใบกำกับภาษี พื้นที่ให้บริการ การรับประกัน งานโครงการภาครัฐ การเลือก BTU และการล้างแอร์ จากแอร์โก้ โปร-เทค',
+    title: 'คำถามที่พบบ่อย', intro: 'เรื่องราคา การติดตั้ง งานโครงการ และการดูแลแอร์', readArticle: 'อ่านบทความเต็ม',
+    quoteTitle: 'ยังไม่เจอคำตอบ?', quoteBody: 'ฝากคำถามหรือรายละเอียดงานไว้ ทีมขายจะติดต่อกลับภายในวันทำการ',
+  },
   contact: {
     metaTitle: 'ติดต่อเรา / ขอใบเสนอราคา', title: 'ขอใบเสนอราคา / ติดต่อทีมขาย', intro: 'กรอกแบบฟอร์ม หรือโทรหาเราได้ในเวลาทำการ',
     phone: 'โทรศัพท์', email: 'อีเมล', address: 'ที่อยู่', openMap: 'เปิดใน Google Maps →', hours: 'เวลาทำการ',
@@ -195,7 +201,7 @@ const en: Dict = {
   langName: 'English',
   switchTo: 'TH',
   switchLabel: 'เปลี่ยนเป็นภาษาไทย',
-  nav: { products: 'Products', compare: 'Compare', brands: 'Brands', projectWork: 'Project Work', projects: 'Portfolio', articles: 'Articles', about: 'About', contact: 'Contact' },
+  nav: { products: 'Products', compare: 'Compare', brands: 'Brands', projectWork: 'Project Work', projects: 'Portfolio', articles: 'Articles', faq: 'FAQ', about: 'About', contact: 'Contact' },
   menu: 'Menu',
   quoteCta: 'Get a Quote',
   priceRetail: 'Retail price',
@@ -317,6 +323,12 @@ const en: Dict = {
     ],
     visionTitle: 'Vision',
     vision: 'To lead in complete air-conditioning solutions through standardised service and quality products, for the highest customer satisfaction.',
+  },
+  faq: {
+    metaTitle: 'FAQ: Prices, Installation, Guarantee and Care',
+    metaDescription: 'Answers from Airgo Pro-Tech on installation charges, wholesale prices, tax invoices, service area, guarantees, government projects, choosing BTU and cleaning.',
+    title: 'Frequently asked questions', intro: 'Prices, installation, project work and looking after your air conditioner.', readArticle: 'Read the full article (Thai)',
+    quoteTitle: 'Didn’t find your answer?', quoteBody: 'Leave your question or job details and our sales team will reply within one working day.',
   },
   contact: {
     metaTitle: 'Contact / Get a Quote', title: 'Get a quote / Contact sales', intro: 'Fill in the form, or call us during business hours.',

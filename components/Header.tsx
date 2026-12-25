@@ -40,7 +40,7 @@ export function Header({ lang }: { lang: Locale }) {
             </svg>
           </a>
           <Link href={href(lang, '/contact')} className="btn btn-primary ml-1 hidden !py-2 text-sm sm:inline-flex">{t.quoteCta}</Link>
-          <MobileMenu items={[...items, { href: href(lang, '/contact'), label: `${t.nav.contact} / ${t.quoteCta}` }, { href: '/admin', label: `⚙ ${t.signIn}` }]} label={t.menu} />
+          <MobileMenu items={[...items, { href: href(lang, '/faq'), label: t.nav.faq }, { href: href(lang, '/contact'), label: `${t.nav.contact} / ${t.quoteCta}` }, { href: '/admin', label: `⚙ ${t.signIn}` }]} label={t.menu} />
         </div>
       </div>
     </header>
