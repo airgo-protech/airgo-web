@@ -38,7 +38,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
     ...(!INDEXABLE && { robots: { index: false, follow: false } }),
     title: { default: t.site.title, template: '%s | Airgo Pro-Tech' },
     description: t.site.description,
-    openGraph: { type: 'website', locale: t.ogLocale, siteName: company.short },
+    // link preview picture (LINE, Facebook…) for every page that doesn't set its own
+    openGraph: { type: 'website', locale: t.ogLocale, siteName: company.short, images: [{ url: '/brand/og-share.jpg', width: 1200, height: 630, alt: company.short }] },
     alternates: alternates(lang, '/'),
   }
 }

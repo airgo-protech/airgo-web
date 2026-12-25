@@ -7,6 +7,7 @@ import { ArticleBody } from '@/components/ArticleBody'
 import { CoverImage } from '@/components/CoverImage'
 import { JsonLd } from '@/components/JsonLd'
 import { StaffEditLink } from '@/components/StaffEditLink'
+import { coverSize } from '@/lib/coverSize'
 import { SITE_URL, company, lineHref, telHref } from '@/lib/site'
 import { getDict, hasLocale, href, locales } from '@/lib/i18n'
 
@@ -42,6 +43,7 @@ export default async function ArticlePage({ params }: PageProps<'/[lang]/article
   if (!a) notFound()
   const d = getDict(lang)
   const t = d.articles
+  const [coverW, coverH] = coverSize(a.cover ?? '')
   const more = await prisma.article.findMany({ where: { hidden: false, NOT: { id: a.id } }, orderBy: { publishedAt: 'desc' }, take: 3, select: { slug: true, title: true, cover: true } })
   const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'th-TH', { dateStyle: 'long', timeZone: 'Asia/Bangkok' }).format(a.publishedAt)
   const url = `${SITE_URL}${href('th', `/articles/${a.slug}`)}`
@@ -61,7 +63,11 @@ export default async function ArticlePage({ params }: PageProps<'/[lang]/article
       <div className="mt-3"><StaffEditLink to={`/admin/articles/${a.id}`}>✎ {lang === 'en' ? 'Edit article' : 'แก้ไขบทความ'}</StaffEditLink></div>
       {a.cover && (
         <div className="mt-6 overflow-hidden rounded-3xl bg-surface">
-          <Image src={a.cover} alt={a.title} width={1200} height={1200} preload sizes="(min-width:768px) 768px, 100vw" className="mx-auto h-auto max-h-[80vh] w-auto" />
+          <Image
+            src={a.cover} alt={a.title} width={coverW} height={coverH} preload sizes="(min-width:768px) 768px, 100vw" className="mx-auto h-auto object-contain"
+            // full width, at most 80vh tall; the fixed ratio keeps the space while the picture loads
+            style={{ aspectRatio: `${coverW} / ${coverH}`, width: `min(100%, ${((80 * coverW) / coverH).toFixed(2)}vh)` }}
+          />
         </div>
       )}
       <div className="mt-6"><ArticleBody body={a.body} title={a.title} /></div>
