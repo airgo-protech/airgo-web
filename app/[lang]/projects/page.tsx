@@ -56,6 +56,7 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projec
                     {p.brandName && <div className="slant bg-surface px-2.5 py-1"><dt className="sr-only">{t.brand}</dt><dd>{p.brandName}</dd></div>}
                     {p.unitType && <div className="slant bg-surface px-2.5 py-1"><dt className="sr-only">{t.type}</dt><dd>{p.unitType}</dd></div>}
                     {p.units && <div className="slant bg-brand-soft px-2.5 py-1 font-semibold text-heading"><dt className="sr-only">{t.qty}</dt><dd>{d.units(p.units)}</dd></div>}
+                    {p.yearBe && <div className="slant bg-surface px-2.5 py-1"><dt className="sr-only">{t.year}</dt><dd>{t.yearValue(p.yearBe)}</dd></div>}
                   </dl>
                   </div>
                 </li>

@@ -122,7 +122,7 @@ const th = {
     metaDescription: 'ผลงานติดตั้งเครื่องปรับอากาศของแอร์โก้ โปร-เทค เช่น โรงพยาบาลศิริราช การรถไฟแห่งประเทศไทย มศว สำนักงานตำรวจแห่งชาติ และบ้านพักอาศัย',
     title: 'ผลงานการติดตั้ง', intro: 'ประสบการณ์กว่า 15 ปี กับงานติดตั้งระบบปรับอากาศให้หน่วยงานภาครัฐ รัฐวิสาหกิจ องค์กรเอกชน และบ้านพักอาศัย',
     sectors: { GOVERNMENT: 'ภาครัฐ / รัฐวิสาหกิจ', PRIVATE: 'เอกชน', RESIDENTIAL: 'บ้านพักอาศัย' },
-    brand: 'แบรนด์', type: 'ประเภท', qty: 'จำนวน',
+    brand: 'แบรนด์', type: 'ประเภท', qty: 'จำนวน', year: 'ปีที่ทำงาน', yearValue: (be: number) => `ปี ${be}`,
   },
   projectWork: {
     metaTitle: 'รับเหมาติดตั้งแอร์งานโครงการ ภาครัฐและเอกชน',
@@ -292,7 +292,7 @@ const en: Dict = {
     metaDescription: 'Air-conditioning projects by Airgo Pro-Tech, including Siriraj Hospital, the State Railway of Thailand, Srinakharinwirot University, the Royal Thai Police and private residences.',
     title: 'Installation portfolio', intro: 'Over 15 years installing air-conditioning for government agencies, state enterprises, private companies and homes.',
     sectors: { GOVERNMENT: 'Government / State enterprise', PRIVATE: 'Private sector', RESIDENTIAL: 'Residential' },
-    brand: 'Brand', type: 'Type', qty: 'Quantity',
+    brand: 'Brand', type: 'Type', qty: 'Quantity', year: 'Year', yearValue: (be: number) => String(be - 543),
   },
   projectWork: {
     metaTitle: 'Air-Conditioning Contractor for Government & Private Projects',

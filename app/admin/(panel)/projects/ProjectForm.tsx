@@ -4,7 +4,7 @@ import { saveProject, type ProjectState } from './actions'
 import { ImageUploader } from '@/components/admin/ImageUploader'
 import { inputCls, labelCls, SubmitButton } from '@/components/admin/ui'
 
-type P = { id: string; title: string; titleEn: string; client: string; sector: string; brandName: string; unitType: string; units: number | null; summary: string; summaryEn: string; images: string[] }
+type P = { id: string; title: string; titleEn: string; client: string; sector: string; brandName: string; unitType: string; units: number | null; yearBe: number | null; summary: string; summaryEn: string; images: string[] }
 
 export function ProjectForm({ project, returnTo }: { project?: P; returnTo?: string }) {
   const [state, action] = useActionState<ProjectState, FormData>(saveProject.bind(null, project?.id ?? null), {})
@@ -34,7 +34,7 @@ export function ProjectForm({ project, returnTo }: { project?: P; returnTo?: str
         </label>
         <label className={labelCls}>ชนิด / ขนาด<input name="unitType" defaultValue={p?.unitType} className={inputCls} placeholder="เช่น VRF, Inverter, 13,000–60,000 BTU" /></label>
         <label className={labelCls}>จำนวนเครื่อง<input name="units" type="number" min={1} defaultValue={p?.units ?? ''} className={inputCls} /></label>
-        <span />
+        <label className={labelCls}>ปี พ.ศ. ที่ทำงาน<input name="yearBe" type="number" min={2500} max={2600} defaultValue={p?.yearBe ?? ''} className={inputCls} placeholder="เช่น 2566 · ไม่ทราบให้เว้นว่าง" /></label>
         <label className={`${labelCls} sm:col-span-2`}>รายละเอียด (ไทย)<textarea name="summary" rows={3} defaultValue={p?.summary} className={inputCls} /></label>
         <label className={`${labelCls} sm:col-span-2`}>รายละเอียด (English)<textarea name="summaryEn" rows={3} defaultValue={p?.summaryEn} className={inputCls} /></label>
       </section>

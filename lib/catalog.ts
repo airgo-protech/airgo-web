@@ -72,7 +72,7 @@ export async function getProjects() {
   // inserted yet (it runs on deploy), without writing to the database.
   const known = new Set(rows.map((r) => r.slug))
   const pending = seedProjects
-    .map((p, i) => ({ ...p, id: `preview-${p.slug}`, sortOrder: p.sortOrder ?? i, createdAt: new Date() }))
+    .map((p, i) => ({ ...p, yearBe: p.yearBe ?? null, id: `preview-${p.slug}`, sortOrder: p.sortOrder ?? i, createdAt: new Date() }))
     .filter((p) => !known.has(p.slug))
   return [...rows, ...pending].sort((x, y) => x.sortOrder - y.sortOrder)
 }

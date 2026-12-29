@@ -7,6 +7,7 @@ import type { Sector } from '../generated/prisma/enums'
 type P = {
   slug: string; title: string; titleEn: string; client: string; sector: Sector; brandName: string
   unitType: string; units: number | null; summary: string; summaryEn: string; images: string[]; wixPath: string
+  yearBe?: number // Buddhist era; leave out when unknown
   sortOrder?: number // default: position in this list; negative = before the Wix projects
 }
 
@@ -71,7 +72,7 @@ export const projects: P[] = [
   },
   {
     slug: 'state-railway-of-thailand', title: 'การรถไฟแห่งประเทศไทย', titleEn: 'State Railway of Thailand',
-    client: 'การรถไฟแห่งประเทศไทย', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: 'แบบแขวน 13,000–60,000 BTU', units: 213,
+    client: 'การรถไฟแห่งประเทศไทย', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: 'แบบแขวน 13,000–60,000 BTU', units: 213, yearBe: 2566,
     summary: 'ติดตั้งแอร์ Tasaki แบบแขวน ขนาด 13,000–60,000 BTU จำนวน 213 เครื่อง ในสถานีทั่วประเทศ (ปี 2566)',
     summaryEn: '213 Tasaki ceiling-suspended units, 13,000–60,000 BTU, at stations nationwide (2023).',
     images: photos('state-railway-of-thailand', 4), wixPath: '/post/การรถไฟแห่งประเทศไทย',
