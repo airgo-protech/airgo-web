@@ -163,6 +163,7 @@ model Project {
   brandName String   @default("")
   unitType  String   @default("")
   units     Int?
+  yearBe    Int? // ปี พ.ศ. ที่ทำงาน; null = unknown, not shown
   summary   String   @default("")
   summaryEn String   @default("")
   images    String[]

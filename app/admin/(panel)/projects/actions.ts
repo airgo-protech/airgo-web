@@ -27,11 +27,14 @@ export async function saveProject(id: string | null, _: ProjectState, f: FormDat
   const sector = s(f, 'sector') as Sector
   if (!SECTORS.includes(sector)) return { error: 'กรุณาเลือกประเภทลูกค้า' }
   const unitsRaw = parseInt(s(f, 'units', 9), 10)
+  const yearRaw = s(f, 'yearBe', 9)
+  const yearBe = yearRaw ? Number(yearRaw) : null
+  if (yearBe !== null && !(Number.isInteger(yearBe) && yearBe >= 2500 && yearBe <= 2600)) return { error: 'กรุณากรอกปีเป็น พ.ศ. 4 หลัก เช่น 2566' }
   const images = f.getAll('images').map(String).filter((u) => u.startsWith('/') || u.startsWith('https://')).slice(0, 40)
   const data = {
     title, titleEn: s(f, 'titleEn', 200), client: s(f, 'client', 200) || title, sector,
     brandName: s(f, 'brandName', 60), unitType: s(f, 'unitType', 120),
-    units: Number.isFinite(unitsRaw) && unitsRaw > 0 ? unitsRaw : null,
+    units: Number.isFinite(unitsRaw) && unitsRaw > 0 ? unitsRaw : null, yearBe,
     summary: s(f, 'summary', 2000), summaryEn: s(f, 'summaryEn', 2000), images,
   }
   let slug: string
