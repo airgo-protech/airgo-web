@@ -1,5 +1,6 @@
 import { unstable_cache } from 'next/cache'
 import { prisma } from './db'
+import { SHOW_PRICES } from './catalogOpen'
 
 // Price rank of a model among the same brand's models of the same type:
 // the cheapest third is economy, the dearest third premium, the rest value.
@@ -57,10 +58,13 @@ export function rankByPrice(models: Model[]): Record<string, PriceTier> {
 }
 
 /** By product slug. Prices saved in admin refresh it (see lib/revalidate.ts). */
-export const getPriceTiers = unstable_cache(async () => {
+const loadPriceTiers = unstable_cache(async () => {
   const products = await prisma.product.findMany({
     where: { hidden: false },
     select: { slug: true, brandId: true, typeId: true, specs: { select: { btu: true, pricePublic: true } } },
   })
   return rankByPrice(products.map((p) => ({ slug: p.slug, group: `${p.brandId}-${p.typeId}`, specs: p.specs })))
 }, ['price-badges-3'], { revalidate: 3600, tags: ['catalog'] })
+
+/** The badges to show: none while prices are not shown, since they rank models by price. */
+export const getPriceTiers = async (): Promise<Record<string, PriceTier>> => (SHOW_PRICES ? loadPriceTiers() : {})

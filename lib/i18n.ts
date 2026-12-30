@@ -1,6 +1,8 @@
 // Thai is the default language and lives at the root URLs (/products);
 // English lives under /en (/en/products). proxy.ts rewrites root URLs to the
 // internal /th segment, so every page sits under app/[lang]/.
+import { SHOW_PRICES } from './catalogOpen'
+
 export const locales = ['th', 'en'] as const
 export type Locale = (typeof locales)[number]
 export const hasLocale = (l: string): l is Locale => (locales as readonly string[]).includes(l)
@@ -41,6 +43,7 @@ const th = {
   install: { price: 'ค่าติดตั้ง: ติดตั้งฟรี หรือมีค่าบริการเพิ่ม ขึ้นอยู่กับความยากง่ายของหน้างานและระยะสายไฟ', promise: 'เก็บเงินตรงตามใบเสนอราคา ไม่มีการเก็บเพิ่มหน้างาน รับประกันการติดตั้ง 1 ปี' },
   bulk: { offer: 'ซื้อ 3 เครื่องขึ้นไป ขอราคาขายส่งได้', who: 'สำหรับเจ้าของบ้าน เจ้าของโครงการ สถาปนิก ผู้ออกแบบ และผู้รับเหมารายย่อย', button: 'ขอใบเสนอราคา' },
   priceFull: 'ราคาเต็ม',
+  askPrice: 'ขอราคา',
   call: 'โทร',
   chatLine: 'แชท LINE',
   theme: { light: 'ธีมสว่าง', dark: 'ธีมมืด', toggle: 'สลับธีม' },
@@ -55,7 +58,7 @@ const th = {
     eyebrow: (y: number) => `ผู้รับเหมาระบบปรับอากาศ ทั่วประเทศไทย ตั้งแต่ปี ${y + 543}`,
     h1a: 'ระบบปรับอากาศ', h1b: 'สำหรับงานโครงการ',
     intro: 'สำรวจ ออกแบบ จัดหา ติดตั้ง และดูแลหลังส่งมอบ ครบในทีมเดียว สำหรับหน่วยงานราชการ รัฐวิสาหกิจ อาคารสำนักงาน โรงงาน และบ้านพักอาศัย',
-    ctaProject: 'ปรึกษางานโครงการ', ctaPrices: 'ดูราคาขายปลีก-ส่ง', heroAlt: 'ภาพวาดสำนักงานแอร์โก้ โปร-เทค และรถทีมช่าง',
+    ctaProject: 'ปรึกษางานโครงการ', ctaPrices: SHOW_PRICES ? 'ดูราคาขายปลีก-ส่ง' : 'ดูสินค้าทั้งหมด', heroAlt: 'ภาพวาดสำนักงานแอร์โก้ โปร-เทค และรถทีมช่าง',
     stats: [['15+', 'ปีประสบการณ์'], ['50+', 'พันธมิตรธุรกิจ'], ['5,000+', 'เครื่องที่ติดตั้ง'], ['ISO 9001:2015', 'มาตรฐานการทำงาน']],
     clientsTitle: 'หน่วยงานราชการและรัฐวิสาหกิจที่เราเคยดูแล',
     projectsEyebrow: 'ผลงานโครงการ', projectsTitle: 'ได้รับความไว้วางใจจากองค์กรภาครัฐและเอกชน', allProjects: (n: number) => `ดูผลงานทั้งหมด ${n} โครงการ`,
@@ -86,11 +89,11 @@ const th = {
   },
   sizePage: {
     systems: { inverter: 'Inverter', fixspeed: 'Fix Speed (ธรรมดา)' },
-    title: (name: string) => `ราคาแอร์ ${name}`,
-    metaDescription: (name: string, from: string, count: number) => `ราคาแอร์ ${name} เริ่มต้น ${from} มี ${count} รุ่น พร้อมสเปกและใบเสนอราคา ซื้อ 3 เครื่องขึ้นไปขอราคาขายส่งได้ที่แอร์โก้ โปร-เทค`,
-    intro: (name: string, count: number, from: string) => `แอร์ ${name} มี ${count} รุ่น ราคาขายปลีกเริ่มต้น ${from}`,
+    title: (name: string) => `${SHOW_PRICES ? 'ราคาแอร์' : 'แอร์'} ${name}`,
+    metaDescription: (name: string, from: string | null, count: number) => `${from ? `ราคาแอร์ ${name} เริ่มต้น ${from}` : `แอร์ ${name}`} มี ${count} รุ่น พร้อมสเปกและใบเสนอราคา ซื้อ 3 เครื่องขึ้นไปขอราคาขายส่งได้ที่แอร์โก้ โปร-เทค`,
+    intro: (name: string, count: number, from: string | null) => `แอร์ ${name} มี ${count} รุ่น${from ? ` ราคาขายปลีกเริ่มต้น ${from}` : ''}`,
     note: 'ความเย็นจริงของแต่ละรุ่นต่างกันเล็กน้อย หน้านี้รวมรุ่นที่มีขนาดใกล้เคียงกัน',
-    bySize: 'ดูราคาตามขนาด', otherSizes: (b: string) => `${b} ขนาดอื่น`, otherBrands: (n: number) => `แบรนด์อื่น ขนาด ${n} BTU`,
+    bySize: SHOW_PRICES ? 'ดูราคาตามขนาด' : 'ดูรุ่นตามขนาด', otherSizes: (b: string) => `${b} ขนาดอื่น`, otherBrands: (n: number) => `แบรนด์อื่น ขนาด ${n} BTU`,
     quoteTitle: (name: string) => `ขอราคาแอร์ ${name}`,
   },
   brands: {
@@ -98,7 +101,7 @@ const th = {
     metaDescription: 'แอร์โก้ โปร-เทค จำหน่ายและติดตั้งแอร์ Daikin, Tasaki, Samsung, LG, Midea และ Trane ทั้งปลีก ส่ง และงานโครงการ',
     title: 'แบรนด์แอร์ที่เราจำหน่ายและติดตั้ง', intro: 'เลือกแบรนด์ที่ต้องการ หรือส่งสเปกงานให้ทีมขายช่วยเปรียบเทียบราคาให้',
     count: (n: number) => `${n} รุ่นในแคตตาล็อก`, ask: 'สอบถามรุ่นและราคา',
-    brandMetaTitle: (b: string) => `แอร์ ${b} ราคา พร้อมติดตั้ง และราคาส่ง`,
+    brandMetaTitle: (b: string) => `แอร์ ${b} ${SHOW_PRICES ? 'ราคา ' : ''}พร้อมติดตั้ง และราคาส่ง`,
     brandMetaDescription: (b: string) => `จำหน่ายและติดตั้งแอร์ ${b} ทุกรุ่น ราคาส่งสำหรับผู้รับเหมา และงานโครงการภาครัฐ/เอกชน โดย แอร์โก้ โปร-เทค`,
     brandTitle: (b: string) => `แอร์ ${b}`, dealer: 'ตัวแทนจำหน่าย',
     quoteTitle: (b: string) => `ขอราคาแอร์ ${b}`, quoteTitleEmpty: (b: string) => `แอร์ ${b} สอบถามรุ่นและราคา`,
@@ -175,7 +178,7 @@ const th = {
     errors: { kind: 'กรุณาเลือกประเภทงาน', name: 'กรุณากรอกชื่อ', phone: 'กรุณากรอกเบอร์โทรให้ถูกต้อง', busy: 'ส่งข้อมูลบ่อยเกินไป กรุณารอสักครู่ หรือโทร/LINE หาเราโดยตรง' },
   },
   compare: {
-    metaTitle: 'เปรียบเทียบแอร์ สเปก ค่าไฟ SEER ราคา',
+    metaTitle: `เปรียบเทียบแอร์ สเปก ค่าไฟ SEER${SHOW_PRICES ? ' ราคา' : ''}`,
     metaDescription: 'เปรียบเทียบแอร์ Tasaki และแบรนด์อื่นสูงสุด 3 รุ่น ดูความเย็นจริง กำลังไฟ SEER ฉลากเบอร์ 5 ขนาดเครื่อง น้ำยา และท่อ แบบเทียบกันทีละบรรทัด',
     title: 'เปรียบเทียบแอร์', intro: 'เลือกแบรนด์ รุ่น และขนาด ได้สูงสุด 3 รุ่น ข้ามแบรนด์ได้ แถวที่ค่าไม่เท่ากันจะถูกไฮไลต์',
     slot: (n: number) => `รุ่นที่ ${n}`, pickBrand: 'เลือกแบรนด์', noModels: 'เร็วๆ นี้', choose: '+ เลือกแอร์', change: 'เปลี่ยนรุ่น', allTypes: 'ทุกประเภท', close: 'ปิด', pickModel: 'เลือกรุ่น', pickSize: 'ขนาด', remove: 'นำออก', add: '+ เพิ่มรุ่น',
@@ -211,6 +214,7 @@ const en: Dict = {
   install: { price: 'Installation: free, or with a service charge depending on how difficult the site is and the length of the wiring', promise: 'You pay exactly what the quotation says. Nothing is added on site. Installation is guaranteed for 1 year.' },
   bulk: { offer: 'Buying 3 units or more? Ask for wholesale prices', who: 'For homeowners, project owners, architects, designers and subcontractors', button: 'Request a quote' },
   priceFull: 'Full price',
+  askPrice: 'Get a price',
   call: 'Call',
   chatLine: 'Chat on LINE',
   theme: { light: 'Light theme', dark: 'Dark theme', toggle: 'Toggle theme' },
@@ -225,7 +229,7 @@ const en: Dict = {
     eyebrow: (y: number) => `Air-conditioning contractor across Thailand since ${y}`,
     h1a: 'Air-conditioning', h1b: 'for project work',
     intro: 'One team to survey, design, supply, install and maintain, for government agencies, state enterprises, office buildings, factories and homes.',
-    ctaProject: 'Discuss your project', ctaPrices: 'Retail & trade prices', heroAlt: 'Illustration of the Airgo Pro-Tech office and service trucks',
+    ctaProject: 'Discuss your project', ctaPrices: SHOW_PRICES ? 'Retail & trade prices' : 'See all products', heroAlt: 'Illustration of the Airgo Pro-Tech office and service trucks',
     stats: [['15+', 'Years of experience'], ['50+', 'Business partners'], ['5,000+', 'Units installed'], ['ISO 9001:2015', 'Quality management']],
     clientsTitle: 'Government agencies and state enterprises we have worked for',
     projectsEyebrow: 'Project portfolio', projectsTitle: 'Trusted by government and private organisations', allProjects: (n: number) => `View all ${n} projects`,
@@ -256,11 +260,11 @@ const en: Dict = {
   },
   sizePage: {
     systems: { inverter: 'Inverter', fixspeed: 'Fixed Speed' },
-    title: (name: string) => `${name} Air Conditioner Price`,
-    metaDescription: (name: string, from: string, count: number) => `${name} air conditioner price in Thailand from ${from}, ${count} model(s) with full specs. Request a quote from Airgo Pro-Tech, with wholesale prices from 3 units.`,
-    intro: (name: string, count: number, from: string) => `${name}: ${count} model(s), retail price from ${from}`,
+    title: (name: string) => `${name} Air Conditioner${SHOW_PRICES ? ' Price' : ''}`,
+    metaDescription: (name: string, from: string | null, count: number) => `${name} air conditioner ${from ? `price in Thailand from ${from}` : 'in Thailand'}, ${count} model(s) with full specs. Request a quote from Airgo Pro-Tech, with wholesale prices from 3 units.`,
+    intro: (name: string, count: number, from: string | null) => `${name}: ${count} model(s)${from ? `, retail price from ${from}` : ''}`,
     note: 'Actual cooling capacity differs slightly between models. This page lists models of about the same size.',
-    bySize: 'Prices by size', otherSizes: (b: string) => `Other ${b} sizes`, otherBrands: (n: number) => `Other brands, ${n} BTU`,
+    bySize: SHOW_PRICES ? 'Prices by size' : 'Models by size', otherSizes: (b: string) => `Other ${b} sizes`, otherBrands: (n: number) => `Other brands, ${n} BTU`,
     quoteTitle: (name: string) => `Get a quote: ${name}`,
   },
   brands: {
@@ -268,7 +272,7 @@ const en: Dict = {
     metaDescription: 'Airgo Pro-Tech sells and installs Daikin, Tasaki, Samsung, LG, Midea and Trane air conditioners: retail, trade and project supply.',
     title: 'Brands we sell and install', intro: 'Pick a brand, or send us your spec and our sales team will compare prices for you.',
     count: (n: number) => `${n} models in catalogue`, ask: 'Ask for models & prices',
-    brandMetaTitle: (b: string) => `${b} Air Conditioners: Prices, Installation & Trade`,
+    brandMetaTitle: (b: string) => `${b} Air Conditioners: ${SHOW_PRICES ? 'Prices, ' : ''}Installation & Trade`,
     brandMetaDescription: (b: string) => `${b} air conditioners supplied and installed by Airgo Pro-Tech, with trade pricing for contractors and government/private project supply.`,
     brandTitle: (b: string) => `${b} Air Conditioners`, dealer: 'Authorised dealer',
     quoteTitle: (b: string) => `Get a ${b} quote`, quoteTitleEmpty: (b: string) => `${b}: ask for models & prices`,
@@ -345,7 +349,7 @@ const en: Dict = {
     errors: { kind: 'Please choose a request type', name: 'Please enter your name', phone: 'Please enter a valid phone number', busy: 'Too many requests. Please wait a moment, or call / LINE us directly.' },
   },
   compare: {
-    metaTitle: 'Compare Air Conditioners: Specs, SEER, Power, Price',
+    metaTitle: `Compare Air Conditioners: Specs, SEER, Power${SHOW_PRICES ? ', Price' : ''}`,
     metaDescription: 'Compare up to 3 Tasaki and other air conditioners side by side: rated capacity, power input, SEER, energy label, dimensions, refrigerant and piping.',
     title: 'Compare air conditioners', intro: 'Choose brand, model and size for up to 3 air conditioners, across brands. Rows that differ are highlighted.',
     slot: (n: number) => `Model ${n}`, pickBrand: 'Choose a brand', noModels: 'Coming soon', choose: '+ Choose an AC', change: 'Change', allTypes: 'All types', close: 'Close', pickModel: 'Choose a model', pickSize: 'Size', remove: 'Remove', add: '+ Add model',

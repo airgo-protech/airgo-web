@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { btuRange, formatBaht, formatBtu, getProduct, getProductByPath, getProductPaths, getRelated, publicSpec } from '@/lib/catalog'
+import { SHOW_PRICES } from '@/lib/catalogOpen'
 import { getPriceTiers } from '@/lib/priceTier'
 import { defaultBtu, productPath } from '@/lib/productPath'
 import { SITE_URL, company } from '@/lib/site'
@@ -59,7 +60,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/products/[
   const t = getDict(lang).product
   const name = pick(lang, p.nameTh, p.nameEn)
   const title = btu ? getDict(lang).sizePage.title(sizeName(lang, p, btu)) : t.metaTitle(p.brand.name, p.model, name, btuRange(p.btu))
-  const price = units[0]?.pricePublic
+  const price = SHOW_PRICES ? units[0]?.pricePublic : null
   return {
     title,
     description: btu && price != null ? t.sizeDescription(sizeName(lang, p, btu), formatBaht(price), units[0].unitModel) : (describe(lang, p) || t.metaDescription(name, p.brand.name, p.model, btuRange(p.btu))).slice(0, 160),
@@ -79,12 +80,12 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
   const name = pick(lang, p.nameTh, p.nameEn)
   const typeName = pick(lang, p.type.nameTh, p.type.nameEn)
   const description = describe(lang, p)
-  // Only pricePublic and priceFull are for customers: strip the internal prices before anything reaches the client component.
+  // Only pricePublic and priceFull are for customers, and only while SHOW_PRICES is on: strip the rest before anything reaches the client component.
   const publicSpecs: PublicSpec[] = p.specs.map(publicSpec)
   const url = `${SITE_URL}${href(lang, at)}`
 
   // This size's offers (one per unit) at the retail price. priceFull stays out: a crossed-out price is not an offer.
-  const offers = units.flatMap((s) => s.pricePublic == null ? [] : [{ '@type': 'Offer', name: `${p.brand.name} ${s.unitModel} ${s.btu.toLocaleString('en-US')} BTU`, price: s.pricePublic, priceCurrency: 'THB', url, seller: { '@id': `${SITE_URL}/#business` } }])
+  const offers = units.flatMap((s) => !SHOW_PRICES || s.pricePublic == null ? [] : [{ '@type': 'Offer', name: `${p.brand.name} ${s.unitModel} ${s.btu.toLocaleString('en-US')} BTU`, price: s.pricePublic, priceCurrency: 'THB', url, seller: { '@id': `${SITE_URL}/#business` } }])
   const prices = offers.map((o) => o.price)
 
   // the other sizes of the model, each on its own address
@@ -146,7 +147,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
               <span className="slant bg-surface px-3 py-1 font-medium text-ink">{btuRange(p.btu)}</span>
               {p.inverter && <span className="slant bg-tasaki px-3 py-1 font-semibold text-white">Inverter</span>}
             </div>
-            <PriceList specs={publicSpecs} en={lang === 'en'} labels={{ price: d.priceRetail, full: d.priceFull, ask: t.askPrice }} />
+            <PriceList specs={publicSpecs} en={lang === 'en'} showPrices={SHOW_PRICES} labels={{ price: d.priceRetail, full: d.priceFull, ask: d.askPrice }} />
             <InstallNote t={d.install} />
             <BulkPriceNote t={d.bulk} />
             {description && <div className="prose-th mt-6 text-ink/85"><p>{description}</p></div>}

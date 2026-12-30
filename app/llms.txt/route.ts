@@ -2,16 +2,16 @@ import { prisma } from '@/lib/db'
 import { SITE_URL, SERVICE_AREA, company, fullAddress } from '@/lib/site'
 import { getIndexedSizePages, sizePath } from '@/lib/btu'
 import { defaultBtu, productPath } from '@/lib/productPath'
-import { CATALOG_OPEN } from '@/lib/catalogOpen'
+import { CATALOG_OPEN, SHOW_PRICES } from '@/lib/catalogOpen'
 import { getDict, shortType } from '@/lib/i18n'
 import { getFaq } from '@/lib/faq'
 import { btuRange } from '@/lib/catalog'
 
 export const revalidate = 3600
 
-/** Retail price of each size, the cheapest unit when a size has several: "9,000 BTU ฿9,370". */
+/** Retail price of each size, the cheapest unit when a size has several: "9,000 BTU ฿9,370". Empty while prices are not shown. */
 const retail = (specs: { btu: number; pricePublic: number | null }[]) =>
-  specs.filter((s, i) => s.pricePublic != null && specs.findIndex((x) => x.btu === s.btu && x.pricePublic != null) === i)
+  specs.filter((s, i) => SHOW_PRICES && s.pricePublic != null && specs.findIndex((x) => x.btu === s.btu && x.pricePublic != null) === i)
     .map((s) => `${s.btu.toLocaleString('en-US')} BTU ฿${s.pricePublic!.toLocaleString('en-US')}`).join(', ')
 
 // llms.txt: a plain-text map of the site for AI assistants / AI search.
@@ -47,11 +47,11 @@ export async function GET() {
     `- English version: ${SITE_URL}/en (all pages are also available in English under /en/...)`,
     '',
     ...(CATALOG_OPEN ? [
-      '## ราคาแอร์ตามแบรนด์ ชนิด และขนาด BTU',
-      ...sizes.map((x) => `- [ราคาแอร์ ${[x.brandName, typeName(x.type), x.system === 'fixspeed' ? 'Fix Speed' : x.system && 'Inverter', x.size].filter(Boolean).join(' ')} BTU](${SITE_URL}${sizePath(x)})`),
+      `## ${SHOW_PRICES ? 'ราคาแอร์' : 'แอร์'}ตามแบรนด์ ชนิด และขนาด BTU`,
+      ...sizes.map((x) => `- [${SHOW_PRICES ? 'ราคาแอร์' : 'แอร์'} ${[x.brandName, typeName(x.type), x.system === 'fixspeed' ? 'Fix Speed' : x.system && 'Inverter', x.size].filter(Boolean).join(' ')} BTU](${SITE_URL}${sizePath(x)})`),
       '',
       '## รุ่นแอร์',
-      'ตัวเลขท้ายลิงก์คือขนาด BTU เปลี่ยนเป็นขนาดอื่นของรุ่นนั้นเพื่อเปิดราคาและสเปกของขนาดนั้น',
+      'ตัวเลขท้ายลิงก์คือขนาด BTU เปลี่ยนเป็นขนาดอื่นของรุ่นนั้นเพื่อเปิด' + (SHOW_PRICES ? 'ราคาและ' : '') + 'สเปกของขนาดนั้น',
       '',
       ...products.map((p) => `- [${p.brand.name} ${p.model}](${SITE_URL}${productPath(p, defaultBtu(p.specs))}): ${p.nameTh} ${btuRange(p.btu)}${retail(p.specs) && ` | ราคาขายปลีก: ${retail(p.specs)}`}`),
       '',

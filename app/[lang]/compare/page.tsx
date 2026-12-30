@@ -67,7 +67,7 @@ export default async function ComparePage({ params, searchParams }: PageProps<'/
     const p = products.find((x) => x.slug === k.slug)
     const spec = p?.specs.filter((s) => s.btu === k.btu)[k.variant]
     if (!p || !spec) return []
-    // internal prices never leave the server (pricePublic and priceFull may)
+    // internal prices never leave the server (publicSpec; pricePublic and priceFull may while SHOW_PRICES is on)
     const multi = p.specs.filter((s) => s.btu === k.btu).length > 1
     return [{
       slug: p.slug, href: href(lang, productPath(p, spec.btu)), model: p.model, brand: p.brand.name,
