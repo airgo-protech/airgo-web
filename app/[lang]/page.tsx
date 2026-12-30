@@ -11,6 +11,9 @@ import { CATALOG_OPEN } from '@/lib/catalogOpen'
 import { getDict, hasLocale, href, pick } from '@/lib/i18n'
 import { ReadyPicture } from '@/components/ReadyPicture'
 
+// Projects on the home page, in this order (chosen by the owner)
+const HOME_PROJECTS = ['thammasat-rangsit', 'mwa-203-units', 'state-railway-246-units', 'pea-head-office']
+
 export const revalidate = 3600
 
 export default async function Home({ params }: PageProps<'/[lang]'>) {
@@ -20,7 +23,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   const h = t.home
   const p = t.projectWork
   const [brands, projects] = await Promise.all([getBrands(), getProjects()])
-  const featured = projects.filter((x) => x.images.length).slice(0, 5)
+  const featured = HOME_PROJECTS.flatMap((slug) => projects.filter((x) => x.slug === slug && x.images.length))
   return (
     <>
       {/* Light hero: the office illustration sits behind a slanted edge (the logo's angle), red marks the headline and main action */}
@@ -68,21 +71,21 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </ul>
       </section>
 
-      {/* One-screen mosaic: a lead project and four more, captions on the photos; the rest is one tap away */}
+      {/* One-screen mosaic of the four HOME_PROJECTS: 2×2 on phones; one large, one wide and two small from md up */}
       <section className="container-x py-12 md:py-20">
         <p className="eyebrow">{h.projectsEyebrow}</p>
         <h2 className="mt-3 text-2xl font-bold text-heading md:text-4xl">{h.projectsTitle}</h2>
         <ul className="mt-6 grid grid-cols-2 gap-2 md:mt-8 md:h-[30rem] md:grid-cols-4 md:grid-rows-2 md:gap-3">
           {featured.map((x, i) => (
-            <li key={x.id} className={i === 0 ? 'col-span-2 aspect-[16/10] md:row-span-2 md:aspect-auto' : 'aspect-[5/4] md:aspect-auto'}>
+            <li key={x.id} className={`aspect-square md:aspect-auto ${['md:col-span-2 md:row-span-2', 'md:col-span-2'][i] ?? ''}`}>
               <Link href={`${href(lang, '/projects')}#${x.slug}`} className="group relative block h-full overflow-hidden bg-dark text-white">
                 {/* cropped from the top-right, so the AIRGO band on the photo always stays */}
-                <Image src={x.images[0]} alt="" fill sizes={i === 0 ? '(min-width:1216px) 600px, (min-width:768px) 50vw, 100vw' : '(min-width:1216px) 300px, (min-width:768px) 25vw, 50vw'} className="object-cover object-right-top transition duration-700 group-hover:scale-105" />
+                <Image src={x.images[0]} alt="" fill sizes={i < 2 ? '(min-width:1216px) 600px, 50vw' : '(min-width:1216px) 300px, (min-width:768px) 25vw, 50vw'} className="object-cover object-right-top transition duration-700 group-hover:scale-105" />
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
-                <span className={`absolute inset-x-0 bottom-0 ${i === 0 ? 'p-4 md:p-6' : 'p-3 md:p-4'}`}>
-                  {x.units ? <span className={`block font-semibold leading-none ${i === 0 ? 'text-3xl md:text-5xl' : 'text-xl md:text-2xl'}`}>{t.units(x.units)}</span> : null}
-                  <span className={`mt-1.5 line-clamp-2 font-semibold leading-snug ${i === 0 ? 'text-base md:text-xl' : 'text-[13px] md:text-sm'}`}>{pick(lang, x.title, x.titleEn).replace(/\s*\(\d+ (ชุด|units)\)$/, '')}</span>
-                  <span className={`mt-0.5 truncate text-white/75 ${i === 0 ? 'block text-sm' : 'hidden text-xs md:block'}`}>{[x.brandName, x.unitType].filter(Boolean).join(' · ')}</span>
+                <span className={`absolute inset-x-0 bottom-0 p-3 ${i === 0 ? 'md:p-6' : 'md:p-4'}`}>
+                  {x.units ? <span className={`block font-semibold leading-none text-xl ${i === 0 ? 'md:text-5xl' : 'md:text-2xl'}`}>{t.units(x.units)}</span> : null}
+                  <span className={`mt-1.5 line-clamp-2 font-semibold leading-snug text-[13px] ${i === 0 ? 'md:text-xl' : 'md:text-sm'}`}>{pick(lang, x.title, x.titleEn).replace(/\s*\(\d+ (ชุด|เครื่อง|units)\)$/, '')}</span>
+                  <span className={`mt-0.5 hidden truncate text-xs text-white/75 md:block ${i === 0 ? 'md:text-sm' : ''}`}>{[x.brandName, x.unitType].filter(Boolean).join(' · ')}</span>
                 </span>
               </Link>
             </li>
