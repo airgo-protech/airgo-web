@@ -159,7 +159,7 @@ const th = {
   },
   faq: {
     metaTitle: 'คำถามที่พบบ่อย ราคา ติดตั้ง รับประกัน และการดูแลแอร์',
-    metaDescription: 'รวมคำตอบเรื่องค่าติดตั้งแอร์ ราคาส่ง ใบกำกับภาษี พื้นที่ให้บริการ การรับประกัน งานโครงการภาครัฐ การเลือก BTU และการล้างแอร์ จากแอร์โก้ โปร-เทค',
+    metaDescription: 'รวมคำตอบเรื่องราคาส่ง ใบกำกับภาษี พื้นที่ให้บริการ การรับประกัน งานโครงการภาครัฐ การเลือก BTU และการล้างแอร์ จากแอร์โก้ โปร-เทค',
     title: 'คำถามที่พบบ่อย', intro: 'เรื่องราคา การติดตั้ง งานโครงการ และการดูแลแอร์', readArticle: 'อ่านบทความเต็ม',
     quoteTitle: 'ยังไม่เจอคำตอบ?', quoteBody: 'ฝากคำถามหรือรายละเอียดงานไว้ ทีมขายจะติดต่อกลับภายในวันทำการ',
   },
@@ -330,7 +330,7 @@ const en: Dict = {
   },
   faq: {
     metaTitle: 'FAQ: Prices, Installation, Guarantee and Care',
-    metaDescription: 'Answers from Airgo Pro-Tech on installation charges, wholesale prices, tax invoices, service area, guarantees, government projects, choosing BTU and cleaning.',
+    metaDescription: 'Answers from Airgo Pro-Tech on wholesale prices, tax invoices, service area, guarantees, government projects, choosing BTU and cleaning.',
     title: 'Frequently asked questions', intro: 'Prices, installation, project work and looking after your air conditioner.', readArticle: 'Read the full article (Thai)',
     quoteTitle: 'Didn’t find your answer?', quoteBody: 'Leave your question or job details and our sales team will reply within one working day.',
   },
