@@ -147,7 +147,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/product
               <span className="slant bg-surface px-3 py-1 font-medium text-ink">{btuRange(p.btu)}</span>
               {p.inverter && <span className="slant bg-tasaki px-3 py-1 font-semibold text-white">Inverter</span>}
             </div>
-            <PriceList specs={publicSpecs} en={lang === 'en'} showPrices={SHOW_PRICES} labels={{ price: d.priceRetail, full: d.priceFull, ask: d.askPrice }} />
+            <PriceList specs={publicSpecs} en={lang === 'en'} showPrices={SHOW_PRICES} labels={{ price: d.priceRetail, full: d.priceFull, ask: t.askPrice }} />
             <InstallNote t={d.install} />
             <BulkPriceNote t={d.bulk} />
             {description && <div className="prose-th mt-6 text-ink/85"><p>{description}</p></div>}

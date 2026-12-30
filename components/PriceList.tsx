@@ -11,7 +11,7 @@ type Labels = { price: string; full: string; ask: string }
  *  line is the chosen size, shared with the spec table and the quote form.
  *  Units of one size at the same price share a row; when the prices differ, each
  *  says which unit it is (1-phase / 3-phase, or the model code).
- *  Without showPrices it only chooses the size, and each row links to the quote form. */
+ *  Without showPrices it only chooses the size. */
 export function PriceList({ specs, en, showPrices, labels }: { specs: PublicSpec[]; en: boolean; showPrices: boolean; labels: Labels }) {
   const { size, choose } = useSize()
   const reel = useRef<HTMLUListElement>(null)
@@ -81,7 +81,7 @@ export function PriceList({ specs, en, showPrices, labels }: { specs: PublicSpec
         {showPrices ? labels.price : en ? 'Size' : 'ขนาด'}
         {rows.length > 1 && <span className="text-xs">{en ? 'Scroll to choose a size' : 'เลื่อนเพื่อเลือกขนาด BTU'}</span>}
       </p>
-      <p aria-live="polite" className="sr-only">{nf(now.btu)} BTU {unit(now)} {baht(now)}</p>
+      <p aria-live="polite" className="sr-only">{nf(now.btu)} BTU {unit(now)} {showPrices && baht(now)}</p>
       <div className="mt-2 flex gap-2">
         <div className="relative box-content min-w-0 flex-1 overflow-hidden border border-rule bg-surface" style={{ height: rows.length > 1 ? ROW * 3 : ROW }}>
           {/* the middle line */}
@@ -91,17 +91,15 @@ export function PriceList({ specs, en, showPrices, labels }: { specs: PublicSpec
             style={{ paddingBlock: rows.length > 1 ? ROW : 0, fontVariantNumeric: 'tabular-nums' }}>
             {rows.map((s, i) => (
               <li key={s.id} data-size={s.btu} aria-current={i === at} onClick={() => spinTo(i)} className="snap-center cursor-pointer" style={{ height: ROW }}>
-                <div className="grid h-full grid-cols-2 items-center divide-x divide-rule">
+                <div className={`grid h-full items-center divide-x divide-rule ${showPrices ? 'grid-cols-2' : ''}`}>
                   <span className="px-2 text-center font-semibold leading-tight text-heading md:text-lg">
                     {nf(s.btu)} BTU
                     {unit(s) && <span className="block text-xs font-normal text-muted">{unit(s)}</span>}
                   </span>
-                  <span className="px-2 text-center leading-tight">
-                    {showPrices
-                      ? <strong className="text-2xl font-bold text-brand">{baht(s)}</strong>
-                      : <a href="#quote" tabIndex={i === at ? undefined : -1} className="font-bold text-brand hover:underline">{labels.ask} →</a>}
+                  {showPrices && <span className="px-2 text-center leading-tight">
+                    <strong className="text-2xl font-bold text-brand">{baht(s)}</strong>
                     {s.pricePublic != null && s.priceFull != null && s.priceFull > s.pricePublic && <s aria-label={`${labels.full} ฿${nf(s.priceFull)}`} className="block text-xs text-muted">฿{nf(s.priceFull)}</s>}
-                  </span>
+                  </span>}
                 </div>
               </li>
             ))}
