@@ -666,7 +666,7 @@
           "btu": 56000,
           "unitModel": "FCAE56I-AF2 / CHBE56I-CF1R",
           "seer": 15.24,
-          "energyLabelStars": 5,
+          "energyLabelStars": 0,
           "nominalCoolingBtu": 56127,
           "powerInputW": 5720
         },
@@ -674,7 +674,7 @@
           "btu": 60000,
           "unitModel": "FCAE60I-AF2 / CHBE60I-CF1R",
           "seer": 14.83,
-          "energyLabelStars": 5,
+          "energyLabelStars": 0,
           "nominalCoolingBtu": 60051,
           "powerInputW": 6544
         }
