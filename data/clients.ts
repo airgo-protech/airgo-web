@@ -14,4 +14,8 @@ export const governmentClients: { slug: string; name: string; nameEn: string; pr
   { slug: 'pgvim', name: 'สถาบันดนตรีกัลยาณิวัฒนา', nameEn: 'Princess Galyani Vadhana Institute of Music', project: 'princess-galyani-music-institute' },
   { slug: 'dpo', name: 'องค์การส่งเสริมกิจการโคนมฯ (อ.ส.ค.)', nameEn: 'Dairy Farming Promotion Organization', project: 'dairy-farming-promotion-organization' },
   { slug: 'satriwitthaya', name: 'โรงเรียนสตรีวิทยา', nameEn: 'Satriwitthaya School', project: 'satriwitthaya-school' },
+  { slug: 'pea', name: 'การไฟฟ้าส่วนภูมิภาค', nameEn: 'Provincial Electricity Authority', project: 'pea-head-office' },
+  { slug: 'ku', name: 'มหาวิทยาลัยเกษตรศาสตร์', nameEn: 'Kasetsart University', project: 'ku-mechanical-engineering' },
+  { slug: 'kmutnb', name: 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ', nameEn: 'King Mongkut’s University of Technology North Bangkok', project: 'kmutnb-dormitory' },
+  { slug: 'dip', name: 'กรมทรัพย์สินทางปัญญา', nameEn: 'Department of Intellectual Property', project: 'dip-ministry-of-commerce' },
 ]
