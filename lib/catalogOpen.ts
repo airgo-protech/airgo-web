@@ -12,6 +12,10 @@ export const CATALOG_OPEN: boolean = true
 // page source, structured data or llms.txt either. The back office still shows and edits them.
 export const SHOW_PRICES: boolean = false
 
+// The two notes beside the products: what installation costs (InstallNote) and the wholesale offer
+// from 3 units (BulkPriceNote). Off for now, on every catalogue page; the texts are kept.
+export const SHOW_OFFER_NOTES: boolean = false
+
 /** Sections whose pages under /<section>/... are not part of the catalogue. */
 const OTHER_SECTIONS = ['articles']
 
