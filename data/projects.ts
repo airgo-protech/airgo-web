@@ -11,7 +11,9 @@ type P = {
   sortOrder?: number // default: position in this list; negative = before the Wix projects
 }
 
-const photos = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `/projects/${prefix}-${i + 1}.webp`)
+// `cover` = number of the photo shown first
+const photos = (prefix: string, count: number, cover = 1) =>
+  Array.from({ length: count }, (_, i) => i + 1).sort((a, b) => Number(b === cover) - Number(a === cover)).map((n) => `/projects/${prefix}-${n}.webp`)
 
 export const projects: P[] = [
   {
@@ -19,7 +21,7 @@ export const projects: P[] = [
     client: 'ALIX Bangkok Hotel', sector: 'PRIVATE', brandName: 'Samsung', unitType: 'VRF 3 ระบบ', units: null, yearBe: 2569,
     summary: 'เปลี่ยนระบบ VRF เดิมเป็น Samsung ทั้งโรงแรม 6 ชั้น พร้อม Key Card และ Central Control เสร็จใน 45 วัน',
     summaryEn: 'Full VRF replacement with Samsung across a 6-floor hotel, with key card and central control, done in 45 days.',
-    images: photos('alix-bangkok-hotel', 17), wixPath: '', sortOrder: -19,
+    images: photos('alix-bangkok-hotel', 17, 4), wixPath: '', sortOrder: 0,
   },
   {
     slug: 'mwa-203-units', title: 'การประปานครหลวง (203 เครื่อง)', titleEn: 'Metropolitan Waterworks Authority (203 units)',
@@ -47,7 +49,7 @@ export const projects: P[] = [
     client: 'โรงเรียนสตรีเศรษฐบุตรบำเพ็ญ', sector: 'GOVERNMENT', brandName: 'Tasaki', unitType: 'แบบแขวน 36,000 BTU', units: 34, yearBe: 2569,
     summary: 'จัดซื้อพร้อมติดตั้งแอร์ Tasaki ขนาด 36,000 BTU จำนวน 34 เครื่อง',
     summaryEn: 'Supply and installation of 34 Tasaki ceiling-suspended units, 36,000 BTU.',
-    images: photos('satri-setthabut-bamphen', 11), wixPath: '', sortOrder: -15,
+    images: photos('satri-setthabut-bamphen', 11), wixPath: '', sortOrder: -8,
   },
   {
     slug: 'kmutnb-dormitory', title: 'หอพักนักศึกษา มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ', titleEn: 'Student Dormitory, King Mongkut’s University of Technology North Bangkok',
@@ -96,7 +98,7 @@ export const projects: P[] = [
     client: 'การไฟฟ้าส่วนภูมิภาค เขต 1 (ภาคกลาง)', sector: 'GOVERNMENT', brandName: 'Daikin', unitType: 'Split Type Inverter FHA', units: 587, yearBe: 2569,
     summary: 'ติดตั้งแอร์ Daikin Inverter รุ่น FHA 5 ดาว จำนวน 587 เครื่อง (ระยะที่ 1) ทดแทนเครื่องอายุเกิน 10 ปี',
     summaryEn: '587 Daikin Inverter FHA split-type units, 5-star rated (phase 1), replacing units over 10 years old.',
-    images: photos('pea-central-1', 6), wixPath: '', sortOrder: -8,
+    images: photos('pea-central-1', 6), wixPath: '', sortOrder: -15,
   },
   {
     slug: 'ku-mechanical-engineering', title: 'ภาควิชาวิศวกรรมเครื่องกล คณะวิศวกรรมศาสตร์ ม.เกษตรศาสตร์ บางเขน', titleEn: 'Mechanical Engineering Department, Kasetsart University, Bang Khen',
