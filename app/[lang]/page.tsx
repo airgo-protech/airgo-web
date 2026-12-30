@@ -9,8 +9,7 @@ import { company } from '@/lib/site'
 import { governmentClients } from '@/data/clients'
 import { CATALOG_OPEN } from '@/lib/catalogOpen'
 import { getDict, hasLocale, href, pick } from '@/lib/i18n'
-// Imported, not a /brand/... path: the file name then carries a content hash, so the resized copies are cached for long
-import heroImage from '@/public/brand/office-illustration-hd.webp'
+import { ReadyPicture } from '@/components/ReadyPicture'
 
 export const revalidate = 3600
 
@@ -41,7 +40,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <div className="hero-edge" aria-hidden />
         <div className="hero-photo relative mt-10 aspect-[3/2] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[56%]">
           {/* object-cover scales this 3:2 picture to the hero's height (600/680px), so it is drawn at least 900/1020px wide */}
-          <Image src={heroImage} alt={h.heroAlt} fill loading="eager" fetchPriority="high" sizes="(min-width:1536px) max(56vw, 1020px), (min-width:1024px) max(56vw, 900px), 100vw" className="object-cover object-[84%_80%]" />
+          <ReadyPicture dir="/brand/hero" widths={[640, 750, 828, 1080, 1200, 1920]} webpWidths={[828, 1920]} name={String} alt={h.heroAlt} priority="high" sizes="(min-width:1536px) max(56vw, 1020px), (min-width:1024px) max(56vw, 900px), 100vw" className="object-cover object-[84%_80%]" />
         </div>
         </div>
         <div className="red-band relative z-[1] py-8 md:py-9"><div className="container-x">
@@ -62,7 +61,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             // 256px files on every screen; low priority, so twelve emblems don't compete with the hero picture
             <li key={c.slug} style={{ '--i': i } as React.CSSProperties}>
               <Link href={`${href(lang, '/projects')}#${c.project}`} title={pick(lang, c.name, c.nameEn)}>
-                <Image src={`/clients/${c.slug}.webp`} alt={pick(lang, c.name, c.nameEn)} fill sizes="(max-width:767px) 85px, (min-resolution:1.5dppx) 128px, 200px" loading="eager" fetchPriority="low" className="object-contain" />
+                <ReadyPicture dir="/clients/w256" widths={[256]} name={() => c.slug} alt={pick(lang, c.name, c.nameEn)} priority="low" sizes="(max-width:767px) 85px, (min-resolution:1.5dppx) 128px, 200px" className="object-contain" />
               </Link>
             </li>
           ))}

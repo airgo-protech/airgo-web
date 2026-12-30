@@ -1,6 +1,6 @@
 // Government agencies shown in the logo row on the home page, each backed by a
 // project in the portfolio (`project` is its slug in data/projects.ts).
-// Logos live in public/clients/<slug>.webp
+// Logos live in public/clients/<slug>.webp; the site shows the 256px copies in public/clients/w256/<slug>.avif and .webp
 export const governmentClients: { slug: string; name: string; nameEn: string; project: string }[] = [
   { slug: 'nesdc', name: 'สภาพัฒน์ฯ', nameEn: 'NESDC', project: 'nesdc' },
   { slug: 'nacc', name: 'สำนักงาน ป.ป.ช.', nameEn: 'NACC', project: 'nacc-office' },
