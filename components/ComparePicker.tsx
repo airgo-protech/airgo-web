@@ -84,7 +84,7 @@ export function ComparePicker({ catalog, brands, selected, t }: { catalog: Catal
                   className="grid size-7 place-items-center rounded-full text-muted hover:bg-surface hover:text-brand">✕</button>
               </div>
               <div className="relative mt-1 h-28 rounded-xl stage sm:aspect-[16/9] sm:h-auto">
-                {e.image && <Image unoptimized src={e.image} alt={`${e.brand} ${e.model}`} fill sizes="300px" className="object-contain p-3" />}
+                {e.image && <Image src={e.image} alt={`${e.brand} ${e.model}`} fill sizes="300px" className="object-contain p-3" />}
               </div>
               <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-tasaki">{e.brand}</p>
               <p className="font-bold leading-tight text-heading">{e.model}</p>
@@ -151,7 +151,7 @@ export function ComparePicker({ catalog, brands, selected, t }: { catalog: Catal
                   onClick={() => { set(open, { slug: m.slug, btu: m.sizes[0].btu, variant: m.sizes[0].variant }); setOpen(null) }}
                   className={`flex flex-col rounded-xl border p-2 text-left transition hover:-translate-y-0.5 hover:shadow-md ${current ? 'border-brand ring-2 ring-brand/30' : 'border-rule hover:border-brand'}`}>
                   <span className="relative block aspect-[4/3] rounded-lg stage">
-                    {m.image && <Image unoptimized src={m.image} alt="" fill sizes="180px" className="object-contain p-2" />}
+                    {m.image && <Image src={m.image} alt="" fill sizes="180px" className="object-contain p-2" />}
                     {m.inverter && <span className="absolute left-1.5 top-1.5 slant bg-tasaki px-1.5 py-0.5 text-[9px] font-semibold text-white">Inverter</span>}
                     {taken && <span className="absolute right-1.5 top-1.5 slant bg-heading px-1.5 py-0.5 text-[9px] font-semibold text-page">✓</span>}
                   </span>
