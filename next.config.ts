@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   },
   // photos are resized in the browser first; stay under Vercel's 4.5 MB request cap
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
+  // ready-made copies used by components/ReadyPicture.tsx: a new picture gets a new name
+  async headers() {
+    return ['/brand/hero/:file*', '/clients/w256/:file*'].map((source) => ({ source, headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }))
+  },
   async redirects() {
     return [
       { source: '/:path*', has: [{ type: 'host', value: 'airgoprotech.com' }], destination: 'https://www.airgoprotech.com/:path*', permanent: true },
