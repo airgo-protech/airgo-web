@@ -1,4 +1,5 @@
 import { company, fullAddress } from './site'
+import { SHOW_OFFER_NOTES } from './catalogOpen'
 import { getDict, type Locale } from './i18n'
 
 // Questions and answers of /faq, also used for its FAQPage JSON-LD and llms.txt.
@@ -11,10 +12,12 @@ const BRANDS = 'Daikin, Tasaki, Samsung, LG, Midea'
 
 export function getFaq(lang: Locale): FaqGroup[] {
   const { install } = getDict(lang)
+  // Off together with the installation note on the product pages, which says the same.
+  const installFee = (q: string): Faq[] => (SHOW_OFFER_NOTES ? [{ q, a: `${install.price} ${install.promise}` }] : [])
   if (lang === 'en') return [
     { title: 'Prices and quotations', items: [
       { q: 'How do I get a quotation?', a: `Fill in the quotation form on this site, message us on LINE ${company.lineId}, or call ${company.phone}. Tell us the brand, BTU size, number of units and where they will be installed. Our sales team replies within one working day.` },
-      { q: 'Is there an installation charge?', a: `${install.price} ${install.promise}` },
+      ...installFee('Is there an installation charge?'),
       { q: 'Do you offer wholesale prices?', a: 'Yes. You can ask for a wholesale price when buying 3 units or more. This is open to homeowners, project owners, architects, designers and small contractors.' },
       { q: 'Can I buy the air conditioner without installation?', a: 'Yes. You can buy units installed by our team, or units only for your own technicians to install.' },
       { q: 'Can you issue a tax invoice?', a: 'Yes, we issue full tax invoices.' },
@@ -42,7 +45,7 @@ export function getFaq(lang: Locale): FaqGroup[] {
   return [
     { title: 'ราคาและใบเสนอราคา', items: [
       { q: 'ขอใบเสนอราคาได้อย่างไร?', a: `กรอกแบบฟอร์มขอใบเสนอราคาบนเว็บไซต์ ทักไลน์ ${company.lineId} หรือโทร ${company.phone} แจ้งแบรนด์ ขนาด BTU จำนวนเครื่อง และสถานที่ติดตั้ง ทีมขายจะติดต่อกลับภายในวันทำการ` },
-      { q: 'ติดตั้งแอร์มีค่าใช้จ่ายเพิ่มไหม?', a: `${install.price} ${install.promise}` },
+      ...installFee('ติดตั้งแอร์มีค่าใช้จ่ายเพิ่มไหม?'),
       { q: 'ซื้อแอร์หลายเครื่องได้ราคาส่งไหม?', a: 'ได้ ซื้อ 3 เครื่องขึ้นไปขอราคาขายส่งได้ ทั้งเจ้าของบ้าน เจ้าของโครงการ สถาปนิก ผู้ออกแบบ และผู้รับเหมารายย่อย' },
       { q: 'ซื้อเฉพาะเครื่อง ไม่รวมติดตั้งได้ไหม?', a: 'ได้ เลือกได้ทั้งแบบพร้อมติดตั้งโดยทีมช่างของเรา หรือรับเฉพาะเครื่องไปติดตั้งเอง' },
       { q: 'ออกใบกำกับภาษีได้ไหม?', a: 'ได้ เราออกใบกำกับภาษีเต็มรูปให้' },

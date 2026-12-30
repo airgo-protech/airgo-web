@@ -2,7 +2,7 @@ import { prisma } from '@/lib/db'
 import { SITE_URL, SERVICE_AREA, company, fullAddress } from '@/lib/site'
 import { getIndexedSizePages, sizePath } from '@/lib/btu'
 import { defaultBtu, productPath } from '@/lib/productPath'
-import { CATALOG_OPEN, SHOW_PRICES } from '@/lib/catalogOpen'
+import { CATALOG_OPEN, SHOW_PRICES, SHOW_OFFER_NOTES } from '@/lib/catalogOpen'
 import { getDict, shortType } from '@/lib/i18n'
 import { getFaq } from '@/lib/faq'
 import { btuRange } from '@/lib/catalog'
@@ -36,7 +36,7 @@ export async function GET() {
     ...(company.lineId ? [`- LINE: ${company.lineId}`] : []),
     `- อีเมล: ${company.email}`,
     `- เวลาทำการ: ${company.hours}`,
-    `- ${getDict('th').install.price} ${getDict('th').install.promise}`,
+    ...(SHOW_OFFER_NOTES ? [`- ${getDict('th').install.price} ${getDict('th').install.promise}`] : []),
     '',
     '## หน้าหลัก',
     ...(CATALOG_OPEN ? [`- [สินค้า](${SITE_URL}/products): แอร์ทุกรุ่น พร้อมติดตั้งหรือไม่รวมติดตั้ง`] : []),
