@@ -92,7 +92,7 @@ export default async function SizePricePage({ params }: PageProps<'/[lang]/[bran
           {p.units.map((u) => (
             <li key={u.id}>
               <Link href={linkToUnit(u)} className="group flex items-center gap-3 p-3 md:gap-5">
-                <span className="stage relative h-16 w-20 shrink-0 md:h-20 md:w-28">{u.product.images[0] && <Image src={u.product.images[0]} alt={`${p.brandName} ${u.product.model}`} fill sizes="112px" className="object-contain p-1.5" />}</span>
+                <span className="stage relative h-16 w-20 shrink-0 md:h-20 md:w-28">{u.product.images[0] && <Image unoptimized src={u.product.images[0]} alt={`${p.brandName} ${u.product.model}`} fill sizes="112px" className="object-contain p-1.5" />}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold text-heading group-hover:text-brand">{p.brandName} {u.product.model}</span>
                   <span className="block break-words text-xs text-muted">{u.unitModel}</span>

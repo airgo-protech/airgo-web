@@ -25,8 +25,9 @@ export function ProductCard({ id, lang, slug, model, nameTh, nameEn, images, btu
     {id && <StaffEditLink to={`/admin/products/${id}`} className={cardEditCls}>✎ {lang === 'en' ? 'Edit' : 'แก้ไข'}</StaffEditLink>}
     <Link href={href(lang, productPath({ slug, inverter, brand }, defaultBtu(specs)))} className="cut group relative flex flex-1 flex-col overflow-hidden border border-rule bg-card transition hover:-translate-y-0.5 hover:border-brand">
       <div className="relative aspect-[4/3] stage">
+        {/* unoptimized: product pictures are small ready-made webp files (1200 px, about 30 KB), so they don't use up Vercel's image resizing quota */}
         {/* wall units are low and wide; the taller types are set smaller, clear of the badges */}
-        {images[0] && <Image src={images[0]} alt={`${brand.name} ${model} ${name}`} fill sizes="(min-width:1024px) 25vw, 50vw" className={`object-contain transition group-hover:scale-[1.03] ${typeSlug === 'wall-mounted' ? 'p-3 md:p-4' : 'px-4 py-6 md:p-7'}`} />}
+        {images[0] && <Image unoptimized src={images[0]} alt={`${brand.name} ${model} ${name}`} fill sizes="(min-width:1024px) 25vw, 50vw" className={`object-contain transition group-hover:scale-[1.03] ${typeSlug === 'wall-mounted' ? 'p-3 md:p-4' : 'px-4 py-6 md:p-7'}`} />}
         {/* kept clear of the corner flag */}
         <div className={`absolute left-3 top-3 flex flex-wrap items-center gap-1.5 ${featured ? 'right-14' : warranty ? 'right-0 md:right-3' : 'right-3'} ${warranty ? 'max-md:left-2 max-md:gap-[3px]' : ''}`}>
           {inverter && <span className={`tag bg-tasaki text-white ${warranty ? 'max-md:px-1.5 max-md:text-[10px]' : ''}`}>Inverter</span>}
