@@ -112,25 +112,6 @@
    "source": "https://www.lg.com/th/ (รุ่น ART13A, ART18A)"
   },
   {
-   "slug": "lg-ixy",
-   "model": "IXY",
-   "type": "wall-mounted",
-   "nameTh": "DUALCOOL IXY",
-   "nameEn": "DUALCOOL IXY",
-   "inverter": true,
-   "description": "แอร์ติดผนังอินเวอร์เตอร์ LG DUALCOOL Jet Mode เย็นเร็ว ไอออนไนเซอร์ แผ่นกรองฝุ่นละเอียด ควบคุมผ่านแอป ThinQ และผู้ช่วยเสียง ดูการใช้พลังงานได้ในแอป",
-   "btu": [
-    9212,
-    12283,
-    18084,
-    21154
-   ],
-   "images": [
-    "/brands/lg/ixy-0.webp"
-   ],
-   "source": "https://www.lg.com/th/ (รุ่น IXY11A, IXY13A, IXY18A, IXY24A)"
-  },
-  {
    "slug": "lg-ivy",
    "model": "IVY",
    "type": "wall-mounted",
