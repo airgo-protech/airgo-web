@@ -1,21 +1,23 @@
 import { cache } from 'react'
 import type { Prisma } from '@/generated/prisma/client'
 import { prisma } from './db'
+import { SHOW_PRICES } from './catalogOpen'
 import { projects as seedProjects } from '@/data/projects'
 
 type InternalPrice = 'priceInstalled' | 'priceUnitOnly' | 'priceWholesale'
-/** A size without its internal prices: the only form that may be passed to a public client component.
+/** A size without its internal prices (nor the public ones while SHOW_PRICES is off): the only form that may be passed to a public client component.
  *  Cost and competitor prices are not even loaded: see `omit` in lib/db.ts. */
-export function publicSpec<T extends Record<InternalPrice, number | null> & { productId: string }>(spec: T): Omit<T, InternalPrice | 'productId'> {
+export function publicSpec<T extends Record<InternalPrice | 'pricePublic' | 'priceFull', number | null> & { productId: string }>(spec: T): Omit<T, InternalPrice | 'productId'> {
   const { priceInstalled: _i, priceUnitOnly: _u, priceWholesale: _w, productId: _p, ...rest } = spec
-  return rest
+  return SHOW_PRICES ? rest : { ...rest, pricePublic: null, priceFull: null }
 }
 
 /** Include for product cards: just the public prices of each size. */
 export const cardSpecs = { select: { btu: true, pricePublic: true, priceFull: true } } as const
 
-/** Cheapest size's public price, with its full price when that is higher. Null when no size has a price. */
+/** Cheapest size's public price, with its full price when that is higher. Null when no size has a price, or prices are not shown. */
 export const lowestPrice = (specs: { pricePublic: number | null; priceFull: number | null }[]) => {
+  if (!SHOW_PRICES) return null
   let low: { price: number; full: number | null } | null = null
   for (const s of specs) {
     if (s.pricePublic == null || (low && s.pricePublic >= low.price)) continue

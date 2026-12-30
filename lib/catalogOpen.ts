@@ -4,7 +4,17 @@
 // app/[lang]/catalog-update instead (proxy.ts). Signed-in admins still open every page and
 // see its menu links, so products can be edited and checked. Set it back to true to show everything again.
 // Typed as boolean, so both sides of each check stay type-checked.
-export const CATALOG_OPEN: boolean = false
+export const CATALOG_OPEN: boolean = true
+
+// The price switch, for showing the catalogue before the new prices are ready. While false, no
+// public page carries a retail or crossed-out price: "ask for a price" stands in their place, and
+// the price-level badges are left out too. Prices are removed on the server, so they are not in the
+// page source, structured data or llms.txt either. The back office still shows and edits them.
+export const SHOW_PRICES: boolean = false
+
+// The two notes beside the products: what installation costs (InstallNote) and the wholesale offer
+// from 3 units (BulkPriceNote). Off for now, on every catalogue page; the texts are kept.
+export const SHOW_OFFER_NOTES: boolean = false
 
 /** Sections whose pages under /<section>/... are not part of the catalogue. */
 const OTHER_SECTIONS = ['articles']

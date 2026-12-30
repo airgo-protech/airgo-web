@@ -1,5 +1,6 @@
 import { cache } from 'react'
 import { prisma } from './db'
+import { SHOW_PRICES } from './catalogOpen'
 
 // Price pages for one brand, type and size: /tasaki/walltype/9000, and per system:
 // /tasaki/walltype/inverter/9000, /tasaki/walltype/fixspeed/9000.
@@ -53,10 +54,11 @@ export const findSizePage = cache(async (brand: string, path: string) => {
   const [, min, max] = SIZES.find(([n]) => n === page.size)!
   const units = await prisma.productSpec.findMany({
     where: { btu: { gte: min, lte: max }, pricePublic: { not: null }, product: { hidden: false, brand: { slug: brand }, type: { slug: page.type }, ...(system && { inverter: system === 'inverter' }) } },
-    orderBy: [{ pricePublic: 'asc' }, { unitModel: 'asc' }],
+    orderBy: SHOW_PRICES ? [{ pricePublic: 'asc' }, { unitModel: 'asc' }] : [{ product: { sortOrder: 'asc' } }, { btu: 'asc' }, { unitModel: 'asc' }],
     select: { id: true, btu: true, unitModel: true, pricePublic: true, product: { select: { slug: true, model: true, inverter: true, brand: { select: { slug: true } }, images: true, type: true } } },
   })
   if (!units.length) return null
+  // price is null while prices are not shown
   // the system to name in the text: the one asked for, or the only one there is
-  return { ...page, system, named: system ?? (page.systems.length === 1 ? page.systems[0] : undefined), units: units.map((u) => ({ ...u, price: u.pricePublic! })) }
+  return { ...page, system, named: system ?? (page.systems.length === 1 ? page.systems[0] : undefined), units: units.map((u) => ({ ...u, price: SHOW_PRICES ? u.pricePublic : null })) }
 })

@@ -25,6 +25,7 @@ export async function generateStaticParams() {
 }
 
 type Found = NonNullable<Awaited<ReturnType<typeof findSizePage>>>
+const fromPrice = (p: Found) => (p.units[0].price == null ? null : formatBaht(p.units[0].price))
 const modelCount = (p: Found) => new Set(p.units.map((u) => u.product.slug)).size
 /** "Tasaki ติดผนัง Inverter 9000 BTU" */
 const nameOf = (lang: Locale, p: Found, system: System | undefined = p.named) => {
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[brand]/[.
   const t = getDict(lang).sizePage
   return {
     title: t.title(nameOf(lang, p)),
-    description: t.metaDescription(nameOf(lang, p), formatBaht(p.units[0].price), modelCount(p)),
+    description: t.metaDescription(nameOf(lang, p), fromPrice(p), modelCount(p)),
     // a system page that lists the same units as the main page points search engines there
     alternates: alternates(lang, sizePath(p.systems.length > 1 ? p : { ...p, system: undefined })),
   }
@@ -76,7 +77,7 @@ export default async function SizePricePage({ params }: PageProps<'/[lang]/[bran
         { '@context': 'https://schema.org', '@type': 'ItemList', name: t.title(name), numberOfItems: models.length, itemListElement: models.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `${p.brandName} ${m.model}`, url: `${SITE_URL}${href(lang, productPath(m, defaultBtu(p.units.filter((u) => u.product.slug === m.slug))))}` })) },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ href: href(lang, '/'), label: d.crumbsHome }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: `${SITE_URL}${c.href}` })) },
       ]} />
-      <PageHeader compact lang={lang} crumbs={crumbs} title={t.title(name)} intro={t.intro(name, modelCount(p), formatBaht(p.units[0].price))} />
+      <PageHeader compact lang={lang} crumbs={crumbs} title={t.title(name)} intro={t.intro(name, modelCount(p), fromPrice(p))} />
       <div className="container-x py-6">
         {p.systems.length > 1 && (
           <nav aria-label={d.products.filter.system} className="mb-5 flex flex-wrap gap-1.5 text-sm">
@@ -97,7 +98,9 @@ export default async function SizePricePage({ params }: PageProps<'/[lang]/[bran
                   <span className="block break-words text-xs text-muted">{u.unitModel}</span>
                   <span className="block text-sm text-ink">{u.btu.toLocaleString('en-US')} BTU · {t.systems[u.product.inverter ? 'inverter' : 'fixspeed']}</span>
                 </span>
-                <span className="shrink-0 text-right"><span className="block text-xs text-muted">{d.priceRetail}</span><strong className="text-lg text-brand">{formatBaht(u.price)}</strong></span>
+                {u.price == null
+                  ? <strong className="shrink-0 text-sm text-brand">{d.askPrice} →</strong>
+                  : <span className="shrink-0 text-right"><span className="block text-xs text-muted">{d.priceRetail}</span><strong className="text-lg text-brand">{formatBaht(u.price)}</strong></span>}
               </Link>
             </li>
           ))}

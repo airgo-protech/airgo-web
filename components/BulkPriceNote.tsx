@@ -1,7 +1,9 @@
+import { SHOW_OFFER_NOTES } from '@/lib/catalogOpen'
 import type { Dict } from '@/lib/i18n'
 
 /** The wholesale offer, next to the prices. Links to the page's quote form (#quote). */
 export function BulkPriceNote({ t, slim }: { t: Dict['bulk']; slim?: boolean }) {
+  if (!SHOW_OFFER_NOTES) return null
   if (slim) {
     return (
       <a href="#quote" className="group mt-4 block border-l-4 border-brand bg-brand-soft px-3 py-2 text-sm text-ink">

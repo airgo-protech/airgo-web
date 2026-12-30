@@ -10,8 +10,9 @@ type Labels = { price: string; full: string; ask: string }
 /** Slot-machine reel of sizes and their retail prices: the row that stops on the middle
  *  line is the chosen size, shared with the spec table and the quote form.
  *  Units of one size at the same price share a row; when the prices differ, each
- *  says which unit it is (1-phase / 3-phase, or the model code). */
-export function PriceList({ specs, en, labels }: { specs: PublicSpec[]; en: boolean; labels: Labels }) {
+ *  says which unit it is (1-phase / 3-phase, or the model code).
+ *  Without showPrices it only chooses the size. */
+export function PriceList({ specs, en, showPrices, labels }: { specs: PublicSpec[]; en: boolean; showPrices: boolean; labels: Labels }) {
   const { size, choose } = useSize()
   const reel = useRef<HTMLUListElement>(null)
   const settle = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -69,7 +70,7 @@ export function PriceList({ specs, en, labels }: { specs: PublicSpec[]; en: bool
     }, 120)
   }
 
-  if (!specs.some((s) => s.pricePublic != null)) return null
+  if (!rows.length || (showPrices && !specs.some((s) => s.pricePublic != null))) return null
   const now = rows[at]
   const baht = (s: PublicSpec) => (s.pricePublic == null ? labels.ask : `฿${nf(s.pricePublic)}`)
   const arrow = 'grid flex-1 place-items-center border border-rule bg-card text-ink transition hover:border-brand hover:text-brand disabled:opacity-30'
@@ -77,28 +78,28 @@ export function PriceList({ specs, en, labels }: { specs: PublicSpec[]; en: bool
   return (
     <div className="mt-5">
       <p className="flex items-baseline justify-between gap-3 text-muted">
-        {labels.price}
+        {showPrices ? labels.price : en ? 'Size' : 'ขนาด'}
         {rows.length > 1 && <span className="text-xs">{en ? 'Scroll to choose a size' : 'เลื่อนเพื่อเลือกขนาด BTU'}</span>}
       </p>
-      <p aria-live="polite" className="sr-only">{nf(now.btu)} BTU {unit(now)} {baht(now)}</p>
+      <p aria-live="polite" className="sr-only">{nf(now.btu)} BTU {unit(now)} {showPrices && baht(now)}</p>
       <div className="mt-2 flex gap-2">
         <div className="relative box-content min-w-0 flex-1 overflow-hidden border border-rule bg-surface" style={{ height: rows.length > 1 ? ROW * 3 : ROW }}>
           {/* the middle line */}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 border-y-2 border-brand bg-card" style={{ top: rows.length > 1 ? ROW : 0, height: ROW }} />
-          <ul ref={reel} onScroll={onScroll} tabIndex={0} aria-label={en ? 'Price by size' : 'ราคาแต่ละขนาด'}
+          <ul ref={reel} onScroll={onScroll} tabIndex={0} aria-label={showPrices ? (en ? 'Price by size' : 'ราคาแต่ละขนาด') : en ? 'Sizes' : 'ขนาด'}
             className="relative h-full snap-y snap-mandatory overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             style={{ paddingBlock: rows.length > 1 ? ROW : 0, fontVariantNumeric: 'tabular-nums' }}>
             {rows.map((s, i) => (
               <li key={s.id} data-size={s.btu} aria-current={i === at} onClick={() => spinTo(i)} className="snap-center cursor-pointer" style={{ height: ROW }}>
-                <div className="grid h-full grid-cols-2 items-center divide-x divide-rule">
+                <div className={`grid h-full items-center divide-x divide-rule ${showPrices ? 'grid-cols-2' : ''}`}>
                   <span className="px-2 text-center font-semibold leading-tight text-heading md:text-lg">
                     {nf(s.btu)} BTU
                     {unit(s) && <span className="block text-xs font-normal text-muted">{unit(s)}</span>}
                   </span>
-                  <span className="px-2 text-center leading-tight">
+                  {showPrices && <span className="px-2 text-center leading-tight">
                     <strong className="text-2xl font-bold text-brand">{baht(s)}</strong>
                     {s.pricePublic != null && s.priceFull != null && s.priceFull > s.pricePublic && <s aria-label={`${labels.full} ฿${nf(s.priceFull)}`} className="block text-xs text-muted">฿{nf(s.priceFull)}</s>}
-                  </span>
+                  </span>}
                 </div>
               </li>
             ))}
