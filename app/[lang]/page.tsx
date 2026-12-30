@@ -61,7 +61,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <h2 className="container-x text-center text-lg font-semibold text-heading md:text-2xl">{h.clientsTitle}</h2>
         <ul className="mt-6 md:mt-8">
           {governmentClients.map((c, i) => (
-            // 256px files on every screen; low priority, so twelve emblems don't compete with the hero picture
+            // 256px files on every screen; low priority, so the emblems don't compete with the hero picture
             <li key={c.slug} style={{ '--i': i } as React.CSSProperties}>
               <Link href={`${href(lang, '/projects')}#${c.project}`} title={pick(lang, c.name, c.nameEn)}>
                 <ReadyPicture dir="/clients/w256" widths={[256]} name={() => c.slug} alt={pick(lang, c.name, c.nameEn)} priority="low" sizes="(max-width:767px) 85px, (min-resolution:1.5dppx) 128px, 200px" className="object-contain" />
